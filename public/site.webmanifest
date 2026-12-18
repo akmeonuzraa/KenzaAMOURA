@@ -1,0 +1,24 @@
+{
+  "name": "Kenza AMOURA — Portfolio",
+  "short_name": "Kenza AMOURA",
+  "description": "AI Engineering Student · Big Data & AI — Data Science, Machine Learning and Generative AI.",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "background_color": "#0b0b0f",
+  "theme_color": "#0b0b0f",
+  "lang": "en",
+  "icons": [
+    {
+      "src": "/favicon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    },
+    {
+      "src": "/apple-touch-icon.png",
+      "sizes": "180x180",
+      "type": "image/png"
+    }
+  ]
+}

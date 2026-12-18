@@ -1,0 +1,68 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 750" width="1200" height="750" role="img" aria-label="Placeholder cover for Pneumonia Detection — replace with a real screenshot">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#0b1424"/>
+      <stop offset="0.6" stop-color="#101a30"/>
+      <stop offset="1" stop-color="#090b14"/>
+    </linearGradient>
+    <radialGradient id="glow" cx="0.76" cy="0.4" r="0.6">
+      <stop offset="0" stop-color="#38bdf8" stop-opacity="0.35"/>
+      <stop offset="0.45" stop-color="#e0218a" stop-opacity="0.22"/>
+      <stop offset="1" stop-color="#e0218a" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="brand" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#ff64b4"/>
+      <stop offset="1" stop-color="#a06bff"/>
+    </linearGradient>
+    <radialGradient id="heat" cx="0.62" cy="0.42" r="0.32">
+      <stop offset="0" stop-color="#ff5f57" stop-opacity="0.75"/>
+      <stop offset="0.5" stop-color="#febc2e" stop-opacity="0.35"/>
+      <stop offset="1" stop-color="#febc2e" stop-opacity="0"/>
+    </radialGradient>
+    <pattern id="grid" width="48" height="48" patternUnits="userSpaceOnUse">
+      <path d="M48 0H0V48" fill="none" stroke="#fff" stroke-opacity="0.05"/>
+    </pattern>
+  </defs>
+  <rect width="1200" height="750" fill="url(#bg)"/>
+  <rect width="1200" height="750" fill="url(#grid)"/>
+  <rect width="1200" height="750" fill="url(#glow)"/>
+
+  <!-- Chest X-ray scan abstraction -->
+  <g transform="translate(700 95)">
+    <rect x="0" y="0" width="400" height="460" rx="30" fill="#070a12" stroke="#ffffff" stroke-opacity="0.14"/>
+    <!-- ribcage -->
+    <g fill="none" stroke="#cfe3ff" stroke-opacity="0.28" stroke-width="9" stroke-linecap="round">
+      <path d="M200 52v350"/>
+      <path d="M200 110c-54 0-96 22-128 52M200 110c54 0 96 22 128 52"/>
+      <path d="M200 168c-66 0-112 24-148 58M200 168c66 0 112 24 148 58"/>
+      <path d="M200 228c-70 0-116 26-152 62M200 228c70 0 116 26 152 62"/>
+      <path d="M200 290c-64 0-108 26-140 60M200 290c64 0 108 26 140 60"/>
+    </g>
+    <!-- lungs -->
+    <g fill="#ff64b4" fill-opacity="0.1" stroke="#ffffff" stroke-opacity="0.18" stroke-width="2">
+      <path d="M176 138c-58 12-94 58-104 130-8 60 10 112 52 130 38 16 56-12 56-62V168c0-22-2-34-4-30z"/>
+      <path d="M224 138c58 12 94 58 104 130 8 60-10 112-52 130-38 16-56-12-56-62V168c0-22 2-34 4-30z"/>
+    </g>
+    <!-- Grad-CAM heat -->
+    <rect x="0" y="0" width="400" height="460" rx="30" fill="url(#heat)"/>
+    <!-- scan line -->
+    <rect x="14" y="250" width="372" height="3" fill="#38bdf8" fill-opacity="0.7"/>
+    <!-- corner brackets -->
+    <path d="M26 64V26h38M374 26h-38v38M374 434v-38M64 434H26v-38" fill="none" stroke="#38bdf8" stroke-width="4" stroke-linecap="round"/>
+  </g>
+
+  <!-- Model chip -->
+  <g transform="translate(96 470)">
+    <rect x="0" y="0" width="250" height="46" rx="23" fill="#0b0b0f" fill-opacity="0.72" stroke="#38bdf8" stroke-opacity="0.45"/>
+    <text x="24" y="29" fill="#7dd3fc" font-family="Consolas, 'Courier New', monospace" font-size="15" letter-spacing="1.5">ResNet50 · DenseNet121</text>
+    <rect x="0" y="62" width="196" height="46" rx="23" fill="#0b0b0f" fill-opacity="0.72" stroke="#ff64b4" stroke-opacity="0.45"/>
+    <text x="24" y="91" fill="#ff64b4" font-family="Consolas, 'Courier New', monospace" font-size="15" letter-spacing="1.5">Grad-CAM · PyTorch</text>
+  </g>
+
+  <g font-family="'Segoe UI', Arial, Helvetica, sans-serif">
+    <rect x="64" y="56" width="300" height="42" rx="21" fill="#0b0b0f" fill-opacity="0.65" stroke="#ff64b4" stroke-opacity="0.5"/>
+    <text x="86" y="83" fill="#ff64b4" font-family="Consolas, 'Courier New', monospace" font-size="16" letter-spacing="2.5">COVER PLACEHOLDER</text>
+    <text x="64" y="640" fill="#f5f2f8" font-size="54" font-weight="700" letter-spacing="-2">Pneumonia Detection</text>
+    <text x="66" y="678" fill="#b9b2c6" font-family="Consolas, 'Courier New', monospace" font-size="18">Deep learning on chest X-rays · Replace with a real screenshot</text>
+  </g>
+</svg>

@@ -1,0 +1,84 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 750" width="1200" height="750" role="img" aria-label="Placeholder cover for OKSER Maroc website — replace with a real screenshot">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#0a1a17"/>
+      <stop offset="0.6" stop-color="#0f231e"/>
+      <stop offset="1" stop-color="#090f0e"/>
+    </linearGradient>
+    <radialGradient id="glow" cx="0.74" cy="0.32" r="0.6">
+      <stop offset="0" stop-color="#34d399" stop-opacity="0.32"/>
+      <stop offset="0.5" stop-color="#38bdf8" stop-opacity="0.18"/>
+      <stop offset="1" stop-color="#34d399" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="brand" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#34d399"/>
+      <stop offset="1" stop-color="#38bdf8"/>
+    </linearGradient>
+    <linearGradient id="hero" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#34d399" stop-opacity="0.35"/>
+      <stop offset="1" stop-color="#0ea5e9" stop-opacity="0.12"/>
+    </linearGradient>
+    <pattern id="grid" width="48" height="48" patternUnits="userSpaceOnUse">
+      <path d="M48 0H0V48" fill="none" stroke="#fff" stroke-opacity="0.05"/>
+    </pattern>
+  </defs>
+  <rect width="1200" height="750" fill="url(#bg)"/>
+  <rect width="1200" height="750" fill="url(#grid)"/>
+  <rect width="1200" height="750" fill="url(#glow)"/>
+
+  <!-- Browser window mockup -->
+  <g transform="translate(620 105)">
+    <rect x="0" y="0" width="500" height="470" rx="26" fill="#0b0b0f" fill-opacity="0.78" stroke="#ffffff" stroke-opacity="0.14"/>
+    <circle cx="34" cy="32" r="7" fill="#ff5f57" fill-opacity="0.8"/>
+    <circle cx="56" cy="32" r="7" fill="#febc2e" fill-opacity="0.8"/>
+    <circle cx="78" cy="32" r="7" fill="#28c840" fill-opacity="0.8"/>
+    <rect x="110" y="20" width="300" height="24" rx="12" fill="#ffffff" fill-opacity="0.07"/>
+    <line x1="0" y1="60" x2="500" y2="60" stroke="#ffffff" stroke-opacity="0.09"/>
+
+    <!-- Nav -->
+    <rect x="26" y="82" width="76" height="14" rx="7" fill="#34d399"/>
+    <rect x="330" y="84" width="40" height="10" rx="5" fill="#ffffff" fill-opacity="0.22"/>
+    <rect x="382" y="84" width="40" height="10" rx="5" fill="#ffffff" fill-opacity="0.22"/>
+    <rect x="434" y="78" width="42" height="22" rx="11" fill="url(#brand)"/>
+
+    <!-- Hero block -->
+    <rect x="26" y="122" width="448" height="174" rx="18" fill="url(#hero)" stroke="#34d399" stroke-opacity="0.35"/>
+    <rect x="52" y="150" width="210" height="20" rx="10" fill="#ffffff" fill-opacity="0.8"/>
+    <rect x="52" y="182" width="160" height="12" rx="6" fill="#ffffff" fill-opacity="0.4"/>
+    <rect x="52" y="204" width="190" height="12" rx="6" fill="#ffffff" fill-opacity="0.24"/>
+    <rect x="52" y="238" width="108" height="30" rx="15" fill="url(#brand)"/>
+
+    <!-- Service cards -->
+    <g>
+      <rect x="26" y="316" width="138" height="122" rx="16" fill="#ffffff" fill-opacity="0.05" stroke="#ffffff" stroke-opacity="0.1"/>
+      <circle cx="58" cy="348" r="14" fill="#34d399" fill-opacity="0.35"/>
+      <rect x="44" y="378" width="86" height="10" rx="5" fill="#ffffff" fill-opacity="0.3"/>
+      <rect x="44" y="398" width="64" height="8" rx="4" fill="#ffffff" fill-opacity="0.16"/>
+    </g>
+    <g transform="translate(156 0)">
+      <rect x="26" y="316" width="138" height="122" rx="16" fill="#ffffff" fill-opacity="0.05" stroke="#ffffff" stroke-opacity="0.1"/>
+      <circle cx="58" cy="348" r="14" fill="#38bdf8" fill-opacity="0.35"/>
+      <rect x="44" y="378" width="86" height="10" rx="5" fill="#ffffff" fill-opacity="0.3"/>
+      <rect x="44" y="398" width="64" height="8" rx="4" fill="#ffffff" fill-opacity="0.16"/>
+    </g>
+    <g transform="translate(312 0)">
+      <rect x="26" y="316" width="138" height="122" rx="16" fill="#ffffff" fill-opacity="0.05" stroke="#ffffff" stroke-opacity="0.1"/>
+      <circle cx="58" cy="348" r="14" fill="#34d399" fill-opacity="0.35"/>
+      <rect x="44" y="378" width="86" height="10" rx="5" fill="#ffffff" fill-opacity="0.3"/>
+      <rect x="44" y="398" width="64" height="8" rx="4" fill="#ffffff" fill-opacity="0.16"/>
+    </g>
+  </g>
+
+  <!-- Stack chip -->
+  <g transform="translate(96 460)">
+    <rect x="0" y="0" width="300" height="46" rx="23" fill="#0b0b0f" fill-opacity="0.72" stroke="#34d399" stroke-opacity="0.45"/>
+    <text x="24" y="29" fill="#6ee7b7" font-family="Consolas, 'Courier New', monospace" font-size="15" letter-spacing="1.5">Vite · TypeScript · Tailwind</text>
+  </g>
+
+  <g font-family="'Segoe UI', Arial, Helvetica, sans-serif">
+    <rect x="64" y="56" width="300" height="42" rx="21" fill="#0b0b0f" fill-opacity="0.65" stroke="#34d399" stroke-opacity="0.5"/>
+    <text x="86" y="83" fill="#6ee7b7" font-family="Consolas, 'Courier New', monospace" font-size="16" letter-spacing="2.5">COVER PLACEHOLDER</text>
+    <text x="64" y="630" fill="#f5f2f8" font-size="60" font-weight="700" letter-spacing="-2">OKSER Maroc</text>
+    <text x="66" y="668" fill="#b9b2c6" font-family="Consolas, 'Courier New', monospace" font-size="18">Corporate website redesign · Replace with a real screenshot</text>
+  </g>
+</svg>

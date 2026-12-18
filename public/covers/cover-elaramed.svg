@@ -1,0 +1,75 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 750" width="1200" height="750" role="img" aria-label="Placeholder cover for elaraMed — replace with a real screenshot">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#110f24"/>
+      <stop offset="0.6" stop-color="#1d1233"/>
+      <stop offset="1" stop-color="#0a0b18"/>
+    </linearGradient>
+    <radialGradient id="glow" cx="0.75" cy="0.35" r="0.62">
+      <stop offset="0" stop-color="#a06bff" stop-opacity="0.55"/>
+      <stop offset="1" stop-color="#a06bff" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="brand" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#ff64b4"/>
+      <stop offset="1" stop-color="#a06bff"/>
+    </linearGradient>
+    <pattern id="grid" width="48" height="48" patternUnits="userSpaceOnUse">
+      <path d="M48 0H0V48" fill="none" stroke="#fff" stroke-opacity="0.05"/>
+    </pattern>
+  </defs>
+  <rect width="1200" height="750" fill="url(#bg)"/>
+  <rect width="1200" height="750" fill="url(#grid)"/>
+  <rect width="1200" height="750" fill="url(#glow)"/>
+
+  <!-- Orphanet / WHO style data network -->
+  <g transform="translate(610 90)">
+    <g fill="none" stroke="#ff64b4" stroke-opacity="0.3" stroke-width="2">
+      <path d="M250 90L110 210M250 90L390 190M250 90L250 290M110 210L250 290M390 190L250 290M110 210L150 400M390 190L360 400M250 290L150 400M250 290L360 400M150 400L280 470M360 400L280 470"/>
+    </g>
+    <g fill="#0b0b0f" stroke="#ff64b4" stroke-width="3">
+      <circle cx="250" cy="90" r="34"/>
+      <circle cx="110" cy="210" r="26"/>
+      <circle cx="390" cy="190" r="26"/>
+      <circle cx="250" cy="290" r="30"/>
+      <circle cx="150" cy="400" r="24"/>
+      <circle cx="360" cy="400" r="24"/>
+      <circle cx="280" cy="470" r="28" stroke="#a06bff"/>
+    </g>
+    <g fill="#ff64b4">
+      <circle cx="250" cy="90" r="10"/>
+      <circle cx="250" cy="290" r="9"/>
+    </g>
+    <g fill="#a06bff">
+      <circle cx="110" cy="210" r="7"/>
+      <circle cx="390" cy="190" r="7"/>
+      <circle cx="150" cy="400" r="7"/>
+      <circle cx="360" cy="400" r="7"/>
+      <circle cx="280" cy="470" r="9"/>
+    </g>
+
+    <!-- ML bar chart -->
+    <g transform="translate(40 30)">
+      <rect x="0" y="0" width="150" height="160" rx="18" fill="#0b0b0f" fill-opacity="0.65" stroke="#ffffff" stroke-opacity="0.12"/>
+      <rect x="22" y="96" width="18" height="44" rx="4" fill="#ff64b4" fill-opacity="0.55"/>
+      <rect x="50" y="72" width="18" height="68" rx="4" fill="#ff64b4" fill-opacity="0.75"/>
+      <rect x="78" y="52" width="18" height="88" rx="4" fill="#a06bff" fill-opacity="0.85"/>
+      <rect x="106" y="28" width="18" height="112" rx="4" fill="url(#brand)"/>
+      <rect x="22" y="20" width="60" height="7" rx="3.5" fill="#ffffff" fill-opacity="0.25"/>
+    </g>
+
+    <!-- 1,606 chip -->
+    <g transform="translate(300 330)">
+      <rect x="0" y="0" width="170" height="64" rx="32" fill="#0b0b0f" fill-opacity="0.8" stroke="#ff64b4" stroke-opacity="0.45"/>
+      <text x="30" y="40" fill="#f5f2f8" font-family="Consolas, 'Courier New', monospace" font-size="24" font-weight="700">1,606</text>
+      <text x="104" y="27" fill="#ff64b4" font-family="Consolas, 'Courier New', monospace" font-size="10" letter-spacing="1.5">RARE</text>
+      <text x="104" y="43" fill="#ff64b4" font-family="Consolas, 'Courier New', monospace" font-size="10" letter-spacing="1.5">DISEASES</text>
+    </g>
+  </g>
+
+  <g font-family="'Segoe UI', Arial, Helvetica, sans-serif">
+    <rect x="64" y="56" width="300" height="42" rx="21" fill="#0b0b0f" fill-opacity="0.65" stroke="#ff64b4" stroke-opacity="0.5"/>
+    <text x="86" y="83" fill="#ff64b4" font-family="Consolas, 'Courier New', monospace" font-size="16" letter-spacing="2.5">COVER PLACEHOLDER</text>
+    <text x="64" y="664" fill="#f5f2f8" font-size="58" font-weight="700" letter-spacing="-2">elaraMed</text>
+    <text x="66" y="702" fill="#b9b2c6" font-family="Consolas, 'Courier New', monospace" font-size="18">Rare disease triage support · Replace with a real screenshot</text>
+  </g>
+</svg>

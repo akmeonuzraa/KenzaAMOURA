@@ -1,0 +1,74 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 750" width="1200" height="750" role="img" aria-label="Placeholder cover for 3D-Tree — replace with a real screenshot">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#140d24"/>
+      <stop offset="0.6" stop-color="#1c1238"/>
+      <stop offset="1" stop-color="#0b0a16"/>
+    </linearGradient>
+    <radialGradient id="glow" cx="0.74" cy="0.36" r="0.6">
+      <stop offset="0" stop-color="#8b5cf6" stop-opacity="0.5"/>
+      <stop offset="0.5" stop-color="#e0218a" stop-opacity="0.22"/>
+      <stop offset="1" stop-color="#8b5cf6" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="brand" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#ff64b4"/>
+      <stop offset="1" stop-color="#8b5cf6"/>
+    </linearGradient>
+    <pattern id="grid" width="48" height="48" patternUnits="userSpaceOnUse">
+      <path d="M48 0H0V48" fill="none" stroke="#fff" stroke-opacity="0.05"/>
+    </pattern>
+  </defs>
+  <rect width="1200" height="750" fill="url(#bg)"/>
+  <rect width="1200" height="750" fill="url(#grid)"/>
+  <rect width="1200" height="750" fill="url(#glow)"/>
+
+  <!-- 3D tree mind-map -->
+  <g transform="translate(650 70)">
+    <g fill="none" stroke-linecap="round">
+      <path d="M250 210C190 140 130 110 70 100" stroke="#ff64b4" stroke-width="4" stroke-opacity="0.8"/>
+      <path d="M250 210C320 150 380 130 450 140" stroke="#8b5cf6" stroke-width="4" stroke-opacity="0.85"/>
+      <path d="M250 210C190 270 140 310 80 340" stroke="#8b5cf6" stroke-width="4" stroke-opacity="0.85"/>
+      <path d="M250 210C320 280 380 310 450 330" stroke="#ff64b4" stroke-width="4" stroke-opacity="0.8"/>
+      <path d="M250 210C240 300 250 370 260 440" stroke="#38bdf8" stroke-width="4" stroke-opacity="0.8"/>
+      <path d="M70 100C40 70 30 50 20 30" stroke="#ff64b4" stroke-width="2.5" stroke-opacity="0.5"/>
+      <path d="M450 140C480 110 490 92 500 70" stroke="#8b5cf6" stroke-width="2.5" stroke-opacity="0.5"/>
+      <path d="M80 340C50 370 40 392 30 410" stroke="#8b5cf6" stroke-width="2.5" stroke-opacity="0.5"/>
+      <path d="M450 330C480 360 492 380 500 400" stroke="#ff64b4" stroke-width="2.5" stroke-opacity="0.5"/>
+      <path d="M260 440C250 480 230 500 210 520" stroke="#38bdf8" stroke-width="2.5" stroke-opacity="0.5"/>
+    </g>
+    <!-- projection rings for 3D feel -->
+    <g fill="none" stroke="#ffffff" stroke-opacity="0.12">
+      <ellipse cx="250" cy="210" rx="220" ry="80"/>
+      <ellipse cx="250" cy="210" rx="150" ry="54"/>
+    </g>
+    <!-- nodes -->
+    <g stroke-width="3">
+      <circle cx="250" cy="210" r="38" fill="#0b0b0f" stroke="#ff64b4"/>
+      <circle cx="70" cy="100" r="26" fill="#0b0b0f" stroke="#ff64b4" stroke-opacity="0.8"/>
+      <circle cx="450" cy="140" r="30" fill="#0b0b0f" stroke="#8b5cf6"/>
+      <circle cx="80" cy="340" r="30" fill="#0b0b0f" stroke="#8b5cf6"/>
+      <circle cx="450" cy="330" r="26" fill="#0b0b0f" stroke="#ff64b4" stroke-opacity="0.8"/>
+      <circle cx="260" cy="440" r="28" fill="#0b0b0f" stroke="#38bdf8"/>
+      <circle cx="20" cy="30" r="12" fill="url(#brand)" stroke="none"/>
+      <circle cx="500" cy="70" r="12" fill="url(#brand)" stroke="none"/>
+      <circle cx="30" cy="410" r="12" fill="url(#brand)" stroke="none"/>
+      <circle cx="500" cy="400" r="12" fill="url(#brand)" stroke="none"/>
+      <circle cx="210" cy="520" r="12" fill="url(#brand)" stroke="none"/>
+    </g>
+    <g fill="#ffffff" font-family="Consolas, 'Courier New', monospace" font-size="13" text-anchor="middle">
+      <text x="250" y="215">CS</text>
+      <text x="70" y="105">AI</text>
+      <text x="450" y="145">ART</text>
+      <text x="80" y="345">MUS</text>
+      <text x="450" y="335">DATA</text>
+      <text x="260" y="445">WEB</text>
+    </g>
+  </g>
+
+  <g font-family="'Segoe UI', Arial, Helvetica, sans-serif">
+    <rect x="64" y="56" width="300" height="42" rx="21" fill="#0b0b0f" fill-opacity="0.65" stroke="#ff64b4" stroke-opacity="0.5"/>
+    <text x="86" y="83" fill="#ff64b4" font-family="Consolas, 'Courier New', monospace" font-size="16" letter-spacing="2.5">COVER PLACEHOLDER</text>
+    <text x="64" y="630" fill="#f5f2f8" font-size="64" font-weight="700" letter-spacing="-2">3D-Tree</text>
+    <text x="66" y="668" fill="#b9b2c6" font-family="Consolas, 'Courier New', monospace" font-size="18">CS × Cultural domains in Three.js · Replace with a real screenshot</text>
+  </g>
+</svg>

@@ -1,0 +1,60 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 750" width="1200" height="750" role="img" aria-label="Placeholder cover for Hadoop Cluster and Spark Analysis — replace with a real screenshot">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#1b1209"/>
+      <stop offset="0.6" stop-color="#22150b"/>
+      <stop offset="1" stop-color="#0c0a08"/>
+    </linearGradient>
+    <radialGradient id="glow" cx="0.76" cy="0.34" r="0.62">
+      <stop offset="0" stop-color="#f59e0b" stop-opacity="0.4"/>
+      <stop offset="0.5" stop-color="#e0218a" stop-opacity="0.2"/>
+      <stop offset="1" stop-color="#f59e0b" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="brand" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#fbbf24"/>
+      <stop offset="1" stop-color="#e0218a"/>
+    </linearGradient>
+    <pattern id="grid" width="48" height="48" patternUnits="userSpaceOnUse">
+      <path d="M48 0H0V48" fill="none" stroke="#fff" stroke-opacity="0.05"/>
+    </pattern>
+  </defs>
+  <rect width="1200" height="750" fill="url(#bg)"/>
+  <rect width="1200" height="750" fill="url(#grid)"/>
+  <rect width="1200" height="750" fill="url(#glow)"/>
+
+  <!-- Cluster of worker nodes -->
+  <g transform="translate(640 100)">
+    <g stroke="#fbbf24" stroke-opacity="0.35" stroke-width="2.5" fill="none">
+      <path d="M260 70L120 190M260 70L400 180M260 70L260 250M120 190L110 350M400 180L410 340M260 250L110 350M260 250L410 340M260 250L260 410M110 350L190 470M410 340L340 470M260 410L190 470M260 410L340 470"/>
+    </g>
+    <g font-family="Consolas, 'Courier New', monospace" font-size="15" fill="#fde68a">
+      <g transform="translate(200 30)"><rect width="120" height="72" rx="16" fill="#0b0b0f" fill-opacity="0.8" stroke="#fbbf24"/><circle cx="26" cy="36" r="8" fill="#fbbf24"/><text x="44" y="41">NN</text></g>
+      <g transform="translate(60 156)"><rect width="120" height="72" rx="16" fill="#0b0b0f" fill-opacity="0.8" stroke="#f59e0b" stroke-opacity="0.7"/><circle cx="26" cy="36" r="8" fill="#f59e0b"/><text x="44" y="41">DN1</text></g>
+      <g transform="translate(340 146)"><rect width="120" height="72" rx="16" fill="#0b0b0f" fill-opacity="0.8" stroke="#f59e0b" stroke-opacity="0.7"/><circle cx="26" cy="36" r="8" fill="#f59e0b"/><text x="40" y="41">DN2</text></g>
+      <g transform="translate(200 214)"><rect width="120" height="72" rx="16" fill="#0b0b0f" fill-opacity="0.85" stroke="#ff64b4"/><circle cx="26" cy="36" r="8" fill="#ff64b4"/><text x="38" y="41">Spark</text></g>
+      <g transform="translate(50 316)"><rect width="120" height="72" rx="16" fill="#0b0b0f" fill-opacity="0.8" stroke="#a06bff" stroke-opacity="0.7"/><circle cx="26" cy="36" r="8" fill="#a06bff"/><text x="42" y="41">NM1</text></g>
+      <g transform="translate(350 306)"><rect width="120" height="72" rx="16" fill="#0b0b0f" fill-opacity="0.8" stroke="#a06bff" stroke-opacity="0.7"/><circle cx="26" cy="36" r="8" fill="#a06bff"/><text x="42" y="41">NM2</text></g>
+      <g transform="translate(200 400)"><rect width="120" height="72" rx="16" fill="#0b0b0f" fill-opacity="0.8" stroke="#fbbf24" stroke-opacity="0.8"/><circle cx="26" cy="36" r="8" fill="#fbbf24"/><text x="42" y="41">RM</text></g>
+      <g transform="translate(130 462)"><rect width="110" height="46" rx="23" fill="url(#brand)"/><text x="30" y="29" fill="#fff" font-weight="700">PDF</text></g>
+      <g transform="translate(280 462)"><rect width="130" height="46" rx="23" fill="#0b0b0f" stroke="#fbbf24"/><text x="18" y="29">PySpark</text></g>
+    </g>
+  </g>
+
+  <!-- Plotly-style bars -->
+  <g transform="translate(96 462)">
+    <rect x="0" y="0" width="290" height="60" rx="18" fill="#0b0b0f" fill-opacity="0.72" stroke="#ffffff" stroke-opacity="0.14"/>
+    <rect x="22" y="34" width="18" height="14" rx="3" fill="#fbbf24" fill-opacity="0.6"/>
+    <rect x="50" y="24" width="18" height="24" rx="3" fill="#f59e0b" fill-opacity="0.75"/>
+    <rect x="78" y="16" width="18" height="32" rx="3" fill="#ff64b4" fill-opacity="0.85"/>
+    <rect x="106" y="22" width="18" height="26" rx="3" fill="#a06bff" fill-opacity="0.8"/>
+    <rect x="140" y="20" width="126" height="8" rx="4" fill="#ffffff" fill-opacity="0.25"/>
+    <rect x="140" y="36" width="90" height="8" rx="4" fill="#ffffff" fill-opacity="0.14"/>
+  </g>
+
+  <g font-family="'Segoe UI', Arial, Helvetica, sans-serif">
+    <rect x="64" y="56" width="300" height="42" rx="21" fill="#0b0b0f" fill-opacity="0.65" stroke="#ff64b4" stroke-opacity="0.5"/>
+    <text x="86" y="83" fill="#ff64b4" font-family="Consolas, 'Courier New', monospace" font-size="16" letter-spacing="2.5">COVER PLACEHOLDER</text>
+    <text x="64" y="640" fill="#f5f2f8" font-size="56" font-weight="700" letter-spacing="-2">Hadoop &amp; Spark</text>
+    <text x="66" y="678" fill="#b9b2c6" font-family="Consolas, 'Courier New', monospace" font-size="18">Cluster, MapReduce &amp; Spotify trends · Replace with a real screenshot</text>
+  </g>
+</svg>
