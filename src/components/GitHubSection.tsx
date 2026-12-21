@@ -40,16 +40,16 @@ function groupByWeeks(days: ContributionDay[]): Cell[][] {
 
 function StatTile({ label, value, accent = false }: { label: string; value: string; accent?: boolean }) {
   return (
-    <div className="glass rounded-2xl p-5">
+    <div className="glass rounded-2xl p-3">
       <p
         className={cn(
-          "text-[1.7rem] font-semibold leading-none tracking-[-0.03em] tabular-nums sm:text-3xl",
+          "text-lg font-semibold leading-none tracking-[-0.03em] tabular-nums sm:text-xl",
           accent ? "text-accent-ink" : "text-ink",
         )}
       >
         {value}
       </p>
-      <p className="mt-2.5 font-mono text-[10px] uppercase leading-relaxed tracking-[0.16em] text-muted">{label}</p>
+      <p className="mt-1.5 font-mono text-[8.5px] uppercase leading-relaxed tracking-[0.16em] text-muted">{label}</p>
     </div>
   );
 }
@@ -58,16 +58,16 @@ function LoadingState({ label }: { label: string }) {
   return (
     <div role="status" aria-live="polite">
       <span className="sr-only">{label}</span>
-      <div className="grid grid-cols-2 gap-4 lg:grid-cols-4" aria-hidden="true">
+      <div className="grid grid-cols-2 gap-3 lg:grid-cols-4" aria-hidden="true">
         {[0, 1, 2, 3].map((i) => (
-          <div key={i} className="shimmer h-[106px] rounded-2xl" />
+          <div key={i} className="shimmer h-[84px] rounded-2xl" />
         ))}
       </div>
-      <div className="mt-4 grid gap-4 lg:grid-cols-2" aria-hidden="true">
-        <div className="shimmer h-[310px] rounded-2xl" />
-        <div className="shimmer h-[310px] rounded-2xl" />
+      <div className="mt-3 grid gap-3 lg:grid-cols-2" aria-hidden="true">
+        <div className="shimmer h-[240px] rounded-2xl" />
+        <div className="shimmer h-[240px] rounded-2xl" />
       </div>
-      <div className="shimmer mt-4 h-[186px] rounded-2xl" aria-hidden="true" />
+      <div className="shimmer mt-3 h-[150px] rounded-2xl" aria-hidden="true" />
     </div>
   );
 }
@@ -157,7 +157,7 @@ export default function GitHubSection() {
     return (
       <Reveal>
         {/* Headline stats */}
-        <div className="grid grid-cols-2 gap-4 lg:grid-cols-4">
+        <div className="grid grid-cols-2 gap-2.5 lg:grid-cols-4">
           <StatTile label={t.github.repos} value={formatNumber(data.user.public_repos)} />
           <StatTile label={t.github.followers} value={formatNumber(data.user.followers)} />
           <StatTile label={t.github.following} value={formatNumber(data.user.following)} />
@@ -168,9 +168,9 @@ export default function GitHubSection() {
           />
         </div>
 
-        <div className="mt-4 grid gap-4 lg:grid-cols-2">
+        <div className="mt-2.5 grid gap-2.5 lg:grid-cols-2">
           {/* Latest repositories */}
-          <div className="glass rounded-2xl p-5 sm:p-6">
+          <div className="glass rounded-2xl p-3.5 sm:p-4">
             <div className="flex items-center justify-between gap-3">
               <h3 className="eyebrow text-accent-ink">{t.github.latest}</h3>
               <a
@@ -185,7 +185,7 @@ export default function GitHubSection() {
               </a>
             </div>
 
-            <ul className="mt-3 space-y-1">
+            <ul className="mt-2 space-y-1">
               {repos.map((repo) => (
                 <li key={repo.id}>
                   <a
@@ -193,26 +193,26 @@ export default function GitHubSection() {
                     target="_blank"
                     rel="noopener noreferrer"
                     aria-label={`${repo.name} — ${t.github.viewRepo} (${t.projects.opensNewTab})`}
-                    className="group -mx-2 flex items-start gap-3 rounded-xl px-2 py-3 transition-colors hover:bg-panel-2"
+                    className="group -mx-2 flex items-start gap-3 rounded-xl px-2 py-2 transition-colors hover:bg-panel-2"
                   >
                     <RepoIcon className="mt-1 h-4 w-4 shrink-0 text-muted transition-colors group-hover:text-accent-ink" />
                     <span className="min-w-0 flex-1">
                       <span className="flex items-center gap-2">
-                        <span className="truncate font-mono text-[13px] font-medium text-ink transition-colors group-hover:text-accent-ink">
+                        <span className="truncate font-mono text-[12px] font-medium text-ink transition-colors group-hover:text-accent-ink">
                           {repo.name}
                         </span>
                         {repo.stargazers_count > 0 ? (
-                          <span className="inline-flex shrink-0 items-center gap-1 font-mono text-[10.5px] text-muted">
+                          <span className="inline-flex shrink-0 items-center gap-1 font-mono text-[10px] text-muted">
                             <StarIcon className="h-3 w-3" />
                             {repo.stargazers_count}
                             <span className="sr-only"> {t.github.stars}</span>
                           </span>
                         ) : null}
                       </span>
-                      <span className="mt-0.5 line-clamp-2 block text-[13px] leading-snug text-muted">
+                      <span className="mt-0.5 line-clamp-2 block text-[12px] leading-snug text-muted">
                         {repo.description ?? t.github.noDescription}
                       </span>
-                      <span className="mt-1.5 flex flex-wrap items-center gap-x-3 gap-y-1 font-mono text-[10.5px] text-muted">
+                      <span className="mt-1 flex flex-wrap items-center gap-x-3 gap-y-1 font-mono text-[10px] text-muted">
                         {repo.language ? (
                           <span className="inline-flex items-center gap-1.5">
                             <span
@@ -236,17 +236,17 @@ export default function GitHubSection() {
           </div>
 
           {/* Top languages */}
-          <div className="glass rounded-2xl p-5 sm:p-6">
+          <div className="glass rounded-2xl p-3.5 sm:p-4">
             <div className="flex flex-wrap items-baseline justify-between gap-x-3 gap-y-1">
               <h3 className="eyebrow text-accent-ink">{t.github.topLangs}</h3>
               <span className="font-mono text-[10px] text-muted">{t.github.langNote}</span>
             </div>
 
             {langs.length > 0 ? (
-              <ul className="mt-6 space-y-5">
+              <ul className="mt-4 space-y-3.5">
                 {langs.map((language) => (
                   <li key={language.name}>
-                    <div className="flex items-center justify-between gap-3 text-sm">
+                    <div className="flex items-center justify-between gap-3 text-[13px]">
                       <span className="inline-flex items-center gap-2 text-ink-soft">
                         <span
                           aria-hidden="true"
@@ -259,7 +259,7 @@ export default function GitHubSection() {
                         {Math.round(language.percent)}%
                       </span>
                     </div>
-                    <div aria-hidden="true" className="mt-2 h-1.5 overflow-hidden rounded-full bg-line">
+                    <div aria-hidden="true" className="mt-1.5 h-1 overflow-hidden rounded-full bg-line">
                       <div
                         className="h-full rounded-full"
                         style={{
@@ -278,7 +278,7 @@ export default function GitHubSection() {
         </div>
 
         {/* Contribution calendar */}
-        <div className="glass mt-4 rounded-2xl p-5 sm:p-6">
+        <div className="glass mt-3 rounded-2xl p-3.5 sm:p-4">
           <div className="flex flex-wrap items-center justify-between gap-2">
             <h3 className="eyebrow text-accent-ink">{t.github.contributions}</h3>
             {dateRange ? <p className="font-mono text-[11px] text-muted">{dateRange}</p> : null}
@@ -286,14 +286,14 @@ export default function GitHubSection() {
 
           {calendar && weeks.length > 0 ? (
             <>
-              <div ref={scrollRef} className="thin-scroll mt-5 overflow-x-auto pb-2">
+              <div ref={scrollRef} className="thin-scroll mt-4 overflow-x-auto pb-2">
                 <div
                   role="img"
                   aria-label={`${t.github.contributionSummary} — ${calendar.total} ${t.github.contributions.toLowerCase()} (${dateRange})`}
-                  className="flex w-max gap-[3px]"
+                  className="flex w-full min-w-[480px] gap-[2px]"
                 >
                   {weeks.map((week, weekIndex) => (
-                    <div key={weekIndex} className="flex flex-col gap-[3px]" aria-hidden="true">
+                    <div key={weekIndex} className="flex min-w-0 flex-1 flex-col gap-[2px]" aria-hidden="true">
                       {week.map((day, dayIndex) =>
                         day ? (
                           <span
@@ -301,11 +301,11 @@ export default function GitHubSection() {
                             title={tooltipFor(day)}
                             className={cn(
                               `contrib-${Math.min(4, Math.max(0, Math.round(day.level)))}`,
-                              "h-[11px] w-[11px] rounded-[2.5px]",
+                              "aspect-square w-full rounded-[2px]",
                             )}
                           />
                         ) : (
-                          <span key={`empty-${dayIndex}`} className="h-[11px] w-[11px]" />
+                          <span key={`empty-${dayIndex}`} className="aspect-square w-full" />
                         ),
                       )}
                     </div>
@@ -321,7 +321,7 @@ export default function GitHubSection() {
                 <div className="flex items-center gap-1.5 font-mono text-[10px] text-muted" aria-hidden="true">
                   <span>{t.github.less}</span>
                   {[0, 1, 2, 3, 4].map((level) => (
-                    <span key={level} className={`contrib-${level} h-[10px] w-[10px] rounded-[2px]`} />
+                    <span key={level} className={`contrib-${level} h-[8px] w-[8px] rounded-[2px]`} />
                   ))}
                   <span>{t.github.more}</span>
                 </div>

@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from "react";
-import { navSections, type NavSectionId } from "../lib/content";
+import { navSections, profile, type NavSectionId } from "../lib/content";
 import { useI18n } from "../lib/i18n";
 import { cn } from "../lib/utils";
 import { CloseIcon, MenuIcon, MoonIcon, SunIcon } from "./Icons";
@@ -98,9 +98,13 @@ export default function Nav({ theme, onToggleTheme }: NavProps) {
       <div className="mx-auto flex h-16 w-full max-w-6xl items-center gap-2 px-5 sm:h-[4.5rem] sm:px-8">
         {/* Brand */}
         <a href="#top" className="group flex shrink-0 items-center gap-2.5">
-          <span className="flex h-9 w-9 items-center justify-center rounded-xl bg-gradient-to-br from-accent to-accent-2 font-mono text-[12.5px] font-bold tracking-tight text-white shadow-[0_8px_20px_-8px_rgba(224,33,138,0.85)]">
-            KA
-          </span>
+          <img
+            src={profile.photoUrl}
+            alt=""
+            width={36}
+            height={36}
+            className="h-9 w-9 rounded-xl border border-line object-cover shadow-[0_8px_20px_-8px_rgba(224,33,138,0.85)]"
+          />
           <span className="hidden font-mono text-[13px] font-medium tracking-tight text-ink sm:inline">
             kenza<span className="text-accent-ink">.</span>amoura
           </span>

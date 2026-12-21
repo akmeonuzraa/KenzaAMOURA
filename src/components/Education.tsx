@@ -15,30 +15,30 @@ export default function Education() {
       title={t.education.title}
       intro={t.education.intro}
     >
-      <div className="grid gap-8 lg:grid-cols-[1.1fr_0.9fr] lg:gap-10">
+      <div className="grid items-start gap-4 lg:grid-cols-2 lg:gap-5">
         {/* Education */}
         <div>
           <h3 className="eyebrow flex items-center gap-3 text-accent-ink">
             <span aria-hidden="true" className="h-px w-6 bg-accent" />
             {t.education.educationLabel}
           </h3>
-          <ol className="mt-5 space-y-4">
+          <ol className="mt-3 space-y-2">
             {education.map((item, index) => (
               <li key={item.id}>
                 <Reveal delay={index * 0.06}>
-                  <article className="glass card-lift rounded-2xl p-5 sm:p-6">
+                  <article className="glass card-lift rounded-2xl p-3 sm:p-3.5">
                     <div className="flex flex-wrap items-center justify-between gap-2">
-                      <span className="chip border-accent/30 bg-accent/10 font-mono text-[11px] tracking-wide text-accent-ink">
+                      <span className="chip border-accent/30 bg-accent/10 font-mono text-[9px] tracking-wide text-accent-ink">
                         {item.period}
                       </span>
-                      <span aria-hidden="true" className="font-mono text-[10px] tracking-[0.2em] text-muted">
+                      <span aria-hidden="true" className="font-mono text-[9px] tracking-[0.2em] text-muted">
                         {String(index + 1).padStart(2, "0")}
                       </span>
                     </div>
-                    <h4 className="mt-4 text-base font-semibold leading-snug tracking-[-0.01em] text-ink sm:text-lg">
+                    <h4 className="mt-2.5 text-[13px] font-semibold leading-snug tracking-[-0.01em] text-ink sm:text-sm">
                       {pick(item.degree)}
                     </h4>
-                    {item.school ? <p className="mt-1.5 text-sm text-muted">{item.school}</p> : null}
+                    {item.school ? <p className="mt-0.5 text-xs text-muted">{item.school}</p> : null}
                   </article>
                 </Reveal>
               </li>
@@ -53,16 +53,16 @@ export default function Education() {
             {t.education.certLabel}
           </h3>
           <Reveal delay={0.08}>
-            <ol className="glass mt-5 divide-y divide-line overflow-hidden rounded-2xl">
+            <ol className="glass mt-3 divide-y divide-line overflow-hidden rounded-2xl">
               {certifications.map((cert, index) => (
-                <li key={cert.name} className="flex items-start gap-4 p-5">
-                  <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg border border-line bg-panel-2 text-accent-ink">
-                    <TrophyIcon className="h-4 w-4" />
+                <li key={cert.name} className="flex items-start gap-3 p-3.5">
+                  <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg border border-line bg-panel-2 text-accent-ink">
+                    <TrophyIcon className="h-3.5 w-3.5" />
                   </span>
                   <div className="min-w-0 flex-1">
-                    <p className="text-[0.95rem] font-medium leading-snug text-ink">{cert.name}</p>
+                    <p className="text-sm font-medium leading-snug text-ink">{cert.name}</p>
                     {cert.provider ? (
-                      <p className="mt-1 font-mono text-[11px] uppercase tracking-[0.14em] text-muted">{cert.provider}</p>
+                      <p className="mt-0.5 font-mono text-[10px] uppercase tracking-[0.14em] text-muted">{cert.provider}</p>
                     ) : null}
                   </div>
                   <span aria-hidden="true" className="pt-1 font-mono text-[10px] tracking-[0.16em] text-muted">

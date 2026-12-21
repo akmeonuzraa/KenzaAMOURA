@@ -82,7 +82,7 @@ Kenza_Amoura/
 │  ├─ fonts/                   # self-hosted woff2 (Inter, JetBrains Mono)
 │  ├─ images/profile.jpg      # portrait photo (4:5)
 │  ├─ covers/cover-*.svg       # 6 placeholder project covers
-│  └─ cv/kenza-amoura-cv.pdf   # placeholder CV PDF
+│  └─ cv/kenza-amoura-cv.pdf   # CV PDF
 └─ src/
    ├─ main.tsx
    ├─ App.tsx                  # layout, theme state, deferred ChatWidget
@@ -124,7 +124,7 @@ All placeholder assets are intentionally obvious. Replace them before going live
 | --- | --- | --- |
 | Portrait photo | `public/images/profile.jpg` (referenced by `profile.photoUrl` in `src/lib/content.ts`) | Already set from the supplied portrait; replace with a newer 4:5 portrait if desired |
 | Project covers (6) | `public/covers/cover-ged.svg`, `cover-elaramed.svg`, `cover-pneumonia.svg`, `cover-bigdata.svg`, `cover-3dtree.svg`, `cover-okser.svg` | Screenshots ~1200×750 (16:10). Either replace the files or update each `cover` path in `src/lib/content.ts` |
-| CV (PDF) | `public/cv/kenza-amoura-cv.pdf` (valid one-page placeholder PDF) | The real CV PDF. Keep the same filename or update `profile.cvUrl` |
+| CV (PDF) | `public/cv/kenza-amoura-cv.pdf` | Already present; replace with an updated CV while keeping the same filename (or update `profile.cvUrl`) |
 | Social preview | `public/og-image.png` (1200×630) | A final 1200×630 PNG/JPG |
 | Icons | `public/favicon.svg`, `public/apple-touch-icon.png` | Optional — replace with the final brand mark |
 | Domain URLs | `https://kenzaamoura.com/` in `index.html` (canonical, OG/Twitter URLs), `public/robots.txt`, `public/sitemap.xml` | The real production domain |
@@ -300,4 +300,4 @@ The frontend also builds for any static host (GitHub Pages, Cloudflare Pages sta
 2. **OKSER repository link** — the brief listed `https://github.com/akmeonuzraa/okser`, which returned **404** when this site was built. Confirm the repository is public or update the link in `src/lib/content.ts` (`projects` → `okser` → `links.repo`). The same repository URL is also referenced by the project card and modal.
 3. **Social handles** — LinkedIn (`in/kenza-amoura-9b334a1b9`), GitHub (`akmeonuzraa`), Instagram (`@kenza_amoura`), email and phone are taken from the brief; double-check them before sharing the site.
 4. **Resend sender** — `onboarding@resend.dev` works for testing only. Verify your sending domain and set `CONTACT_FROM_EMAIL` before launch.
-5. **Placeholder assets** — six project covers, CV PDF and OG image remain placeholders (the portrait is set to the supplied photo); see [Replacing the placeholders](#replacing-the-placeholders).
+5. **Placeholder assets** — six project covers and OG image remain placeholders (the portrait and CV are set); see [Replacing the placeholders](#replacing-the-placeholders).

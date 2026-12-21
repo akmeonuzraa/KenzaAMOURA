@@ -28,7 +28,7 @@ export default function Skills() {
 
   return (
     <Section id="skills" index="05" eyebrow={t.skills.eyebrow} title={t.skills.title} intro={t.skills.intro}>
-      <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+      <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
         {skillGroups.map((group, index) => {
           const Icon = skillIcons[group.icon];
           return (
@@ -37,19 +37,19 @@ export default function Skills() {
               delay={(index % 3) * 0.06}
               className={cn("h-full", group.wide && "sm:col-span-2 lg:col-span-3")}
             >
-              <article className="glass card-lift flex h-full flex-col rounded-2xl p-6">
-                <div className="flex items-center gap-3">
-                  <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg border border-line bg-panel-2 text-accent-ink">
-                    <Icon className="h-[1.1rem] w-[1.1rem]" />
+              <article className="glass card-lift flex h-full flex-col rounded-2xl p-3.5">
+                <div className="flex items-center gap-2.5">
+                  <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-lg border border-line bg-panel-2 text-accent-ink">
+                    <Icon className="h-3.5 w-3.5" />
                   </span>
-                  <h3 className="text-base font-semibold tracking-[-0.01em] text-ink">{pick(group.title)}</h3>
+                  <h3 className="text-[13px] font-semibold tracking-[-0.01em] text-ink">{pick(group.title)}</h3>
                 </div>
 
-                <ul className={cn("mt-5 flex flex-wrap gap-2", group.wide && "sm:gap-2.5")}>
+                <ul className={cn("mt-3 flex flex-wrap gap-1.5", group.wide && "sm:gap-2")}>
                   {group.items.map((item) => (
                     <li
                       key={item.en}
-                      className="rounded-full border border-line bg-panel-2 px-3 py-1.5 text-[0.8rem] leading-tight text-ink-soft transition-colors hover:border-accent/50 hover:text-ink"
+                      className="rounded-full border border-line bg-panel-2 px-2.5 py-1 text-[10.5px] leading-tight text-ink-soft transition-colors hover:border-accent/50 hover:text-ink"
                     >
                       {pick(item)}
                     </li>

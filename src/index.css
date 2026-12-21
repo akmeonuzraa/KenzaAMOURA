@@ -188,7 +188,7 @@
 
   .eyebrow {
     font-family: var(--font-code);
-    font-size: 0.6875rem;
+    font-size: 0.65rem;
     letter-spacing: 0.22em;
     text-transform: uppercase;
   }
@@ -200,8 +200,8 @@
     border-radius: 999px;
     border: 1px solid var(--line);
     background-color: var(--panel-2);
-    padding: 0.3rem 0.7rem;
-    font-size: 0.75rem;
+    padding: 0.25rem 0.6rem;
+    font-size: 0.7rem;
     line-height: 1.2;
     color: var(--ink-soft);
     white-space: nowrap;
@@ -213,8 +213,8 @@
     justify-content: center;
     gap: 0.5rem;
     border-radius: 999px;
-    padding: 0.8rem 1.35rem;
-    font-size: 0.875rem;
+    padding: 0.7rem 1.2rem;
+    font-size: 0.825rem;
     font-weight: 600;
     line-height: 1.1;
     letter-spacing: -0.005em;
@@ -256,8 +256,8 @@
 
   .icon-btn {
     display: inline-flex;
-    height: 2.25rem;
-    width: 2.25rem;
+    height: 2.05rem;
+    width: 2.05rem;
     align-items: center;
     justify-content: center;
     border-radius: 999px;
@@ -280,8 +280,8 @@
     border-radius: 0.85rem;
     border: 1px solid var(--line);
     background-color: color-mix(in srgb, var(--bg) 72%, transparent);
-    padding: 0.8rem 1rem;
-    font-size: 0.9rem;
+    padding: 0.65rem 0.85rem;
+    font-size: 0.85rem;
     color: var(--ink);
     outline: none;
     transition:
@@ -306,7 +306,7 @@
     display: block;
     margin-bottom: 0.4rem;
     font-family: var(--font-code);
-    font-size: 0.66rem;
+    font-size: 0.62rem;
     letter-spacing: 0.16em;
     text-transform: uppercase;
     color: var(--muted);
@@ -413,6 +413,39 @@
   }
 }
 
+/* Projects marquee: same continuous loop as the hero marquee. */
+.projects-marquee {
+  overflow: hidden;
+  -webkit-mask-image: linear-gradient(to right, transparent, #000 3%, #000 97%, transparent);
+  mask-image: linear-gradient(to right, transparent, #000 3%, #000 97%, transparent);
+}
+
+.projects-track {
+  display: flex;
+  width: max-content;
+  animation: marquee 60s linear infinite;
+  will-change: transform;
+}
+
+.projects-marquee:hover .projects-track,
+.projects-marquee:focus-within .projects-track,
+.projects-marquee:active .projects-track {
+  animation-play-state: paused;
+}
+
+/* Moments photo band in the About section: same loop, ~30% faster. */
+.moments-track {
+  display: flex;
+  width: max-content;
+  animation: marquee 30s linear infinite;
+  will-change: transform;
+}
+
+.moments-marquee:hover .moments-track,
+.moments-marquee:focus-within .moments-track {
+  animation-play-state: paused;
+}
+
 /* ------------------------------------------------------------------ */
 /*  Small effects                                                      */
 /* ------------------------------------------------------------------ */
@@ -515,7 +548,9 @@
     scroll-behavior: auto;
   }
 
-  .marquee-track {
+  .marquee-track,
+  .projects-track,
+  .moments-track {
     animation: none;
     transform: none;
   }

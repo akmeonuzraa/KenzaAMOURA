@@ -83,7 +83,7 @@ export default function Hero() {
   const newTab = ` (${t.projects.opensNewTab})`;
 
   return (
-    <section id="top" aria-labelledby="hero-title" className="relative overflow-hidden pb-14 pt-28 sm:pb-20 sm:pt-32 lg:pb-24 lg:pt-36">
+    <section id="top" aria-labelledby="hero-title" className="relative overflow-hidden pb-8 pt-20 sm:pb-10 sm:pt-24 lg:pb-12 lg:pt-28">
       {/* Ambient glows */}
       <div
         aria-hidden="true"
@@ -94,7 +94,7 @@ export default function Hero() {
         className="pointer-events-none absolute -left-40 top-1/3 h-[420px] w-[420px] rounded-full bg-accent-2/10 blur-[120px]"
       />
 
-      <div className="relative mx-auto grid w-full max-w-6xl items-center gap-14 px-5 sm:px-8 lg:grid-cols-[1.08fr_0.92fr] lg:gap-8">
+      <div className="relative mx-auto grid w-full max-w-6xl items-center gap-10 px-5 sm:px-8 lg:grid-cols-[1.08fr_0.92fr] lg:gap-8">
         {/* Copy */}
         <div className="relative z-10">
           <p className="inline-flex items-center gap-2.5 rounded-full border border-line bg-panel px-3.5 py-1.5 font-mono text-[11px] tracking-wide text-ink-soft">
@@ -104,7 +104,7 @@ export default function Hero() {
 
           <h1
             id="hero-title"
-            className="mt-6 text-[clamp(3.4rem,11vw,7rem)] font-semibold leading-[0.88] tracking-[-0.05em]"
+            className="mt-5 text-[clamp(3rem,9.5vw,6.2rem)] font-semibold leading-[0.88] tracking-[-0.05em]"
           >
             <span className="block font-light text-ink">{profile.firstName}</span>
             <span className="text-gradient block pb-1 font-extrabold">{profile.lastName}</span>
@@ -114,7 +114,7 @@ export default function Hero() {
             {pick(profile.role)}
           </p>
 
-          <p className="mt-4 max-w-xl text-xl leading-snug text-ink-soft sm:text-2xl">{pick(profile.tagline)}</p>
+          <p className="mt-4 max-w-xl text-lg leading-snug text-ink-soft sm:text-xl">{pick(profile.tagline)}</p>
 
           <div className="mt-6 flex flex-wrap items-center gap-x-5 gap-y-2 font-mono text-[11px] text-muted">
             <span className="inline-flex items-center gap-1.5">

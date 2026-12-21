@@ -673,11 +673,11 @@ export default function Contact() {
   };
 
   return (
-    <Section id="contact" index="10" eyebrow={t.contact.eyebrow} title={t.contact.title} intro={t.contact.intro}>
-      <div className="grid items-start gap-6 lg:grid-cols-[0.82fr_1.18fr] lg:gap-8">
+    <Section id="contact" index="09" eyebrow={t.contact.eyebrow} title={t.contact.title} intro={t.contact.intro}>
+      <div className="grid items-start gap-4 lg:grid-cols-[0.82fr_1.18fr] lg:gap-5">
         {/* Context column */}
         <Reveal>
-          <div className="glass rounded-3xl p-6 sm:p-7 lg:sticky lg:top-28">
+          <div className="glass rounded-3xl p-5 sm:p-6 lg:sticky lg:top-28">
             <p className="eyebrow text-accent-ink">{t.contact.openTo}</p>
             <ul className="mt-4 space-y-3">
               {t.contact.openToItems.map((item) => (
@@ -718,7 +718,7 @@ export default function Contact() {
 
         {/* Forms */}
         <Reveal delay={0.08}>
-          <div className="glass rounded-3xl p-5 sm:p-7">
+          <div className="glass rounded-3xl p-4 sm:p-6">
             {/* Tabs */}
             <div
               role="tablist"
@@ -742,7 +742,7 @@ export default function Contact() {
                     onClick={() => selectTab(type)}
                     onKeyDown={(event) => onTabKeyDown(event, type)}
                     className={cn(
-                      "rounded-xl px-3.5 py-2.5 text-[13px] font-medium transition-colors sm:py-2",
+                      "rounded-xl px-3.5 py-2.5 text-xs font-medium transition-colors sm:py-2",
                       selected
                         ? "bg-accent-strong text-white shadow-[0_8px_20px_-10px_rgba(224,33,138,0.8)]"
                         : "text-muted hover:bg-panel-2 hover:text-ink",
@@ -779,7 +779,7 @@ export default function Contact() {
                     noValidate
                     onSubmit={handleSubmit}
                     aria-busy={status === "sending"}
-                    className="mt-5 space-y-4"
+                    className="mt-4 space-y-3.5"
                   >
                     {/* Honeypot — hidden from humans, tempting to bots */}
                     <div aria-hidden="true" className="absolute -left-[9999px] top-auto h-px w-px overflow-hidden">

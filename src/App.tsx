@@ -1,6 +1,6 @@
 import { lazy, Suspense, useEffect, useState } from "react";
 import About from "./components/About";
-import Connect from "./components/Connect";
+// import Connect from "./components/Connect";
 import Contact from "./components/Contact";
 import Education from "./components/Education";
 import Experience from "./components/Experience";
@@ -86,7 +86,7 @@ export default function App() {
         <Education />
         <About />
         <GitHubSection />
-        <Connect />
+        {/* <Connect /> */}
         <Contact />
       </main>
 

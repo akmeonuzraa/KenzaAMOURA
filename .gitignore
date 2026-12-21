@@ -9,4 +9,10 @@ dist-ssr
 .vercel
 .DS_Store
 *.tsbuildinfo
+*.tmp
+~$*
+.~lock.*
 npm-debug.log*
+
+.vercel
+.env*

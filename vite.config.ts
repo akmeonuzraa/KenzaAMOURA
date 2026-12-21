@@ -11,6 +11,13 @@ export default defineConfig(({ mode }) => {
 
   return {
     plugins: [react(), tailwindcss(), localApi({ ...process.env, ...env })],
+    server: {
+      watch: {
+        // Office can leave locked temp files in public/ (e.g. while editing the CV PDF);
+        // ignoring them prevents the file watcher from crashing the dev server.
+        ignored: ["**/*.tmp", "**/~$*", "**/.~lock.*"],
+      },
+    },
     build: {
       target: "es2022",
       cssCodeSplit: true,

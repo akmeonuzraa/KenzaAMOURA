@@ -76,7 +76,7 @@ export default function Connect() {
 
   return (
     <Section id="connect" index="09" eyebrow={t.connect.eyebrow} title={t.connect.title} intro={t.connect.intro}>
-      <ul className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+      <ul className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
         {items.map((item, index) => {
           const Icon = item.icon;
           const externalProps = item.external
@@ -90,14 +90,14 @@ export default function Connect() {
                   href={item.href}
                   {...externalProps}
                   {...downloadProps}
-                  className="glass card-lift group flex h-full items-center gap-4 rounded-2xl p-5"
+                  className="glass card-lift group flex h-full items-center gap-3 rounded-2xl p-3.5"
                 >
-                  <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl border border-line bg-panel-2 text-accent-ink transition-colors group-hover:border-accent/40">
-                    <Icon className="h-[1.15rem] w-[1.15rem]" />
+                  <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-xl border border-line bg-panel-2 text-accent-ink transition-colors group-hover:border-accent/40">
+                    <Icon className="h-4 w-4" />
                   </span>
                   <span className="min-w-0 flex-1">
                     <span className="eyebrow block text-[10px] text-muted">{item.label}</span>
-                    <span className="mt-1 block truncate text-[0.95rem] font-medium text-ink transition-colors group-hover:text-accent-ink">
+                    <span className="mt-0.5 block truncate text-[13px] font-medium text-ink transition-colors group-hover:text-accent-ink">
                       {item.value}
                     </span>
                     {item.external ? <span className="sr-only"> ({t.connect.opensNewTab})</span> : null}

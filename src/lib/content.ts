@@ -142,6 +142,8 @@ export interface ExperienceItem {
   location: L;
   bullets: LA;
   tech: string[];
+  /** Optional small photo strip (paths under /public). */
+  photos?: { src: string; alt: L }[];
 }
 
 export const experience: ExperienceItem[] = [
@@ -167,6 +169,20 @@ export const experience: ExperienceItem[] = [
       ],
     ),
     tech: ["Python", "pandas", "scikit-learn", "SQL / MySQL", "FastAPI", "Docker", "GitHub Actions", "Git", "Laravel", "Next.js"],
+    photos: [
+      {
+        src: "/images/moments/soread-2m-1.jpg",
+        alt: loc("SOREAD-2M television studio", "Studio de télévision SOREAD-2M"),
+      },
+      {
+        src: "/images/moments/soread-2m-2.jpg",
+        alt: loc("SOREAD-2M set", "Plateau SOREAD-2M"),
+      },
+      {
+        src: "/images/moments/soread-2m-3.jpg",
+        alt: loc("Working at SOREAD-2M", "Au travail chez SOREAD-2M"),
+      },
+    ],
   },
   {
     id: "okser",
@@ -336,7 +352,7 @@ export const projects: Project[] = [
       "Interactive 3D visualization of the hierarchy and cross-pollination between Computer Science and Cultural domains.",
       "Visualisation 3D interactive de la hiérarchie et des croisements entre les domaines informatiques et culturels.",
     ),
-    cover: "/covers/cover-3dtree.svg",
+    cover: "/covers/cover-3dtree.png",
     tags: ["Three.js", "React", "TypeScript"],
     links: { repo: "https://github.com/akmeonuzraa/3D-Tree" },
     context: loc(
@@ -363,9 +379,9 @@ export const projects: Project[] = [
       "Corporate website rebuilt with Vite, TypeScript and Tailwind CSS, versioned on GitHub and deployed on Netlify.",
       "Site vitrine refondu avec Vite, TypeScript et Tailwind CSS, versionné sur GitHub et déployé sur Netlify.",
     ),
-    cover: "/covers/cover-okser.svg",
+    cover: "/covers/cover-okser.png",
     tags: ["Vite", "TypeScript", "Tailwind CSS", "Netlify"],
-    links: { repo: "https://github.com/akmeonuzraa/okser" },
+    links: { repo: "https://github.com/akmeonuzraa/Okser_Maroc", demo: "https://okser-maroc-rk37.vercel.app/" },
     context: loc(
       "Built during my internship at OKSER Maroc (Casablanca) to replace the company's existing website.",
       "Réalisé pendant mon stage chez OKSER Maroc (Casablanca) pour remplacer le site existant de l'entreprise.",
@@ -548,7 +564,7 @@ export const certifications: Certification[] = [
 /* ------------------------------------------------------------------ */
 
 export const quickFacts: { key: string; value: L }[] = [
-  { key: "location", value: loc("Morocco — open to Casablanca", "Maroc — ouverte à Casablanca") },
+  { key: "location", value: loc("Morocco — open to relocate", "Maroc — ouverte à déménager") },
   {
     key: "languages",
     value: loc(
@@ -563,11 +579,35 @@ export const quickFacts: { key: string; value: L }[] = [
   {
     key: "activities",
     value: loc(
-      "Enactus Universiapolis — “Flavors of Souss” · Boosthub — “Cortex Networking Monitoring”",
-      "Enactus Universiapolis — « Flavors of Souss » · Boosthub — « Cortex Networking Monitoring »",
+      "Enactus Universiapolis — “Flavors of Souss” · BoostHub 72h hackathon (7-month incubation prize) · FEECRA 2026 — 1st prize, Best Entrepreneurial Potential · Cortex Network Monitoring",
+      "Enactus Universiapolis — « Flavors of Souss » · Hackathon 72h BoostHub (prix : 7 mois d'incubation) · FEECRA 2026 — 1er prix, Meilleur potentiel entrepreneurial · Cortex Network Monitoring",
     ),
   },
   { key: "aka", value: loc("Zaken — what my friends call me", "Zaken — le surnom que me donnent mes amis") },
+];
+
+/** Small photo strip shown in the About section. */
+export const moments: { src: string; caption: L }[] = [
+  { src: "/images/moments/hackathon-72h.jpg", caption: loc("Hackathon 72h", "Hackathon 72h") },
+  { src: "/images/moments/hackathon-72h-2.jpg", caption: loc("Hackathon 72h", "Hackathon 72h") },
+  { src: "/images/moments/feecra-2026-1.jpg", caption: loc("FEECRA 2026", "FEECRA 2026") },
+  { src: "/images/moments/feecra-2026-2.jpg", caption: loc("1st prize", "1er prix") },
+  { src: "/images/moments/feecra-2026-3.jpg", caption: loc("FEECRA 2026", "FEECRA 2026") },
+  { src: "/images/moments/sky-sunset.jpg", caption: loc("Sunset", "Coucher") },
+  { src: "/images/moments/sky-sunset-2.jpg", caption: loc("Sunset", "Coucher") },
+  { src: "/images/moments/sky-moon.jpg", caption: loc("Moon", "Lune") },
+  { src: "/images/moments/sky-moonrise.jpg", caption: loc("Moonrise", "Lever de lune") },
+  { src: "/images/moments/sky-clouds.jpg", caption: loc("Clouds", "Nuages") },
+  { src: "/images/moments/gym.jpg", caption: loc("Gym", "Muscu") },
+  { src: "/images/moments/iot.jpg", caption: loc("IoT", "IoT") },
+  { src: "/images/moments/iot-2.jpg", caption: loc("IoT", "IoT") },
+  { src: "/images/moments/iot-3.jpg", caption: loc("IoT", "IoT") },
+  { src: "/images/moments/soread-2m-4.jpg", caption: loc("Radio 2M", "Radio 2M") },
+  { src: "/images/moments/soread-2m-5.jpg", caption: loc("2M trucks", "Camions 2M") },
+  { src: "/images/moments/soread-2m-6.jpg", caption: loc("2M HQ", "Siège 2M") },
+  { src: "/images/moments/soread-2m-7.jpg", caption: loc("Badge", "Badge") },
+  { src: "/images/moments/soread-2m-8.jpg", caption: loc("Report", "Rapport") },
+  { src: "/images/moments/jee.jpg", caption: loc("JEE", "JEE") },
 ];
 
 /* ------------------------------------------------------------------ */
