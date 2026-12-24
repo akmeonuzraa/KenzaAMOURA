@@ -401,41 +401,40 @@
   }
 }
 
-/* Projects marquee: same continuous loop as the hero marquee. */
+/* Scrollable project / photo bands: the JS scroller drives the loop and
+   converts wheel + touchpad input into left/right movement. Hover changes nothing. */
 .projects-marquee {
-  overflow: hidden;
+  position: relative;
   -webkit-mask-image: linear-gradient(to right, transparent, #000 3%, #000 97%, transparent);
   mask-image: linear-gradient(to right, transparent, #000 3%, #000 97%, transparent);
+}
+
+.marquee-scroller {
+  overflow-x: auto;
+  overflow-y: hidden;
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+  overscroll-behavior-x: contain;
+  -webkit-overflow-scrolling: touch;
+}
+
+.marquee-scroller::-webkit-scrollbar {
+  display: none;
 }
 
 .projects-track {
   display: flex;
   width: max-content;
-  animation: marquee 30s linear infinite;
-  will-change: transform;
 }
 
-.projects-marquee:hover .projects-track,
-.projects-marquee:focus-within .projects-track,
-.projects-marquee:active .projects-track {
-  animation-play-state: paused;
-}
-
-/* Moments photo band in the About section: same loop, ~30% faster. */
+/* Moments photo band in the About section: same loop. */
 .moments-marquee {
-  overflow: hidden;
+  position: relative;
 }
 
 .moments-track {
   display: flex;
   width: max-content;
-  animation: marquee 30s linear infinite;
-  will-change: transform;
-}
-
-.moments-marquee:hover .moments-track,
-.moments-marquee:focus-within .moments-track {
-  animation-play-state: paused;
 }
 
 /* ------------------------------------------------------------------ */
@@ -540,9 +539,7 @@
     scroll-behavior: auto;
   }
 
-  .marquee-track,
-  .projects-track,
-  .moments-track {
+  .marquee-track {
     animation: none;
     transform: none;
   }

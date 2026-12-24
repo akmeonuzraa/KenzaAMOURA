@@ -1,5 +1,6 @@
 import { moments, quickFacts } from "../lib/content";
 import { useI18n } from "../lib/i18n";
+import MarqueeScroller from "./MarqueeScroller";
 import Reveal from "./Reveal";
 import Section from "./Section";
 import ZoomImage from "./ZoomImage";
@@ -87,31 +88,34 @@ export default function About() {
 
       {/* Looping photo band: moments, hobbies & milestones */}
       <Reveal delay={0.16}>
-        <div className="moments-marquee mt-5 pt-4">
-          <div className="moments-track">
-            {[0, 1].map((half) => (
-              <ul key={half} className="flex shrink-0 gap-3 pr-3" aria-hidden={half === 1 || undefined}>
-                {moments.map((moment) => (
-                  <li key={moment.src} className="shrink-0">
-                    <figure className="w-20 sm:w-24">
-                      <ZoomImage
-                        src={moment.src}
-                        alt={pick(moment.caption)}
-                        caption={pick(moment.caption)}
-                        width={192}
-                        height={192}
-                        className="relative aspect-square w-full cursor-default select-none rounded-lg border border-line object-cover [-webkit-user-drag:none]"
-                      />
-                      <figcaption className="mt-1.5 font-mono text-[9px] uppercase leading-snug tracking-[0.12em] text-muted">
-                        {pick(moment.caption)}
-                      </figcaption>
-                    </figure>
-                  </li>
-                ))}
-              </ul>
-            ))}
-          </div>
-        </div>
+        <MarqueeScroller
+          className="moments-marquee mt-5 pt-4"
+          trackClassName="moments-track"
+          cycleSeconds={30}
+        >
+          {[0, 1].map((half) => (
+            <ul key={half} className="flex shrink-0 gap-3 pr-3" aria-hidden={half === 1 || undefined}>
+              {moments.map((moment) => (
+                <li key={moment.src} className="shrink-0">
+                  <figure className="w-20 sm:w-24">
+                    <ZoomImage
+                      src={moment.src}
+                      alt={pick(moment.caption)}
+                      caption={pick(moment.caption)}
+                      width={192}
+                      height={192}
+                      zoom={false}
+                      className="relative aspect-square w-full cursor-default select-none rounded-lg border border-line object-cover [-webkit-user-drag:none]"
+                    />
+                    <figcaption className="mt-1.5 font-mono text-[9px] uppercase leading-snug tracking-[0.12em] text-muted">
+                      {pick(moment.caption)}
+                    </figcaption>
+                  </figure>
+                </li>
+              ))}
+            </ul>
+          ))}
+        </MarqueeScroller>
       </Reveal>
     </Section>
   );

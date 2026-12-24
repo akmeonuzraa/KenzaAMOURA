@@ -13,6 +13,8 @@ interface ZoomImageProps {
   className?: string;
   /** How many times the thumbnail width the preview is. */
   factor?: number;
+  /** Show the enlarged preview on hover. Set false to keep the image static. */
+  zoom?: boolean;
 }
 
 /**
@@ -20,7 +22,7 @@ interface ZoomImageProps {
  * The preview is portalled to <body> so no overflow container can clip it.
  * Right-click and drag are disabled: the image is not meant to be saved.
  */
-export default function ZoomImage({ src, alt, caption, width, height, className, factor = 1.5 }: ZoomImageProps) {
+export default function ZoomImage({ src, alt, caption, width, height, className, factor = 1.5, zoom = true }: ZoomImageProps) {
   const [preview, setPreview] = useState<Preview | null>(null);
 
   return (
@@ -34,25 +36,29 @@ export default function ZoomImage({ src, alt, caption, width, height, className,
         decoding="async"
         draggable={false}
         onContextMenu={(event) => event.preventDefault()}
-        onMouseEnter={(event) => {
-          const rect = event.currentTarget.getBoundingClientRect();
-          const size = rect.width * factor;
-          const above = rect.top > size + 64;
-          setPreview({
-            src,
-            caption: caption ?? alt,
-            left: rect.left + rect.width / 2,
-            top: above ? rect.top - 10 : rect.bottom + 10,
-            size,
-            above,
-          });
-        }}
-        onMouseLeave={() => setPreview(null)}
+        onMouseEnter={
+          zoom
+            ? (event) => {
+                const rect = event.currentTarget.getBoundingClientRect();
+                const size = rect.width * factor;
+                const above = rect.top > size + 64;
+                setPreview({
+                  src,
+                  caption: caption ?? alt,
+                  left: rect.left + rect.width / 2,
+                  top: above ? rect.top - 10 : rect.bottom + 10,
+                  size,
+                  above,
+                });
+              }
+            : undefined
+        }
+        onMouseLeave={zoom ? () => setPreview(null) : undefined}
         className={className}
       />
 
       {createPortal(
-        preview ? (
+        zoom && preview ? (
           <figure
             aria-hidden="true"
             className={`pointer-events-none fixed z-[9999] -translate-x-1/2 ${preview.above ? "-translate-y-full" : ""}`}
