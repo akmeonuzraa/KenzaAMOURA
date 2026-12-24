@@ -52,7 +52,7 @@ function TypingBubble({ label }: { label: string }) {
 
 /**
  * Floating "Ask my AI" assistant.
- * Talks to the serverless function at /api/chat — the LLM API key never
+ * Talks to the serverless function at /api/chat -- the LLM API key never
  * reaches the browser. The system prompt and facts live server-side.
  */
 export default function ChatWidget() {

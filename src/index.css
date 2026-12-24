@@ -2,7 +2,7 @@
 
 /* ------------------------------------------------------------------ */
 /*  Self-hosted variable fonts (SIL Open Font License)                 */
-/*  Files live in /public/fonts — only the Latin subset is shipped,    */
+/*  Files live in /public/fonts -- only the Latin subset is shipped,    */
 /*  keeping the page free of third-party font requests.                */
 /* ------------------------------------------------------------------ */
 
@@ -363,18 +363,6 @@
     radial-gradient(50% 45% at 50% 100%, var(--glow) 0%, transparent 75%);
 }
 
-.atmosphere::before {
-  content: "";
-  position: absolute;
-  inset: 0;
-  background-image:
-    linear-gradient(to right, var(--grid-line) 1px, transparent 1px),
-    linear-gradient(to bottom, var(--grid-line) 1px, transparent 1px);
-  background-size: 72px 72px;
-  -webkit-mask-image: radial-gradient(ellipse 80% 55% at 50% 0%, #000 30%, transparent 78%);
-  mask-image: radial-gradient(ellipse 80% 55% at 50% 0%, #000 30%, transparent 78%);
-}
-
 .atmosphere::after {
   content: "";
   position: absolute;
@@ -423,7 +411,7 @@
 .projects-track {
   display: flex;
   width: max-content;
-  animation: marquee 60s linear infinite;
+  animation: marquee 30s linear infinite;
   will-change: transform;
 }
 
@@ -434,6 +422,10 @@
 }
 
 /* Moments photo band in the About section: same loop, ~30% faster. */
+.moments-marquee {
+  overflow: hidden;
+}
+
 .moments-track {
   display: flex;
   width: max-content;

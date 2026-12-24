@@ -81,7 +81,7 @@ export default function ParticleField({ className }: { className?: string }) {
         powerPreference: "low-power",
       });
     } catch {
-      // No WebGL (or blocked) — the CSS glow behind the hero is the fallback.
+      // No WebGL (or blocked) -- the CSS glow behind the hero is the fallback.
       return;
     }
 

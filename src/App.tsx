@@ -15,7 +15,7 @@ import Skills from "./components/Skills";
 import WhatIDo from "./components/WhatIDo";
 import { useI18n } from "./lib/i18n";
 
-// The chat widget is not needed for first paint — loaded once the page is idle.
+// The chat widget is not needed for first paint -- loaded once the page is idle.
 const ChatWidget = lazy(() => import("./components/ChatWidget"));
 
 function readInitialTheme(): Theme {
@@ -38,7 +38,7 @@ export default function App() {
     try {
       window.localStorage.setItem("kenza.theme", theme);
     } catch {
-      /* storage blocked — theme simply won't persist */
+      /* storage blocked -- theme simply won't persist */
     }
   }, [theme]);
 

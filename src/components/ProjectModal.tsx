@@ -160,6 +160,32 @@ export default function ProjectModal({ project, onClose }: ProjectModalProps) {
               </h2>
               <p className="mt-3 text-base leading-relaxed text-ink-soft">{pick(project.summary)}</p>
 
+              {project.screenshots?.length ? (
+                <div className="mt-7">
+                  <h3 className="eyebrow text-accent-ink">{t.projects.screenshots}</h3>
+                  <div className="mt-3 columns-1 gap-3 sm:columns-2 [&>*]:mb-3 [&>*]:break-inside-avoid">
+                    {project.screenshots.map((shot) => (
+                      <a
+                        key={shot.src}
+                        href={shot.src}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        aria-label={`${pick(shot.alt)} (${t.projects.opensNewTab})`}
+                        className="group block overflow-hidden rounded-xl border border-line bg-bg-soft transition-colors hover:border-accent focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent-ink"
+                      >
+                        <img
+                          src={shot.src}
+                          alt={pick(shot.alt)}
+                          loading="lazy"
+                          decoding="async"
+                          className="h-auto w-full transition-transform duration-500 ease-out group-hover:scale-[1.02]"
+                        />
+                      </a>
+                    ))}
+                  </div>
+                </div>
+              ) : null}
+
               <div className="mt-7">
                 <h3 className="eyebrow text-accent-ink">{t.projects.context}</h3>
                 <p className="mt-3 text-[0.95rem] leading-relaxed text-muted">{pick(project.context)}</p>

@@ -1,6 +1,6 @@
 /**
  * Single source of truth for every fact shown on the site.
- * All copy is strictly derived from Kenza's brief — no invented metrics, dates or employers.
+ * All copy is strictly derived from Kenza's brief -- no invented metrics, dates or employers.
  */
 
 export type Lang = "en" | "fr";
@@ -30,12 +30,12 @@ export const profile = {
   location: loc("Casablanca / Agadir, Morocco", "Casablanca / Agadir, Maroc"),
   timezone: "GMT+1",
   timeZoneIana: "Africa/Casablanca",
-  availability: loc("Available for a PFE internship — 2027", "Disponible pour un stage PFE — 2027"),
+  availability: loc("Available for a PFE internship -- 2027", "Disponible pour un stage PFE -- 2027"),
   /** Replace with the final PDF: public/cv/kenza-amoura-cv.pdf */
   cvUrl: "/cv/kenza-amoura-cv.pdf",
   /** Portrait: 4:5 crop of the provided photo. */
   photoUrl: "/images/profile.jpg",
-  /** Social preview image — replace with a 1200×630 PNG/JPG of your own. */
+  /** Social preview image -- replace with a 1200×630 PNG/JPG of your own. */
   ogImage: "/og-image.png",
 } as const;
 
@@ -52,7 +52,7 @@ export const socials = {
 } as const;
 
 /* ------------------------------------------------------------------ */
-/*  01 — What I do                                                     */
+/*  01 -- What I do                                                     */
 /* ------------------------------------------------------------------ */
 
 export type WhatCardId = "data" | "genai" | "software";
@@ -91,15 +91,15 @@ export const whatCards: WhatCard[] = [
     no: "03",
     title: loc("Software & Delivery", "Logiciel & livraison"),
     body: loc(
-      "APIs, Docker and CI/CD — backend architecture that gets models out of the notebook and into use.",
-      "API, Docker et CI/CD — une architecture backend qui fait sortir les modèles du notebook pour les mettre en service.",
+      "APIs, Docker and CI/CD -- backend architecture that gets models out of the notebook and into use.",
+      "API, Docker et CI/CD -- une architecture backend qui fait sortir les modèles du notebook pour les mettre en service.",
     ),
     tags: locList(["APIs", "Docker", "CI/CD", "Backend"], ["API", "Docker", "CI/CD", "Backend"]),
   },
 ];
 
 /* ------------------------------------------------------------------ */
-/*  02 — Position / Focus / Previous                                   */
+/*  02 -- Position / Focus / Previous                                   */
 /* ------------------------------------------------------------------ */
 
 export const position = {
@@ -130,7 +130,7 @@ export const previousRoles: { role: L; company: string; location: L }[] = [
 ];
 
 /* ------------------------------------------------------------------ */
-/*  03 — Experience                                                    */
+/*  03 -- Experience                                                    */
 /* ------------------------------------------------------------------ */
 
 export interface ExperienceItem {
@@ -207,7 +207,7 @@ export const experience: ExperienceItem[] = [
 ];
 
 /* ------------------------------------------------------------------ */
-/*  04 — Projects                                                      */
+/*  04 -- Projects                                                      */
 /* ------------------------------------------------------------------ */
 
 export interface Project {
@@ -221,6 +221,8 @@ export interface Project {
   context: L;
   built: LA;
   stack: string[];
+  /** Optional app screenshots shown in the project detail modal. */
+  screenshots?: { src: string; alt: L }[];
 }
 
 export const projects: Project[] = [
@@ -257,15 +259,45 @@ export const projects: Project[] = [
   },
   {
     id: "elaramed",
-    title: "elaraMed — Rare Disease Triage Support",
+    title: "elaraMed -- Rare Disease Triage Support",
     category: loc("Machine Learning · NLP · LLM", "Machine Learning · NLP · LLM"),
     summary: loc(
       "A full data pipeline and triage-support model covering 1,606 rare diseases from Orphanet and the WHO.",
       "Un pipeline complet de données et un modèle d'aide au triage couvrant 1 606 maladies rares issues d'Orphanet et de l'OMS.",
     ),
-    cover: "/covers/cover-elaramed.svg",
+    cover: "/images/projects/elaramed/elaramed-3.jpg",
     tags: ["Python", "scikit-learn", "XGBoost", "FastAPI"],
     links: { repo: "https://github.com/akmeonuzraa/elaraMed" },
+    screenshots: [
+      {
+        src: "/images/projects/elaramed/elaramed-4.jpg",
+        alt: loc(
+          "elaraMed home page with the symptom selection and prediction panels",
+          "Page d'accueil elaraMed avec les panneaux de sélection des symptômes et de prédiction",
+        ),
+      },
+      {
+        src: "/images/projects/elaramed/elaramed-3.jpg",
+        alt: loc(
+          "Symptom selection and prediction results side by side",
+          "Sélection des symptômes et résultats de la prédiction côte à côte",
+        ),
+      },
+      {
+        src: "/images/projects/elaramed/elaramed-2.jpg",
+        alt: loc(
+          "3D body view for selecting the painful area",
+          "Vue 3D du corps pour sélectionner la zone douloureuse",
+        ),
+      },
+      {
+        src: "/images/projects/elaramed/elaramed-1.png",
+        alt: loc(
+          "Safety questions form before analysing symptoms",
+          "Formulaire de questions de sécurité avant l'analyse des symptômes",
+        ),
+      },
+    ],
     context: loc(
       "An end-to-end machine learning project on rare diseases, taken from raw public data to a deployed service.",
       "Un projet de machine learning de bout en bout sur les maladies rares, des données publiques brutes jusqu'au service déployé.",
@@ -410,7 +442,7 @@ export const otherRepos: { name: string; language: string }[] = [
 ];
 
 /* ------------------------------------------------------------------ */
-/*  05 — Skills                                                        */
+/*  05 -- Skills                                                        */
 /* ------------------------------------------------------------------ */
 
 export type SkillIcon =
@@ -514,7 +546,7 @@ export const skillGroups: SkillGroup[] = [
 ];
 
 /* ------------------------------------------------------------------ */
-/*  06 — Education & certifications                                    */
+/*  06 -- Education & certifications                                    */
 /* ------------------------------------------------------------------ */
 
 export interface EducationItem {
@@ -529,7 +561,7 @@ export const education: EducationItem[] = [
   {
     id: "universiapolis",
     period: "2024–2027",
-    degree: loc("Engineering cycle — Big Data & AI specialization", "Cycle ingénieur — spécialité Big Data & IA"),
+    degree: loc("Engineering cycle -- Big Data & AI specialization", "Cycle ingénieur -- spécialité Big Data & IA"),
     school: "Universiapolis, École Polytechnique d'Agadir",
   },
   {
@@ -541,7 +573,7 @@ export const education: EducationItem[] = [
   {
     id: "bac",
     period: "2021",
-    degree: loc('Baccalaureate in Physical Sciences, French option (BIOF) — Honors "Mention Bien"', 'Baccalauréat Sciences Physiques, option française (BIOF) — mention Bien'),
+    degree: loc('Baccalaureate in Physical Sciences, French option (BIOF) -- Honors "Mention Bien"', 'Baccalauréat Sciences Physiques, option française (BIOF) -- mention Bien'),
     school: "",
   },
 ];
@@ -560,11 +592,11 @@ export const certifications: Certification[] = [
 ];
 
 /* ------------------------------------------------------------------ */
-/*  07 — About / quick facts                                           */
+/*  07 -- About / quick facts                                           */
 /* ------------------------------------------------------------------ */
 
 export const quickFacts: { key: string; value: L }[] = [
-  { key: "location", value: loc("Morocco — open to relocate", "Maroc — ouverte à déménager") },
+  { key: "location", value: loc("Morocco -- open to relocate", "Maroc -- ouverte à déménager") },
   {
     key: "languages",
     value: loc(
@@ -579,11 +611,11 @@ export const quickFacts: { key: string; value: L }[] = [
   {
     key: "activities",
     value: loc(
-      "Enactus Universiapolis — “Flavors of Souss” · BoostHub 72h hackathon (7-month incubation prize) · FEECRA 2026 — 1st prize, Best Entrepreneurial Potential · Cortex Network Monitoring",
-      "Enactus Universiapolis — « Flavors of Souss » · Hackathon 72h BoostHub (prix : 7 mois d'incubation) · FEECRA 2026 — 1er prix, Meilleur potentiel entrepreneurial · Cortex Network Monitoring",
+      "Enactus Universiapolis -- “Flavors of Souss” · BoostHub 72h hackathon (7-month incubation prize) · FEECRA 2026 -- 1st prize, Best Entrepreneurial Potential · Cortex Network Monitoring",
+      "Enactus Universiapolis -- « Flavors of Souss » · Hackathon 72h BoostHub (prix : 7 mois d'incubation) · FEECRA 2026 -- 1er prix, Meilleur potentiel entrepreneurial · Cortex Network Monitoring",
     ),
   },
-  { key: "aka", value: loc("Zaken — what my friends call me", "Zaken — le surnom que me donnent mes amis") },
+  { key: "aka", value: loc("Zaken -- what my friends call me", "Zaken -- le surnom que me donnent mes amis") },
 ];
 
 /** Small photo strip shown in the About section. */

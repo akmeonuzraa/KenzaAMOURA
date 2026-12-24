@@ -10,14 +10,14 @@ import {
 import type { Lang } from "./content";
 
 /* ------------------------------------------------------------------ */
-/*  UI copy (EN + FR) — checked against the EN shape by the compiler   */
+/*  UI copy (EN + FR) -- checked against the EN shape by the compiler   */
 /* ------------------------------------------------------------------ */
 
 const en = {
   meta: {
-    title: "Kenza AMOURA — AI Engineering Student · Big Data & AI",
+    title: "Kenza AMOURA -- AI Engineering Student · Big Data & AI",
     description:
-      "Portfolio of Kenza AMOURA, AI Engineering Student specializing in Big Data & AI. Data Science, Machine Learning and Generative AI projects. Available for a PFE internship in Data Science — 2027.",
+      "Portfolio of Kenza AMOURA, AI Engineering Student specializing in Big Data & AI. Data Science, Machine Learning and Generative AI projects. Available for a PFE internship in Data Science -- 2027.",
     ogLocale: "en_US",
   },
   skip: "Skip to content",
@@ -67,7 +67,7 @@ const en = {
     eyebrow: "Experience",
     title: "Internships where I shipped real work.",
     intro:
-      "Two internships, two different worlds — from backend architecture and AI pipelines to a company website.",
+      "Two internships, two different worlds -- from backend architecture and AI pipelines to a company website.",
     stack: "Stack",
   },
   projects: {
@@ -82,6 +82,7 @@ const en = {
     close: "Close project details",
     context: "Context",
     built: "What I built",
+    screenshots: "Screenshots",
     stack: "Stack",
     otherRepos: "Other repositories",
     otherReposNote: "A few smaller repos on GitHub.",
@@ -95,7 +96,7 @@ const en = {
   education: {
     eyebrow: "Education & certifications",
     title: "Foundations, in order.",
-    intro: "The path that led me to Big Data & AI — and the certifications I earned along the way.",
+    intro: "The path that led me to Big Data & AI -- and the certifications I earned along the way.",
     educationLabel: "Education",
     certLabel: "Certifications",
   },
@@ -104,7 +105,7 @@ const en = {
     title: "Maths first. Then everything data.",
     intro: "A little more about who I am beyond the CV.",
     paragraphs: [
-      "I'm a Big Data & AI engineering student, passionate about mathematics since childhood. I'm versatile across data science, machine learning, generative AI and software development — and I like understanding the data first, then building the models that make it useful.",
+      "I'm a Big Data & AI engineering student, passionate about mathematics since childhood. I'm versatile across data science, machine learning, generative AI and software development -- and I like understanding the data first, then building the models that make it useful.",
       "For me, a result only matters if it's actionable. What drives me is taking data from collection and cleaning through statistical analysis and forecasting models to monitoring dashboards, automated reports and deployment.",
       "That's the kind of work I'm looking for in a PFE internship. I've already shipped data and AI solutions in a company setting at SOREAD-2M, while leading a team of four.",
     ],
@@ -120,7 +121,7 @@ const en = {
     eyebrow: "GitHub",
     title: "What I build on GitHub.",
     intro:
-      "Live data from the GitHub API for @akmeonuzraa — repositories, top languages and the last year of contributions.",
+      "Live data from the GitHub API for @akmeonuzraa -- repositories, top languages and the last year of contributions.",
     repos: "Public repos",
     followers: "Followers",
     following: "Following",
@@ -139,7 +140,7 @@ const en = {
     loading: "Fetching live GitHub stats…",
     errorTitle: "GitHub data is taking a break.",
     errorBody:
-      "The live API didn't answer — usually a rate limit or a network hiccup. You can still browse the profile directly.",
+      "The live API didn't answer -- usually a rate limit or a network hiccup. You can still browse the profile directly.",
     viewProfile: "View GitHub profile",
     viewRepo: "View repository",
     retry: "Try again",
@@ -164,7 +165,7 @@ const en = {
     eyebrow: "Contact",
     title: "Let's build something with data.",
     intro:
-      "Open to a PFE internship in Data Science for 2027. Pick the option that fits — or just say hello.",
+      "Open to a PFE internship in Data Science for 2027. Pick the option that fits -- or just say hello.",
     tabsLabel: "Contact options",
     tabs: { hello: "Say hello", call: "Schedule a call", internship: "Internship opportunity" },
     tabIntro: {
@@ -193,7 +194,7 @@ const en = {
       role: "e.g. Data Science Intern",
       duration: "e.g. 6 months",
       topic: "What would you like to talk about?",
-      fileHint: "PDF, DOC, DOCX, PNG or JPG — max 3 MB",
+      fileHint: "PDF, DOC, DOCX, PNG or JPG -- max 3 MB",
       fileButton: "Choose a file",
       fileNone: "No file selected",
       fileRemove: "Remove file",
@@ -203,7 +204,7 @@ const en = {
     requiredNote: "Fields marked * are required.",
     submit: { hello: "Send message", call: "Request a call", internship: "Send opportunity" },
     sending: "Sending…",
-    successTitle: "Message sent — thank you!",
+    successTitle: "Message sent -- thank you!",
     successBody: "I'll get back to you as soon as I can.",
     successReset: "Send another message",
     privacy: "Your details are only used to reply to you.",
@@ -211,7 +212,7 @@ const en = {
     directBody: "Email is the fastest way to reach me.",
     openTo: "Currently open to",
     openToItems: [
-      "PFE internship — 2027",
+      "PFE internship -- 2027",
       "Data Science · Machine Learning · Generative AI",
       "Casablanca, Morocco",
     ],
@@ -223,7 +224,7 @@ const en = {
       role: "Please enter the role.",
       duration: "Please indicate the duration.",
       topic: "Please add a topic.",
-      fileSize: "The file is too large — 3 MB maximum.",
+      fileSize: "The file is too large -- 3 MB maximum.",
       fileType: "Accepted formats: PDF, DOC, DOCX, PNG or JPG.",
       fileRead: "The file could not be read. Please try another one.",
       send: "Something went wrong while sending. Please try again, or email me directly.",
@@ -248,7 +249,7 @@ const en = {
     inputLabel: "Message to the AI assistant",
     send: "Send message",
     thinking: "Thinking…",
-    disclaimer: "AI-generated answers — may contain mistakes.",
+    disclaimer: "AI-generated answers -- may contain mistakes.",
     logLabel: "Chat messages",
     you: "You",
     assistant: "AI assistant",
@@ -261,12 +262,12 @@ const en = {
     },
   },
   footer: {
-    blurb: "Data Science, Machine Learning and Generative AI — engineered to be used.",
+    blurb: "Data Science, Machine Learning and Generative AI -- engineered to be used.",
     explore: "Explore",
     elsewhere: "Elsewhere",
     language: "Language",
     zaken: "aka “Zaken”",
-    zakenFound: "Achievement unlocked — friends call me Zaken.",
+    zakenFound: "Achievement unlocked -- friends call me Zaken.",
     rights: "All rights reserved.",
     backToTop: "Back to top",
   },
@@ -276,9 +277,9 @@ type Ui = typeof en;
 
 const fr: Ui = {
   meta: {
-    title: "Kenza AMOURA — Étudiante ingénieure IA · Big Data & IA",
+    title: "Kenza AMOURA -- Étudiante ingénieure IA · Big Data & IA",
     description:
-      "Portfolio de Kenza AMOURA, étudiante ingénieure en Big Data & IA. Projets Data Science, Machine Learning et IA générative. Disponible pour un stage PFE en Data Science — 2027.",
+      "Portfolio de Kenza AMOURA, étudiante ingénieure en Big Data & IA. Projets Data Science, Machine Learning et IA générative. Disponible pour un stage PFE en Data Science -- 2027.",
     ogLocale: "fr_FR",
   },
   skip: "Aller au contenu",
@@ -328,7 +329,7 @@ const fr: Ui = {
     eyebrow: "Expérience",
     title: "Des stages où j'ai livré du concret.",
     intro:
-      "Deux stages, deux univers différents — de l'architecture backend et des pipelines IA jusqu'au site d'une entreprise.",
+      "Deux stages, deux univers différents -- de l'architecture backend et des pipelines IA jusqu'au site d'une entreprise.",
     stack: "Stack",
   },
   projects: {
@@ -343,6 +344,7 @@ const fr: Ui = {
     close: "Fermer le détail du projet",
     context: "Contexte",
     built: "Ce que j'ai réalisé",
+    screenshots: "Captures d'écran",
     stack: "Stack technique",
     otherRepos: "Autres dépôts",
     otherReposNote: "Quelques projets plus petits sur GitHub.",
@@ -356,7 +358,7 @@ const fr: Ui = {
   education: {
     eyebrow: "Formation & certifications",
     title: "Les fondations, dans l'ordre.",
-    intro: "Le parcours qui m'a menée au Big Data & IA — et les certifications obtenues en chemin.",
+    intro: "Le parcours qui m'a menée au Big Data & IA -- et les certifications obtenues en chemin.",
     educationLabel: "Formation",
     certLabel: "Certifications",
   },
@@ -365,7 +367,7 @@ const fr: Ui = {
     title: "Les maths d'abord. Puis tout ce qui touche aux données.",
     intro: "Un peu plus sur qui je suis, au-delà du CV.",
     paragraphs: [
-      "Je suis étudiante ingénieure en Big Data & IA, passionnée de mathématiques depuis l'enfance. Je suis à l'aise en data science, machine learning, IA générative et développement logiciel — j'aime comprendre les données d'abord, puis construire les modèles qui les rendent utiles.",
+      "Je suis étudiante ingénieure en Big Data & IA, passionnée de mathématiques depuis l'enfance. Je suis à l'aise en data science, machine learning, IA générative et développement logiciel -- j'aime comprendre les données d'abord, puis construire les modèles qui les rendent utiles.",
       "Pour moi, un résultat ne compte que s'il est actionnable. Ce qui m'anime : prendre les données depuis la collecte et le nettoyage jusqu'à l'analyse statistique, les modèles de prévision, les tableaux de bord de suivi, l'automatisation des rapports et le déploiement.",
       "C'est ce type de mission que je recherche pour mon stage PFE. J'ai déjà livré des solutions data et IA en entreprise chez SOREAD-2M, tout en encadrant une équipe de quatre personnes.",
     ],
@@ -381,7 +383,7 @@ const fr: Ui = {
     eyebrow: "GitHub",
     title: "Ce que je construis sur GitHub.",
     intro:
-      "Données en direct de l'API GitHub pour @akmeonuzraa — dépôts, langages principaux et les douze derniers mois de contributions.",
+      "Données en direct de l'API GitHub pour @akmeonuzraa -- dépôts, langages principaux et les douze derniers mois de contributions.",
     repos: "Dépôts publics",
     followers: "Followers",
     following: "Abonnements",
@@ -400,7 +402,7 @@ const fr: Ui = {
     loading: "Chargement des statistiques GitHub…",
     errorTitle: "Les statistiques GitHub font une petite pause.",
     errorBody:
-      "L'API n'a pas répondu — souvent une limite de requêtes ou un souci réseau. Vous pouvez tout de même consulter le profil directement.",
+      "L'API n'a pas répondu -- souvent une limite de requêtes ou un souci réseau. Vous pouvez tout de même consulter le profil directement.",
     viewProfile: "Voir le profil GitHub",
     viewRepo: "Voir le dépôt",
     retry: "Réessayer",
@@ -425,7 +427,7 @@ const fr: Ui = {
     eyebrow: "Contact",
     title: "Construisons quelque chose avec vos données.",
     intro:
-      "Ouverte à un stage PFE en Data Science pour 2027. Choisissez l'option qui vous convient — ou dites simplement bonjour.",
+      "Ouverte à un stage PFE en Data Science pour 2027. Choisissez l'option qui vous convient -- ou dites simplement bonjour.",
     tabsLabel: "Options de contact",
     tabs: { hello: "Dire bonjour", call: "Planifier un appel", internship: "Proposition de stage" },
     tabIntro: {
@@ -454,7 +456,7 @@ const fr: Ui = {
       role: "ex. Stage Data Science",
       duration: "ex. 6 mois",
       topic: "De quoi souhaitez-vous parler ?",
-      fileHint: "PDF, DOC, DOCX, PNG ou JPG — 3 Mo max",
+      fileHint: "PDF, DOC, DOCX, PNG ou JPG -- 3 Mo max",
       fileButton: "Choisir un fichier",
       fileNone: "Aucun fichier sélectionné",
       fileRemove: "Retirer le fichier",
@@ -464,7 +466,7 @@ const fr: Ui = {
     requiredNote: "Les champs marqués d'un * sont obligatoires.",
     submit: { hello: "Envoyer le message", call: "Demander un appel", internship: "Envoyer la proposition" },
     sending: "Envoi…",
-    successTitle: "Message envoyé — merci !",
+    successTitle: "Message envoyé -- merci !",
     successBody: "Je vous réponds dès que possible.",
     successReset: "Envoyer un autre message",
     privacy: "Vos informations servent uniquement à vous répondre.",
@@ -472,7 +474,7 @@ const fr: Ui = {
     directBody: "L'e-mail est le moyen le plus rapide de me joindre.",
     openTo: "Actuellement ouverte à",
     openToItems: [
-      "Stage PFE — 2027",
+      "Stage PFE -- 2027",
       "Data Science · Machine Learning · IA générative",
       "Casablanca, Maroc",
     ],
@@ -484,7 +486,7 @@ const fr: Ui = {
       role: "Veuillez indiquer le poste.",
       duration: "Veuillez préciser la durée.",
       topic: "Veuillez indiquer un sujet.",
-      fileSize: "Le fichier est trop volumineux — 3 Mo maximum.",
+      fileSize: "Le fichier est trop volumineux -- 3 Mo maximum.",
       fileType: "Formats acceptés : PDF, DOC, DOCX, PNG ou JPG.",
       fileRead: "Le fichier n'a pas pu être lu. Veuillez en essayer un autre.",
       send: "Une erreur s'est produite. Réessayez ou écrivez-moi directement par e-mail.",
@@ -510,7 +512,7 @@ const fr: Ui = {
     inputLabel: "Message à l'assistant IA",
     send: "Envoyer le message",
     thinking: "Réflexion…",
-    disclaimer: "Réponses générées par IA — peuvent contenir des erreurs.",
+    disclaimer: "Réponses générées par IA -- peuvent contenir des erreurs.",
     logLabel: "Messages du chat",
     you: "Vous",
     assistant: "Assistant IA",
@@ -523,12 +525,12 @@ const fr: Ui = {
     },
   },
   footer: {
-    blurb: "Data Science, Machine Learning et IA générative — pensés pour être utilisés.",
+    blurb: "Data Science, Machine Learning et IA générative -- pensés pour être utilisés.",
     explore: "Explorer",
     elsewhere: "Ailleurs",
     language: "Langue",
     zaken: "alias « Zaken »",
-    zakenFound: "Succès débloqué — mes amis m'appellent Zaken.",
+    zakenFound: "Succès débloqué -- mes amis m'appellent Zaken.",
     rights: "Tous droits réservés.",
     backToTop: "Haut de page",
   },
@@ -563,7 +565,7 @@ function readInitialLang(): Lang {
     const saved = window.localStorage.getItem(STORAGE_KEY);
     if (saved === "fr" || saved === "en") return saved;
   } catch {
-    /* storage can be blocked — fall back to default */
+    /* storage can be blocked -- fall back to default */
   }
   return "en";
 }

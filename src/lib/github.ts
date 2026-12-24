@@ -139,7 +139,7 @@ function readCache(): GitHubData | null {
       return parsed;
     }
   } catch {
-    /* corrupt cache — ignore */
+    /* corrupt cache -- ignore */
   }
   return null;
 }
@@ -148,7 +148,7 @@ function writeCache(data: GitHubData) {
   try {
     window.sessionStorage.setItem(CACHE_KEY, JSON.stringify(data));
   } catch {
-    /* storage full or blocked — ignore */
+    /* storage full or blocked -- ignore */
   }
 }
 

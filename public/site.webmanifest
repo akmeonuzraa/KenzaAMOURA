@@ -1,7 +1,7 @@
 {
-  "name": "Kenza AMOURA — Portfolio",
+  "name": "Kenza AMOURA -- Portfolio",
   "short_name": "Kenza AMOURA",
-  "description": "AI Engineering Student · Big Data & AI — Data Science, Machine Learning and Generative AI.",
+  "description": "AI Engineering Student · Big Data & AI -- Data Science, Machine Learning and Generative AI.",
   "start_url": "/",
   "scope": "/",
   "display": "standalone",
@@ -10,9 +10,9 @@
   "lang": "en",
   "icons": [
     {
-      "src": "/favicon.svg",
-      "sizes": "any",
-      "type": "image/svg+xml",
+      "src": "/favicon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
       "purpose": "any"
     },
     {

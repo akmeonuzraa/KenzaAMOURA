@@ -331,7 +331,7 @@ export default function Contact() {
       try {
         body = (await response.json()) as { ok?: boolean; error?: string };
       } catch {
-        /* Non-JSON response — e.g. static hosting without functions. */
+        /* Non-JSON response -- e.g. static hosting without functions. */
       }
 
       if (response.ok && body.ok) {
@@ -781,7 +781,7 @@ export default function Contact() {
                     aria-busy={status === "sending"}
                     className="mt-4 space-y-3.5"
                   >
-                    {/* Honeypot — hidden from humans, tempting to bots */}
+                    {/* Honeypot -- hidden from humans, tempting to bots */}
                     <div aria-hidden="true" className="absolute -left-[9999px] top-auto h-px w-px overflow-hidden">
                       <label htmlFor="contact-website">Website</label>
                       <input

@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from "react";
-import { navSections, profile, type NavSectionId } from "../lib/content";
+import { navSections, type NavSectionId } from "../lib/content";
 import { useI18n } from "../lib/i18n";
 import { cn } from "../lib/utils";
 import { CloseIcon, MenuIcon, MoonIcon, SunIcon } from "./Icons";
@@ -97,18 +97,11 @@ export default function Nav({ theme, onToggleTheme }: NavProps) {
     >
       <div className="mx-auto flex h-16 w-full max-w-6xl items-center gap-2 px-5 sm:h-[4.5rem] sm:px-8">
         {/* Brand */}
-        <a href="#top" className="group flex shrink-0 items-center gap-2.5">
-          <img
-            src={profile.photoUrl}
-            alt=""
-            width={36}
-            height={36}
-            className="h-9 w-9 rounded-xl border border-line object-cover shadow-[0_8px_20px_-8px_rgba(224,33,138,0.85)]"
-          />
-          <span className="hidden font-mono text-[13px] font-medium tracking-tight text-ink sm:inline">
+        <a href="#top" className="group flex shrink-0 items-center">
+          <span className="font-mono text-[13px] font-medium tracking-tight text-ink">
             kenza<span className="text-accent-ink">.</span>amoura
           </span>
-          <span className="sr-only"> — {t.nav.home}</span>
+          <span className="sr-only"> -- {t.nav.home}</span>
         </a>
 
         {/* Desktop navigation */}
@@ -152,7 +145,7 @@ export default function Nav({ theme, onToggleTheme }: NavProps) {
                   type="button"
                   onClick={() => setLang(code)}
                   aria-pressed={selected}
-                  aria-label={`${code} — ${t.lang[code]}`}
+                  aria-label={`${code} -- ${t.lang[code]}`}
                   title={t.lang[code]}
                   lang={code}
                   className={cn(

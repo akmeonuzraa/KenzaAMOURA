@@ -65,7 +65,7 @@ export default function Projects() {
                             onClick={() => setSelected(project)}
                             tabIndex={duplicate ? -1 : undefined}
                             aria-haspopup="dialog"
-                            aria-label={`${project.title} — ${t.projects.viewDetails}`}
+                            aria-label={`${project.title} -- ${t.projects.viewDetails}`}
                             className="text-left transition-colors after:absolute after:inset-0 after:z-10 after:rounded-xl after:content-[''] focus-visible:text-accent-ink focus-visible:outline-none focus-visible:after:ring-2 focus-visible:after:ring-accent-ink group-hover:text-accent-ink"
                           >
                             {project.title}
@@ -80,7 +80,7 @@ export default function Projects() {
                           target="_blank"
                           rel="noopener noreferrer"
                           tabIndex={duplicate ? -1 : undefined}
-                          aria-label={`${t.projects.viewRepo} — ${project.title} (${t.projects.opensNewTab})`}
+                          aria-label={`${t.projects.viewRepo} -- ${project.title} (${t.projects.opensNewTab})`}
                           className="relative z-20 mt-0.5 inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-full border border-line text-muted transition-colors hover:border-accent hover:text-accent-ink"
                         >
                           <GitHubIcon className="h-4 w-4" />

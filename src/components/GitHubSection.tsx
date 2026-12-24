@@ -163,7 +163,7 @@ export default function GitHubSection() {
           <StatTile label={t.github.following} value={formatNumber(data.user.following)} />
           <StatTile
             label={t.github.year}
-            value={calendar ? formatNumber(calendar.total) : "—"}
+            value={calendar ? formatNumber(calendar.total) : "--"}
             accent
           />
         </div>
@@ -192,7 +192,7 @@ export default function GitHubSection() {
                     href={repo.html_url}
                     target="_blank"
                     rel="noopener noreferrer"
-                    aria-label={`${repo.name} — ${t.github.viewRepo} (${t.projects.opensNewTab})`}
+                    aria-label={`${repo.name} -- ${t.github.viewRepo} (${t.projects.opensNewTab})`}
                     className="group -mx-2 flex items-start gap-3 rounded-xl px-2 py-2 transition-colors hover:bg-panel-2"
                   >
                     <RepoIcon className="mt-1 h-4 w-4 shrink-0 text-muted transition-colors group-hover:text-accent-ink" />
@@ -272,7 +272,7 @@ export default function GitHubSection() {
                 ))}
               </ul>
             ) : (
-              <p className="mt-5 text-sm text-muted">—</p>
+              <p className="mt-5 text-sm text-muted">--</p>
             )}
           </div>
         </div>
@@ -289,7 +289,7 @@ export default function GitHubSection() {
               <div ref={scrollRef} className="thin-scroll mt-4 overflow-x-auto pb-2">
                 <div
                   role="img"
-                  aria-label={`${t.github.contributionSummary} — ${calendar.total} ${t.github.contributions.toLowerCase()} (${dateRange})`}
+                  aria-label={`${t.github.contributionSummary} -- ${calendar.total} ${t.github.contributions.toLowerCase()} (${dateRange})`}
                   className="flex w-full min-w-[480px] gap-[2px]"
                 >
                   {weeks.map((week, weekIndex) => (
