@@ -336,7 +336,7 @@ export default function GitHubSection() {
   };
 
   return (
-    <Section id="github" index="06" eyebrow={t.github.eyebrow} title={t.github.title} intro={t.github.intro}>
+    <Section id="github" index="05" eyebrow={t.github.eyebrow} title={t.github.title} intro={t.github.intro}>
       <div ref={anchorRef}>{renderBody()}</div>
     </Section>
   );

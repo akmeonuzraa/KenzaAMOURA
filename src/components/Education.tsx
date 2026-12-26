@@ -10,7 +10,7 @@ export default function Education() {
   return (
     <Section
       id="education"
-      index="04"
+      index="03"
       eyebrow={t.education.eyebrow}
       title={t.education.title}
       intro={t.education.intro}

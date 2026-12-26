@@ -11,7 +11,7 @@ export default function About() {
   const { t, pick } = useI18n();
 
   return (
-    <Section id="about" index="05" eyebrow={t.about.eyebrow} title={t.about.title} intro={t.about.intro}>
+    <Section id="about" index="04" eyebrow={t.about.eyebrow} title={t.about.title} intro={t.about.intro}>
       <div className="grid items-start gap-7 lg:grid-cols-[1.02fr_0.98fr] lg:gap-9">
         {/* Bio */}
         <div className="min-w-0">

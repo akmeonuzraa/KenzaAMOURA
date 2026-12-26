@@ -518,7 +518,7 @@ export type NavSectionId = "experience" | "projects" | "skills" | "about" | "git
 export const navSections: { id: NavSectionId; href: string }[] = [
   { id: "experience", href: "#experience" },
   { id: "projects", href: "#projects" },
-  { id: "skills", href: "#skills" },
+  // { id: "skills", href: "#skills" },
   { id: "about", href: "#about" },
   { id: "github", href: "#github" },
 ];
