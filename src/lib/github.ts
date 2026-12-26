@@ -109,9 +109,12 @@ export function topLanguages(repos: GitHubRepo[], limit = 4): LanguageStat[] {
 /** Most recently pushed public repositories, skipping forks and the profile README repo. */
 export function latestRepos(repos: GitHubRepo[], limit = 4): GitHubRepo[] {
   const own = repos.filter(
-    (repo) => !repo.fork && repo.name.toLowerCase() !== GITHUB_USERNAME.toLowerCase(),
+    (repo) =>
+      !repo.fork &&
+      repo.name.toLowerCase() !== GITHUB_USERNAME.toLowerCase() &&
+      !repo.name.toLowerCase().includes("trucknet"),
   );
-  const pool = own.length > 0 ? own : repos.filter((repo) => !repo.fork);
+  const pool = own.length > 0 ? own : repos.filter((repo) => !repo.fork && !repo.name.toLowerCase().includes("trucknet"));
   return [...pool]
     .sort(
       (a, b) =>

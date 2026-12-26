@@ -673,7 +673,7 @@ export default function Contact() {
   };
 
   return (
-    <Section id="contact" index="09" eyebrow={t.contact.eyebrow} title={t.contact.title} intro={t.contact.intro}>
+    <Section id="contact" index="07" eyebrow={t.contact.eyebrow} title={t.contact.title} intro={t.contact.intro}>
       <div className="grid items-start gap-4 lg:grid-cols-[0.82fr_1.18fr] lg:gap-5">
         {/* Context column */}
         <Reveal>

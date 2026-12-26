@@ -27,7 +27,7 @@ export default function Skills() {
   const { t, pick } = useI18n();
 
   return (
-    <Section id="skills" index="05" eyebrow={t.skills.eyebrow} title={t.skills.title} intro={t.skills.intro}>
+    <Section id="skills" index="03" eyebrow={t.skills.eyebrow} title={t.skills.title} intro={t.skills.intro}>
       <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
         {skillGroups.map((group, index) => {
           const Icon = skillIcons[group.icon];

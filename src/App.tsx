@@ -9,10 +9,8 @@ import GitHubSection from "./components/GitHubSection";
 import Hero from "./components/Hero";
 import Marquee from "./components/Marquee";
 import Nav, { type Theme } from "./components/Nav";
-import PositionFocus from "./components/PositionFocus";
 import Projects from "./components/Projects";
 import Skills from "./components/Skills";
-import WhatIDo from "./components/WhatIDo";
 import { useI18n } from "./lib/i18n";
 
 // The chat widget is not needed for first paint -- loaded once the page is idle.
@@ -78,8 +76,6 @@ export default function App() {
       <main id="main" tabIndex={-1} className="outline-none">
         <Hero />
         <Marquee />
-        <WhatIDo />
-        <PositionFocus />
         <Experience />
         <Projects />
         <Skills />

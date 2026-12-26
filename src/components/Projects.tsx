@@ -2,7 +2,6 @@ import { useCallback, useState } from "react";
 import { otherRepos, projects, socials, type Project } from "../lib/content";
 import { useI18n } from "../lib/i18n";
 import { GitHubIcon, RepoIcon } from "./Icons";
-import MarqueeScroller from "./MarqueeScroller";
 import ProjectModal from "./ProjectModal";
 import Reveal from "./Reveal";
 import Section from "./Section";
@@ -15,77 +14,79 @@ export default function Projects() {
   return (
     <Section
       id="projects"
-      index="04"
+      index="02"
       eyebrow={t.projects.eyebrow}
       title={t.projects.title}
       intro={t.projects.intro}
-      className="overflow-x-clip"
     >
-      {/* Full-bleed looping marquee: auto-scrolls and responds to wheel / touchpad */}
-      <MarqueeScroller
-        className="projects-marquee relative left-1/2 w-screen -translate-x-1/2"
-        trackClassName="projects-track"
-        cycleSeconds={30}
-      >
-        {[0, 1].map((half) => (
-          <div key={half} className="flex shrink-0 gap-5 pr-5" aria-hidden={half === 1 || undefined}>
-            {projects.map((project) => {
-              const duplicate = half === 1;
-              return (
-                <article
-                  key={project.id}
-                  className="relative flex w-[75vw] max-w-[300px] shrink-0 flex-col sm:w-[280px] sm:max-w-none lg:w-[300px]"
-                >
-                  {/* Preview */}
-                  <div className="relative aspect-[16/10] overflow-hidden rounded-xl border border-line bg-bg-soft">
-                    <img
-                      src={project.cover}
-                      alt=""
-                      width={1280}
-                      height={800}
-                      loading="lazy"
-                      decoding="async"
-                      className="h-full w-full object-cover"
-                    />
-                  </div>
+      <div className="grid gap-5 sm:grid-cols-2 xl:grid-cols-2">
+        {projects.map((project, index) => (
+          <Reveal key={project.id} delay={index * 0.04} className="h-full">
+            <article className="group relative flex h-full flex-col overflow-hidden rounded-2xl border border-line bg-panel transition-[border-color,transform] duration-300 hover:-translate-y-0.5 hover:border-line-strong">
+              <button
+                type="button"
+                onClick={() => setSelected(project)}
+                aria-haspopup="dialog"
+                aria-label={`${project.title} — ${t.projects.viewDetails}`}
+                className="absolute inset-0 z-10 rounded-2xl focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent-ink"
+              />
+              <div className="relative aspect-[16/10] overflow-hidden border-b border-line bg-bg-soft">
+                <img
+                  src={project.cover}
+                  alt=""
+                  width={1280}
+                  height={800}
+                  loading="lazy"
+                  decoding="async"
+                  className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-[1.02]"
+                />
+              </div>
 
-                  {/* Caption */}
-                  <div className="mt-3 flex items-start justify-between gap-3">
-                    <div className="min-w-0">
-                      <h3 className="text-sm font-semibold leading-snug tracking-[-0.01em] text-ink">
-                        <button
-                          type="button"
-                          onClick={() => setSelected(project)}
-                          tabIndex={duplicate ? -1 : undefined}
-                          aria-haspopup="dialog"
-                          aria-label={`${project.title} -- ${t.projects.viewDetails}`}
-                          className="text-left after:absolute after:inset-0 after:z-10 after:rounded-xl after:content-[''] focus-visible:text-accent-ink focus-visible:outline-none focus-visible:after:ring-2 focus-visible:after:ring-accent-ink"
-                        >
-                          {project.title}
-                        </button>
-                      </h3>
-                      <p className="eyebrow mt-1.5 text-[10px] text-muted">{pick(project.category)}</p>
-                    </div>
+              <div className="flex flex-1 flex-col p-5">
+                <p className="eyebrow text-[10px] text-muted">{pick(project.category)}</p>
+                <h3 className="mt-2 text-lg font-semibold tracking-[-0.01em] text-ink">{project.title}</h3>
+                <p className="mt-2 text-sm leading-relaxed text-ink-soft">{pick(project.summary)}</p>
 
-                    {project.links.repo && (
-                      <a
-                        href={project.links.repo}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        tabIndex={duplicate ? -1 : undefined}
-                        aria-label={`${t.projects.viewRepo} -- ${project.title} (${t.projects.opensNewTab})`}
-                        className="relative z-20 mt-0.5 inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-full border border-line text-muted"
-                      >
-                        <GitHubIcon className="h-4 w-4" />
-                      </a>
-                    )}
-                  </div>
-                </article>
-              );
-            })}
-          </div>
+                <div className="mt-4 flex flex-wrap gap-1.5">
+                  {project.tags.map((tag) => (
+                    <span key={tag} className="chip text-[10px]">
+                      {tag}
+                    </span>
+                  ))}
+                </div>
+
+                <div className="mt-5 flex items-center gap-3 pt-1">
+                  {project.links.repo && (
+                    <a
+                      href={project.links.repo}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      aria-label={`${t.projects.viewRepo} — ${project.title} (${t.projects.opensNewTab})`}
+                      className="relative z-20 inline-flex items-center gap-2 font-mono text-[11px] text-muted transition-colors hover:text-accent-ink"
+                    >
+                      <GitHubIcon className="h-4 w-4" />
+                      {t.projects.viewRepo}
+                    </a>
+                  )}
+                  {project.links.demo && (
+                    <a
+                      href={project.links.demo}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      aria-label={`${t.projects.demo} — ${project.title} (${t.projects.opensNewTab})`}
+                      className="relative z-20 inline-flex items-center gap-2 font-mono text-[11px] text-muted transition-colors hover:text-accent-ink"
+                    >
+                      <span aria-hidden="true">↗</span>
+                      {t.projects.demo}
+                    </a>
+                  )}
+                  <span className="ml-auto font-mono text-[11px] text-muted">{t.projects.viewDetails}</span>
+                </div>
+              </div>
+            </article>
+          </Reveal>
         ))}
-      </MarqueeScroller>
+      </div>
 
       {/* Smaller repos */}
       <Reveal className="mt-8">
@@ -98,7 +99,7 @@ export default function Projects() {
             {otherRepos.map((repo) => (
               <li key={repo.name}>
                 <a
-                  href={socials.github}
+                  href={`${socials.github}/${repo.name}`}
                   target="_blank"
                   rel="noopener noreferrer"
                   className="chip font-mono text-[11px] transition-colors hover:border-accent hover:text-accent-ink"

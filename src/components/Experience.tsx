@@ -8,7 +8,7 @@ export default function Experience() {
   const { t, pick } = useI18n();
 
   return (
-    <Section id="experience" index="03" eyebrow={t.experience.eyebrow} title={t.experience.title} intro={t.experience.intro}>
+    <Section id="experience" index="01" eyebrow={t.experience.eyebrow} title={t.experience.title} intro={t.experience.intro}>
       <ol className="relative space-y-4 border-l border-line pl-6 sm:pl-8">
         {experience.map((job, index) => (
           <li key={job.id} className="relative">

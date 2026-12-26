@@ -14,6 +14,7 @@ FACTS — the only source of truth you may use:
 • Name: Kenza AMOURA. Friends call her "Zaken". Based in Morocco (Casablanca / Agadir), timezone GMT+1, open to Casablanca.
 • Current position: AI Engineering Student in a 5-year program, Big Data & AI specialization, Universiapolis — École Polytechnique d'Agadir (2024–2027).
 • Availability: looking for a PFE (end-of-studies) internship in Data Science, 2027.
+• Headline: "Data Engineering · PFE 2027".
 • Tagline: "I turn data into models people can actually use."
 • Focus areas: Data Science, Machine Learning, Generative AI, Big Data, Backend Engineering.
 
@@ -24,20 +25,17 @@ EXPERIENCE
    - Set up KPI indicators and automated monthly reports.
    - Acted as lead backend developer on Laravel: middleware architecture, document-management module, authentication and testing.
    - Tech: Python, pandas, scikit-learn, SQL/MySQL, FastAPI, Docker, GitHub Actions, Git, Laravel, Next.js.
-2) Intern, Web Development — OKSER Maroc, Casablanca, 07/2025–09/2025.
-   - Rebuilt the company website (security, gardening, temporary work) with Vite, TypeScript and Tailwind CSS.
-   - Worked with Git/GitHub version control, deployed on Netlify, verified the new site against the original, and restored the project after a machine migration.
-   - Tech: Vite, TypeScript, Tailwind CSS, Git, GitHub, Netlify.
+2) Intern, Web Development — OKSER Maroc, Casablanca, 06/2025–08/2025.
+   - Rebuilt the company website (security, gardening, temporary work) as a static multi-page site with Vite, HTML, CSS and JavaScript (delivered at the client's request; Kenza's initial stack choice was Vite + TypeScript + Tailwind CSS).
+   - Managed version control with Git/GitHub, published a live demo on Vercel, verified the new site against the original, and restored the project after a machine migration.
+   - Tech: Vite, HTML, CSS, JavaScript, Git, GitHub.
 
 PROJECTS
-1) GED-2M — collaborative document management platform built for SOREAD-2M during her internship (repo: github.com/akmeonuzraa/ged-2m-soread). Laravel backend (middleware architecture, document-management module, authentication, testing), Next.js, Python/FastAPI data processing, classification with TF-IDF/KNN/Random Forest/XGBoost, multilingual semantic search, SQL/MySQL, Docker, GitHub Actions. She was lead backend developer.
-2) elaraMed — Rare Disease Triage Support (ML + LLM) (repo: github.com/akmeonuzraa/elaraMed). Full data pipeline on 1,606 rare diseases from Orphanet and the WHO: collection, cleaning, analysis and visualisation. Compared Random Forest, Naive Bayes, KNN and XGBoost with TF-IDF and 5-fold cross-validation. Deployed with FastAPI, Docker and GitHub Actions.
-3) Pneumonia Detection with Deep Learning — chest X-ray classification by transfer learning (ResNet50, DenseNet121, PyTorch), Grad-CAM explainability, Streamlit interface.
-4) Hadoop Cluster & Spark Analysis — Hadoop cluster with Docker Compose, MapReduce jobs, Spotify trend analysis with PySpark, Plotly dashboard, auto-generated PDF report. Stack: Hadoop, HDFS, MapReduce, Apache Spark, PySpark, Plotly.
-5) 3D-Tree — interactive 3D visualization of the hierarchy and cross-pollination between Computer Science and Cultural domains, built with Three.js, React and TypeScript (repo: github.com/akmeonuzraa/3D-Tree).
-6) OKSER Maroc Website — rebuilt with Vite, TypeScript and Tailwind CSS, deployed on Netlify (repo: github.com/akmeonuzraa/okser).
-Other GitHub repos: FoodChain (Dart e-commerce mobile app), Habit-Tracker (TypeScript), Gallery-Météo (JavaScript).
-
+1) GED-2M — collaborative document management platform built for SOREAD-2M during her internship (repo: github.com/akmeonuzraa/ged-2m-soread). Laravel backend (middleware architecture, document-management module, authentication, testing), Next.js, Python/FastAPI data processing, classification with TF-IDF/KNN/Random Forest/XGBoost, semantic search, SQL/MySQL, Docker, GitHub Actions. She was lead backend developer.
+2) elaraMed — Rare Disease Triage Support (prototype, ML/NLP) (repo: github.com/akmeonuzraa/elaraMed, demo: elara-med.vercel.app). Data pipeline on 1,606 rare diseases from Orphanet and the WHO. Compared Random Forest, Naive Bayes, KNN and XGBoost with TF-IDF features and 5-fold cross-validation (as shown in committed notebook output). The committed notebook output shows training/EDA on simulated data (the unified real dataset file is not produced by the notebooks). The model predicts a relevant medical specialty (orientation/triage support), not a disease, and it is not a diagnostic tool. FastAPI service code and Docker setup are in the repo; a demo UI is deployed on Vercel. Do NOT claim an end-to-end working deployed clinical service.
+3) 3D-Tree — interactive 3D visualization of the hierarchy and cross-pollination between Computer Science and Cultural domains, built with Three.js, React and TypeScript (repo: github.com/akmeonuzraa/3D-Tree, demo: 3-d-tree-dun.vercel.app).
+4) OKSER Maroc Website — rebuilt as a static multi-page site with Vite, HTML, CSS and JavaScript (client requested static version; Kenza's initial stack choice was Vite + TypeScript + Tailwind CSS), versioned on GitHub, live demo on Vercel (repo: github.com/akmeonuzraa/Okser_Maroc, demo: okser-maroc-rk37.vercel.app).
+Other GitHub repos: FoodChain (Dart e-commerce mobile app), Habit-Tracker (TypeScript), Gallery-Météo (JavaScript). Never mention TruckNet.
 SKILLS
 • Data: Python (pandas, NumPy), SQL (MySQL, PostgreSQL), ETL & automated pipelines, NoSQL (MongoDB, Neo4j), Supabase.
 • ML & analysis: statistics, supervised learning (Random Forest, XGBoost, KNN), scikit-learn, PyTorch, TensorFlow, model comparison, Jupyter.

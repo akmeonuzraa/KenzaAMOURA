@@ -1,14 +1,17 @@
 /**
- * Vite dev/preview middleware for the two serverless API routes.
+ * Vite dev/preview middleware for the serverless API routes.
  *
  * `vite dev` and `vite preview` do not execute the Netlify/Vercel adapters,
- * so without this plugin POST /api/chat and POST /api/contact fall through to
- * the SPA and return 404 / HTML. The middleware calls the exact same handlers
- * (`server/chat.mjs`, `server/contact.mjs`) with the environment loaded from
- * `.env`, so the AI chat and contact forms work locally too.
+ * so without this plugin POST /api/chat, POST /api/contact and POST /api/visits
+ * fall through to the SPA and return 404 / HTML. The middleware calls the exact
+ * same handlers (`server/chat.mjs`, `server/contact.mjs`, `server/visits.mjs`)
+ * with the environment loaded from `.env`, so they work locally too.
  */
 import { handleChat } from "./chat.mjs";
 import { handleContact } from "./contact.mjs";
+import { handleVisits } from "./visits.mjs";
+
+const API_PATHS = new Set(["/api/chat", "/api/contact", "/api/visits"]);
 
 // 3 MB attachment -> ~4 MB base64 plus JSON overhead.
 const MAX_BODY_BYTES = 6 * 1024 * 1024;
@@ -83,7 +86,7 @@ export function localApi(env = {}) {
   /** @type {import("node:http").RequestListener} */
   const middleware = (req, res, next) => {
     const pathname = (req.url || "").split("?")[0];
-    if (pathname !== "/api/chat" && pathname !== "/api/contact") {
+    if (!API_PATHS.has(pathname)) {
       next();
       return;
     }
@@ -94,23 +97,34 @@ export function localApi(env = {}) {
         return;
       }
 
-      let body;
-      try {
-        body = await readJsonBody(req);
-      } catch (error) {
-        if (error && error.code === "PAYLOAD_TOO_LARGE") {
-          sendJson(res, 413, { ok: false, error: "payload_too_large" });
-        } else {
-          sendJson(res, 400, { ok: false, error: "invalid_json" });
+      let body = null;
+      if (pathname !== "/api/visits") {
+        try {
+          body = await readJsonBody(req);
+        } catch (error) {
+          if (error && error.code === "PAYLOAD_TOO_LARGE") {
+            sendJson(res, 413, { ok: false, error: "payload_too_large" });
+          } else {
+            sendJson(res, 400, { ok: false, error: "invalid_json" });
+          }
+          return;
         }
-        return;
       }
 
       try {
-        const result =
-          pathname === "/api/chat"
-            ? await handleChat(body, env, clientIp(req))
-            : await handleContact(body, env, clientIp(req));
+        let result;
+        if (pathname === "/api/visits") {
+          result = await handleVisits({
+            env,
+            ip: clientIp(req),
+            userAgent: req.headers["user-agent"] || "",
+            local: true,
+          });
+        } else if (pathname === "/api/chat") {
+          result = await handleChat(body, env, clientIp(req));
+        } else {
+          result = await handleContact(body, env, clientIp(req));
+        }
         const headers = {};
         if (result.body && typeof result.body.retryAfter === "number") {
           headers["Retry-After"] = String(result.body.retryAfter);

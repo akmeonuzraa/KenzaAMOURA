@@ -22,7 +22,7 @@ export const profile = {
   lastName: "AMOURA",
   fullName: "Kenza AMOURA",
   nickname: "Zaken",
-  role: loc("AI Engineering Student · Big Data & AI", "Étudiante ingénieure en IA · Big Data & IA"),
+  role: loc("Data Engineering · PFE 2027", "Data Engineering · PFE 2027"),
   tagline: loc(
     "I turn data into models people can actually use.",
     "Je transforme les données en modèles réellement exploitables.",
@@ -50,84 +50,6 @@ export const socials = {
   phone: "+212 689 148 167",
   phoneHref: "tel:+212689148167",
 } as const;
-
-/* ------------------------------------------------------------------ */
-/*  01 -- What I do                                                     */
-/* ------------------------------------------------------------------ */
-
-export type WhatCardId = "data" | "genai" | "software";
-
-export interface WhatCard {
-  id: WhatCardId;
-  no: string;
-  title: L;
-  body: L;
-  tags: LA;
-}
-
-export const whatCards: WhatCard[] = [
-  {
-    id: "data",
-    no: "01",
-    title: loc("Data & ML", "Data & ML"),
-    body: loc(
-      "I collect, clean and analyse data, then build forecasting models that answer real questions.",
-      "Je collecte, nettoie et analyse les données, puis je construis des modèles de prévision qui répondent à de vraies questions.",
-    ),
-    tags: locList(["Collection", "Cleaning", "Analysis", "Forecasting"], ["Collecte", "Nettoyage", "Analyse", "Prévision"]),
-  },
-  {
-    id: "genai",
-    no: "02",
-    title: loc("Generative AI & NLP", "IA générative & NLP"),
-    body: loc(
-      "RAG pipelines, semantic search and LLM-powered applications grounded in real documents.",
-      "Pipelines RAG, recherche sémantique et applications LLM ancrées dans de vrais documents.",
-    ),
-    tags: locList(["RAG", "Semantic search", "LLM apps"], ["RAG", "Recherche sémantique", "Applications LLM"]),
-  },
-  {
-    id: "software",
-    no: "03",
-    title: loc("Software & Delivery", "Logiciel & livraison"),
-    body: loc(
-      "APIs, Docker and CI/CD -- backend architecture that gets models out of the notebook and into use.",
-      "API, Docker et CI/CD -- une architecture backend qui fait sortir les modèles du notebook pour les mettre en service.",
-    ),
-    tags: locList(["APIs", "Docker", "CI/CD", "Backend"], ["API", "Docker", "CI/CD", "Backend"]),
-  },
-];
-
-/* ------------------------------------------------------------------ */
-/*  02 -- Position / Focus / Previous                                   */
-/* ------------------------------------------------------------------ */
-
-export const position = {
-  role: loc("AI Engineering Student", "Étudiante ingénieure en IA"),
-  program: loc(
-    "5-year program · Big Data & AI specialization",
-    "Cursus en 5 ans · spécialité Big Data & IA",
-  ),
-  school: "Universiapolis, École Polytechnique d'Agadir",
-  period: "2024–2027",
-  status: loc(
-    "Looking for a PFE internship in Data Science",
-    "À la recherche d'un stage PFE en Data Science",
-  ),
-};
-
-export const focusAreas: L[] = [
-  loc("Data Science", "Data Science"),
-  loc("Machine Learning", "Machine Learning"),
-  loc("Generative AI", "IA générative"),
-  loc("Big Data", "Big Data"),
-  loc("Backend Engineering", "Ingénierie backend"),
-];
-
-export const previousRoles: { role: L; company: string; location: L }[] = [
-  { role: loc("Intern", "Stagiaire"), company: "SOREAD-2M (2M Télévision / Radio 2M)", location: loc("Casablanca", "Casablanca") },
-  { role: loc("Intern", "Stagiaire"), company: "OKSER Maroc", location: loc("Casablanca", "Casablanca") },
-];
 
 /* ------------------------------------------------------------------ */
 /*  03 -- Experience                                                    */
@@ -186,23 +108,23 @@ export const experience: ExperienceItem[] = [
   },
   {
     id: "okser",
-    period: "07/2025 – 09/2025",
+    period: "06/2025 – 08/2025",
     role: loc("Intern, Web Development", "Stagiaire, développement web"),
     company: "OKSER Maroc",
     location: loc("Casablanca, Morocco", "Casablanca, Maroc"),
     bullets: locList(
       [
-        "Rebuilt the company website (security, gardening, temporary work) with Vite, TypeScript and Tailwind CSS.",
-        "Managed version control with Git/GitHub and deployed the site on Netlify.",
+        "Rebuilt the company's website (security, gardening, temporary work) as a static multi-page site with Vite, HTML, CSS and JavaScript (delivered at the client's request; my initial stack choice was Vite + TypeScript + Tailwind CSS).",
+        "Managed version control with Git/GitHub and published the site (live demo on Vercel).",
         "Verified the new site against the original and restored the project after a machine migration.",
       ],
       [
-        "Refondu le site de l'entreprise (sécurité, jardinage, intérim) avec Vite, TypeScript et Tailwind CSS.",
-        "Géré le versioning avec Git/GitHub et déployé le site sur Netlify.",
+        "Refondu le site de l'entreprise (sécurité, jardinage, intérim) en site statique multi-pages avec Vite, HTML, CSS et JavaScript (version livrée à la demande du client ; mon choix initial de stack était Vite + TypeScript + Tailwind CSS).",
+        "Géré le versioning avec Git/GitHub et publié le site (démo en ligne sur Vercel).",
         "Vérifié le nouveau site par rapport à l'original et restauré le projet après une migration de machine.",
       ],
     ),
-    tech: ["Vite", "TypeScript", "Tailwind CSS", "Git", "GitHub", "Netlify"],
+    tech: ["Vite", "HTML", "CSS", "JavaScript", "Git", "GitHub"],
   },
 ];
 
@@ -259,15 +181,15 @@ export const projects: Project[] = [
   },
   {
     id: "elaramed",
-    title: "elaraMed -- Rare Disease Triage Support",
-    category: loc("Machine Learning · NLP · LLM", "Machine Learning · NLP · LLM"),
+    title: "elaraMed — Rare Disease Triage Support",
+    category: loc("Machine Learning · NLP (prototype)", "Machine Learning · NLP (prototype)"),
     summary: loc(
-      "A full data pipeline and triage-support model covering 1,606 rare diseases from Orphanet and the WHO.",
-      "Un pipeline complet de données et un modèle d'aide au triage couvrant 1 606 maladies rares issues d'Orphanet et de l'OMS.",
+      "A prototype exploring rare-disease orientation: a data pipeline on 1,606 rare diseases (Orphanet/WHO) and a model that predicts a relevant medical specialty — not a disease.",
+      "Un prototype explorant l'orientation dans les maladies rares : un pipeline de données sur 1 606 maladies rares (Orphanet/OMS) et un modèle qui prédit une spécialité médicale pertinente — pas une maladie.",
     ),
     cover: "/images/projects/elaramed/elaramed-3.jpg",
     tags: ["Python", "scikit-learn", "XGBoost", "FastAPI"],
-    links: { repo: "https://github.com/akmeonuzraa/elaraMed" },
+    links: { repo: "https://github.com/akmeonuzraa/elaraMed", demo: "https://elara-med.vercel.app" },
     screenshots: [
       {
         src: "/images/projects/elaramed/elaramed-4.jpg",
@@ -299,82 +221,24 @@ export const projects: Project[] = [
       },
     ],
     context: loc(
-      "An end-to-end machine learning project on rare diseases, taken from raw public data to a deployed service.",
-      "Un projet de machine learning de bout en bout sur les maladies rares, des données publiques brutes jusqu'au service déployé.",
+      "A prototype (end-to-end ML/NLP) on rare diseases: raw public data → model → demo interface. It is an orientation/triage-support experiment, not a diagnostic tool.",
+      "Un prototype (ML/NLP de bout en bout) sur les maladies rares : données publiques brutes → modèle → interface démo. C'est une expérimentation d'orientation/aide au triage, pas un outil de diagnostic.",
     ),
     built: locList(
       [
-        "Collected, cleaned, analysed and visualised data on 1,606 rare diseases from Orphanet and the WHO.",
-        "Compared Random Forest, Naive Bayes, KNN and XGBoost using TF-IDF features and 5-fold cross-validation.",
-        "Deployed the triage-support service with FastAPI, Docker and GitHub Actions.",
+        "Collected, cleaned and explored data on 1,606 rare diseases from Orphanet and the WHO (data-science pipeline in the repo).",
+        "Compared Random Forest, Naive Bayes, KNN and XGBoost with TF-IDF features and 5-fold cross-validation (as shown in committed notebook output).",
+        "The committed EDA/ML notebook output shows training on simulated data (the unified real dataset file is not produced by the notebooks).",
+        "FastAPI service code and a Docker setup are in the repo; a demo UI is deployed on Vercel. Prototype — not a clinical product.",
       ],
       [
-        "Collecte, nettoyage, analyse et visualisation de données sur 1 606 maladies rares issues d'Orphanet et de l'OMS.",
-        "Comparaison de Random Forest, Naive Bayes, KNN et XGBoost avec des features TF-IDF et une validation croisée en 5 plis.",
-        "Déploiement du service d'aide au triage avec FastAPI, Docker et GitHub Actions.",
+        "Collecté, nettoyé et exploré des données sur 1 606 maladies rares issues d'Orphanet et de l'OMS (pipeline data-science dans le repo).",
+        "Comparé Random Forest, Naive Bayes, KNN et XGBoost avec des features TF-IDF et une validation croisée en 5 plis (visible dans la sortie des notebooks commitée).",
+        "La sortie EDA/ML des notebooks commitée montre un entraînement sur des données simulées (le fichier de dataset réel unifié n'est pas produit par les notebooks).",
+        "Le code du service FastAPI et une configuration Docker sont dans le repo ; une interface démo est déployée sur Vercel. Prototype — pas un produit clinique.",
       ],
     ),
-    stack: ["Python", "pandas", "scikit-learn", "XGBoost", "TF-IDF", "FastAPI", "Docker", "GitHub Actions"],
-  },
-  {
-    id: "pneumonia",
-    title: "Pneumonia Detection with Deep Learning",
-    category: loc("Deep Learning · Computer vision", "Deep Learning · Vision par ordinateur"),
-    summary: loc(
-      "Chest X-ray classification with transfer learning and Grad-CAM explanations, served through a Streamlit interface.",
-      "Classification de radiographies thoraciques par transfert d'apprentissage, avec explications Grad-CAM et interface Streamlit.",
-    ),
-    cover: "/covers/cover-pneumonia.svg",
-    tags: ["PyTorch", "ResNet50", "DenseNet121", "Grad-CAM"],
-    links: {},
-    context: loc(
-      "A deep learning project that classifies chest X-ray images and makes each prediction explainable.",
-      "Un projet de deep learning qui classifie des radiographies thoraciques et rend chaque prédiction explicable.",
-    ),
-    built: locList(
-      [
-        "Transfer learning with ResNet50 and DenseNet121 in PyTorch.",
-        "Grad-CAM explainability to visualise the regions driving each prediction.",
-        "Streamlit interface to load an X-ray and read the result.",
-      ],
-      [
-        "Transfert d'apprentissage avec ResNet50 et DenseNet121 sous PyTorch.",
-        "Explicabilité Grad-CAM pour visualiser les zones qui influencent chaque prédiction.",
-        "Interface Streamlit pour charger une radiographie et lire le résultat.",
-      ],
-    ),
-    stack: ["Python", "PyTorch", "ResNet50", "DenseNet121", "Grad-CAM", "Streamlit"],
-  },
-  {
-    id: "bigdata",
-    title: "Hadoop Cluster & Spark Analysis",
-    category: loc("Big Data · Distributed computing", "Big Data · Calcul distribué"),
-    summary: loc(
-      "A containerized Hadoop cluster running MapReduce jobs and PySpark analysis of Spotify trends, ending in a Plotly dashboard and an auto-generated PDF report.",
-      "Un cluster Hadoop conteneurisé, des jobs MapReduce et une analyse PySpark des tendances Spotify, jusqu'à un tableau de bord Plotly et un rapport PDF généré automatiquement.",
-    ),
-    cover: "/covers/cover-bigdata.svg",
-    tags: ["Hadoop", "MapReduce", "PySpark", "Plotly"],
-    links: {},
-    context: loc(
-      "A hands-on Big Data project covering storage, distributed processing, analysis and reporting.",
-      "Un projet Big Data appliqué couvrant le stockage, le traitement distribué, l'analyse et le reporting.",
-    ),
-    built: locList(
-      [
-        "Hadoop cluster deployed with Docker Compose.",
-        "MapReduce jobs on HDFS.",
-        "Spotify trend analysis with PySpark.",
-        "Plotly dashboard and an automatically generated PDF report.",
-      ],
-      [
-        "Cluster Hadoop déployé avec Docker Compose.",
-        "Jobs MapReduce sur HDFS.",
-        "Analyse des tendances Spotify avec PySpark.",
-        "Tableau de bord Plotly et rapport PDF généré automatiquement.",
-      ],
-    ),
-    stack: ["Hadoop", "HDFS", "MapReduce", "Apache Spark", "PySpark", "Docker Compose", "Plotly"],
+    stack: ["Python", "pandas", "scikit-learn", "XGBoost", "TF-IDF", "FastAPI", "Docker"],
   },
   {
     id: "3d-tree",
@@ -408,29 +272,29 @@ export const projects: Project[] = [
     title: "OKSER Maroc Website",
     category: loc("Web · Frontend", "Web · Frontend"),
     summary: loc(
-      "Corporate website rebuilt with Vite, TypeScript and Tailwind CSS, versioned on GitHub and deployed on Netlify.",
-      "Site vitrine refondu avec Vite, TypeScript et Tailwind CSS, versionné sur GitHub et déployé sur Netlify.",
+      "Corporate website rebuilt as a static multi-page site with Vite, HTML, CSS and JavaScript (delivered at the client's request). Live demo on Vercel.",
+      "Site vitrine refondu en site statique multi-pages avec Vite, HTML, CSS et JavaScript (livré à la demande du client). Démo en ligne sur Vercel.",
     ),
     cover: "/covers/cover-okser.png",
-    tags: ["Vite", "TypeScript", "Tailwind CSS", "Netlify"],
+    tags: ["Vite", "HTML", "CSS", "JavaScript"],
     links: { repo: "https://github.com/akmeonuzraa/Okser_Maroc", demo: "https://okser-maroc-rk37.vercel.app/" },
     context: loc(
-      "Built during my internship at OKSER Maroc (Casablanca) to replace the company's existing website.",
-      "Réalisé pendant mon stage chez OKSER Maroc (Casablanca) pour remplacer le site existant de l'entreprise.",
+      "Built during my internship at OKSER Maroc (Casablanca, 06–08/2025) to replace the company's existing website. The final delivered version uses HTML/CSS/JS at the client's request; my initial stack choice was Vite + TypeScript + Tailwind CSS.",
+      "Réalisé pendant mon stage chez OKSER Maroc (Casablanca, 06–08/2025) pour remplacer le site existant de l'entreprise. La version finale livrée utilise HTML/CSS/JS à la demande du client ; mon choix initial de stack était Vite + TypeScript + Tailwind CSS.",
     ),
     built: locList(
       [
-        "New site covering OKSER's activities: security, gardening and temporary work.",
-        "Versioned with Git and GitHub, deployed on Netlify.",
-        "Verified against the original site and restored the project after a machine migration.",
+        "New static multi-page site covering OKSER's activities: security, gardening and temporary work.",
+        "Built with Vite, HTML, CSS and JavaScript; versioned with Git/GitHub.",
+        "Verified against the original site and restored the project after a machine migration. Live demo deployed on Vercel.",
       ],
       [
-        "Nouveau site couvrant les activités d'OKSER : sécurité, jardinage et intérim.",
-        "Versionné avec Git et GitHub, déployé sur Netlify.",
-        "Vérifié par rapport au site original et restauré le projet après une migration de machine.",
+        "Nouveau site statique multi-pages couvrant les activités d'OKSER : sécurité, jardinage et intérim.",
+        "Construit avec Vite, HTML, CSS et JavaScript ; versionné avec Git/GitHub.",
+        "Vérifié par rapport au site original et restauré après une migration de machine. Démo en ligne sur Vercel.",
       ],
     ),
-    stack: ["Vite", "TypeScript", "Tailwind CSS", "Git", "GitHub", "Netlify"],
+    stack: ["Vite", "HTML", "CSS", "JavaScript", "Git", "GitHub"],
   },
 ];
 
@@ -625,21 +489,14 @@ export const moments: { src: string; caption: L }[] = [
   { src: "/images/moments/feecra-2026-1.jpg", caption: loc("FEECRA 2026", "FEECRA 2026") },
   { src: "/images/moments/feecra-2026-2.jpg", caption: loc("1st prize", "1er prix") },
   { src: "/images/moments/feecra-2026-3.jpg", caption: loc("FEECRA 2026", "FEECRA 2026") },
-  { src: "/images/moments/sky-sunset.jpg", caption: loc("Sunset", "Coucher") },
-  { src: "/images/moments/sky-sunset-2.jpg", caption: loc("Sunset", "Coucher") },
-  { src: "/images/moments/sky-moon.jpg", caption: loc("Moon", "Lune") },
-  { src: "/images/moments/sky-moonrise.jpg", caption: loc("Moonrise", "Lever de lune") },
-  { src: "/images/moments/sky-clouds.jpg", caption: loc("Clouds", "Nuages") },
-  { src: "/images/moments/gym.jpg", caption: loc("Gym", "Muscu") },
-  { src: "/images/moments/iot.jpg", caption: loc("IoT", "IoT") },
-  { src: "/images/moments/iot-2.jpg", caption: loc("IoT", "IoT") },
-  { src: "/images/moments/iot-3.jpg", caption: loc("IoT", "IoT") },
+  { src: "/images/moments/soread-2m-1.jpg", caption: loc("SOREAD-2M", "SOREAD-2M") },
+  { src: "/images/moments/soread-2m-2.jpg", caption: loc("SOREAD-2M", "SOREAD-2M") },
+  { src: "/images/moments/soread-2m-3.jpg", caption: loc("SOREAD-2M", "SOREAD-2M") },
   { src: "/images/moments/soread-2m-4.jpg", caption: loc("Radio 2M", "Radio 2M") },
   { src: "/images/moments/soread-2m-5.jpg", caption: loc("2M trucks", "Camions 2M") },
   { src: "/images/moments/soread-2m-6.jpg", caption: loc("2M HQ", "Siège 2M") },
   { src: "/images/moments/soread-2m-7.jpg", caption: loc("Badge", "Badge") },
   { src: "/images/moments/soread-2m-8.jpg", caption: loc("Report", "Rapport") },
-  { src: "/images/moments/jee.jpg", caption: loc("JEE", "JEE") },
 ];
 
 /* ------------------------------------------------------------------ */
@@ -647,8 +504,6 @@ export const moments: { src: string; caption: L }[] = [
 /* ------------------------------------------------------------------ */
 
 export type SectionId =
-  | "what-i-do"
-  | "position"
   | "experience"
   | "projects"
   | "skills"
@@ -658,10 +513,9 @@ export type SectionId =
   | "connect"
   | "contact";
 
-export type NavSectionId = "what-i-do" | "experience" | "projects" | "skills" | "about" | "github";
+export type NavSectionId = "experience" | "projects" | "skills" | "about" | "github";
 
 export const navSections: { id: NavSectionId; href: string }[] = [
-  { id: "what-i-do", href: "#what-i-do" },
   { id: "experience", href: "#experience" },
   { id: "projects", href: "#projects" },
   { id: "skills", href: "#skills" },

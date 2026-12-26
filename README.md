@@ -6,14 +6,23 @@ Built with **Vite 7, React 19, TypeScript, Tailwind CSS v4 and Framer Motion**, 
 
 ---
 
+## How this site was built
+
+I built this site with an AI coding agent. I set the direction: what matters, how it should feel, the design notes, the limits and the real facts about my work. I made the product calls and approved what went live. The agent wrote the code: it planned the work in phases, built the interface and animations, connected the content and data, fixed bugs and ran checks.
+
+*FR : J’ai construit ce site avec un agent de code IA. J’ai donné la direction : ce qui compte, le ressenti voulu, les notes de design, les limites et les faits réels sur mon travail. J’ai pris les décisions produit et validé ce qui a été mis en ligne. L’agent a écrit le code : il a planifié le travail par phases, construit l’interface et les animations, relié le contenu et les données, corrigé les bugs et lancé les vérifications.*
+
+---
+
 ## Highlights
 
 - **Bilingual EN / FR** — instant language switcher (English by default), persisted in `localStorage`; updates `<html lang>`, title, description and Open Graph / Twitter tags.
 - **Dark theme by default + light theme** — no flash on load (inline pre-paint script), toggle in the header, persisted.
-- **Sections** — Hero, marquee, What I do, Position / Focus / Previous, Experience, Projects (6 cards + accessible modal + other repos), Skills, Education & Certifications, About, live GitHub, Connect, Contact, Footer.
+- **Sections** — Hero, marquee, Experience, Projects (grid + accessible modal + other repos), Skills, Education & Certifications, About, live GitHub, Contact, Footer.
 - **Contact** — three forms in one tabbed panel: *Say hello* (optional attachment), *Schedule a call*, *Internship opportunity*. Client + server validation, honeypot, per-IP rate limit, email delivery through Resend.
 - **“Ask my AI” chat widget** — lazy-loaded after first idle, talks only to `/api/chat`; the LLM key and system prompt live server-side.
 - **Live GitHub section** — public stats, latest repositories, top languages and last 12 months of contributions, fetched when the section nears the viewport and cached for 30 minutes.
+- **Visitor counter** — footer shows the total visits from `POST /api/visits` (incremented once per browser session, bots ignored). Stored in Upstash Redis / Vercel KV or Netlify Blobs; hidden automatically when no store is configured.
 - **Accessible & responsive** — skip link, semantic landmarks, focus-visible rings, modal focus trap / focus restore, labelled controls, `aria-live` chat log, reduced-motion support, no horizontal overflow on mobile.
 - **SEO ready** — meta / OG / Twitter tags, JSON-LD Person schema, canonical URL, `robots.txt`, `sitemap.xml`, web manifest.
 - **Self-hosted fonts** — Inter Variable + JetBrains Mono (Latin subset, SIL Open Font License) served from `/public/fonts`; no third-party font requests.
@@ -42,14 +51,14 @@ Requirements: **Node.js 20.19+ or 22.12+** (tested on Node 24) and npm.
 
 ```bash
 npm install
-npm run dev       # Vite dev server + local /api/chat and /api/contact
+npm run dev       # Vite dev server + local /api/chat, /api/contact, /api/visits
 npm run build     # type-check (tsc -b) + production build into dist/
 npm run preview   # serve the production build + local API routes
 npm run lint      # ESLint
 npm run typecheck # tsc -b
 ```
 
-> **Local API:** copy `.env.example` to `.env` and add `AI_API_KEY` (chat) and/or `RESEND_API_KEY` (contact forms). `npm run dev` and `npm run preview` include a small Vite middleware (`server/vite-api.mjs`) that calls the same `server/chat.mjs` / `server/contact.mjs` handlers under `/api/chat` and `/api/contact`, so no extra CLI is required for local testing. Without keys, those routes return `503 not_configured` and the UI shows its friendly fallback message.
+> **Local API:** copy `.env.example` to `.env` and add `AI_API_KEY` (chat) and/or `RESEND_API_KEY` (contact forms). `npm run dev` and `npm run preview` include a small Vite middleware (`server/vite-api.mjs`) that calls the same `server/chat.mjs` / `server/contact.mjs` / `server/visits.mjs` handlers under `/api/chat`, `/api/contact` and `/api/visits`, so no extra CLI is required for local testing. Without keys, the chat/contact routes return `503 not_configured` and the UI shows its friendly fallback message; the visitor counter falls back to an in-memory total locally.
 
 ---
 
@@ -63,15 +72,18 @@ Kenza_Amoura/
 ├─ .env.example                # copy to .env for local function testing
 ├─ api/
 │  ├─ chat.js                  # Vercel adapter → server/chat.mjs
-│  └─ contact.js               # Vercel adapter → server/contact.mjs
+│  ├─ contact.js               # Vercel adapter → server/contact.mjs
+│  └─ visits.js                # Vercel adapter → server/visits.mjs
 ├─ netlify/functions/
 │  ├─ chat.mjs                 # Netlify Functions 2.0 adapter → server/chat.mjs
-│  └─ contact.mjs              # Netlify Functions 2.0 adapter → server/contact.mjs
+│  ├─ contact.mjs              # Netlify Functions 2.0 adapter → server/contact.mjs
+│  └─ visits.mjs               # Netlify Functions 2.0 adapter → server/visits.mjs
 ├─ server/
 │  ├─ chat.mjs                 # LLM system prompt, request sanitising, provider call
 │  ├─ contact.mjs              # validation + Resend email delivery
+│  ├─ visits.mjs               # visitor counter (Upstash/KV REST, Netlify Blobs, memory)
 │  ├─ rate-limit.mjs           # small in-memory rate limiter
-│  └─ vite-api.mjs             # Vite dev/preview middleware for /api/chat + /api/contact
+│  └─ vite-api.mjs             # Vite dev/preview middleware for /api/chat, /api/contact, /api/visits
 ├─ public/
 │  ├─ favicon.svg
 │  ├─ apple-touch-icon.png     # 180×180
@@ -92,8 +104,8 @@ Kenza_Amoura/
    │  ├─ Hero.tsx              # name, role, CTAs, portrait, live Casablanca time
    │  ├─ ParticleField.tsx     # Three.js particle globe
    │  ├─ Marquee.tsx
-   │  ├─ WhatIDo.tsx           # 01
-   │  ├─ PositionFocus.tsx     # 02
+   │  ├─ 
+   │  ├─ 
    │  ├─ Experience.tsx        # 03
    │  ├─ Projects.tsx          # 04
    │  ├─ ProjectModal.tsx      # portal dialog, focus trap, Esc, scroll lock
@@ -104,6 +116,7 @@ Kenza_Amoura/
    │  ├─ Connect.tsx           # 09
    │  ├─ Contact.tsx           # 10
    │  ├─ ChatWidget.tsx        # floating assistant
+   │  ├─ VisitorCount.tsx      # footer visit counter (POST /api/visits)
    │  ├─ Footer.tsx
    │  ├─ Icons.tsx, Reveal.tsx, Section.tsx
    └─ lib/
@@ -123,7 +136,7 @@ All placeholder assets are intentionally obvious. Replace them before going live
 | What | Current placeholder | Replace with |
 | --- | --- | --- |
 | Portrait photo | `public/images/profile.jpg` (referenced by `profile.photoUrl` in `src/lib/content.ts`) | Already set from the supplied portrait; replace with a newer 4:5 portrait if desired |
-| Project covers (6) | `public/covers/cover-ged.svg`, `cover-elaramed.svg`, `cover-pneumonia.svg`, `cover-bigdata.svg`, `cover-3dtree.svg`, `cover-okser.svg` | Screenshots ~1200×750 (16:10). Either replace the files or update each `cover` path in `src/lib/content.ts` |
+| Project covers | `public/covers/cover-*.svg` / project images referenced in `src/lib/content.ts` | Replace with real screenshots (recommended ~1200×750 / 16:10) or update each `cover` path in `src/lib/content.ts` |
 | CV (PDF) | `public/cv/kenza-amoura-cv.pdf` | Already present; replace with an updated CV while keeping the same filename (or update `profile.cvUrl`) |
 | Social preview | `public/og-image.png` (1200×630) | A final 1200×630 PNG/JPG |
 | Icons | `public/favicon.svg`, `public/apple-touch-icon.png` | Optional — replace with the final brand mark |
@@ -155,6 +168,8 @@ Copy `.env.example` to `.env` for local testing and add the same variables in yo
 | `RESEND_API_KEY` | For contact forms | Resend API key (`https://resend.com/api-keys`) |
 | `CONTACT_TO_EMAIL` | No | Inbox that receives messages, default `kenzaamoura20@gmail.com` |
 | `CONTACT_FROM_EMAIL` | No | Verified Resend sender. Default `Kenza Portfolio <onboarding@resend.dev>` (testing only — delivers only to the Resend account owner). For production, verify a domain in Resend and use e.g. `Kenza Portfolio <hello@kenzaamoura.com>` |
+| `UPSTASH_REDIS_REST_URL` + `UPSTASH_REDIS_REST_TOKEN` | For the visitor counter on Vercel / other hosts | Upstash Redis REST credentials (Vercel KV exposes the same values as `KV_REST_API_URL` + `KV_REST_API_TOKEN`, which are also accepted). Netlify uses Netlify Blobs automatically and needs no variables. Without any store, the counter is hidden in production; local dev uses an in-memory count |
+| `VISITS_KEY` | No | Redis key holding the visit total, default `portfolio:visits` |
 
 Without `RESEND_API_KEY` the contact forms return `503 not_configured` and show a message inviting the visitor to email directly. Without an AI key the chat replies with the same kind of graceful message.
 
@@ -162,7 +177,7 @@ Without `RESEND_API_KEY` the contact forms return `503 not_configured` and show 
 
 ## Serverless API
 
-Both endpoints are `POST` + JSON, respond with `Cache-Control: no-store`, and share one handler across Netlify (`netlify/functions/*.mjs`) and Vercel (`api/*.js`).
+All endpoints are `POST`, respond with `Cache-Control: no-store`, and share one handler across Netlify (`netlify/functions/*.mjs`) and Vercel (`api/*.js`). Chat and contact take JSON bodies.
 
 ### `POST /api/chat`
 
@@ -206,6 +221,17 @@ Request:
 
 Responses: `200 { ok: true }` · `400 invalid | invalid_email | invalid_json | attachment_type` (+ `fields` when relevant) · `429 rate_limited` · `502 send_failed` · `503 not_configured`.
 
+### `POST /api/visits`
+
+Request: empty JSON body `{}`.
+
+- Increments the total visit count and returns it. The footer widget sends this at most once per browser session (`sessionStorage`) and displays the returned total; reloading the page does not inflate the count.
+- Storage is chosen server-side: Upstash Redis / Vercel KV REST (`INCR`, atomic) when `UPSTASH_REDIS_REST_URL` + `UPSTASH_REDIS_REST_TOKEN` (or `KV_REST_API_URL` + `KV_REST_API_TOKEN`) are set → Netlify Blobs (automatic on Netlify, ETag-conditional writes with retries) → in-memory count for local Vite dev/preview.
+- Known bots/crawlers (`bot`, `spider`, `crawler`, `headlesschrome`, `curl`, `wget`…) get a quiet `200 { ok: true, counted: false }` without incrementing. No IPs or personal data are stored; IPs are only used for the in-memory rate limit.
+- Rate limit: 30 requests / hour / IP (in-memory, best-effort).
+
+Responses: `200 { ok: true, counted: true, count }` · `200 { ok: true, counted: false }` (bots) · `429 rate_limited` (+ `retryAfter`, `Retry-After` header) · `502 storage_error` · `503 not_configured` (no persistent store in production — the footer hides the counter).
+
 > **Note on rate limiting:** the limiter uses an in-memory `Map`, which is per serverless instance and resets on cold starts. It filters casual abuse; for strict guarantees, back `server/rate-limit.mjs` with a shared store (Upstash Redis, Vercel KV, Netlify Blobs…).
 
 ---
@@ -221,8 +247,8 @@ Responses: `200 { ok: true }` · `400 invalid | invalid_email | invalid_json | a
    - **Build command:** `npm run build`
    - **Publish directory:** `dist`
    - **Functions directory:** `netlify/functions` (read from `netlify.toml`)
-3. In **Site configuration → Environment variables**, add `AI_API_KEY` (plus optional `AI_BASE_URL`, `AI_MODEL`) and `RESEND_API_KEY`, `CONTACT_FROM_EMAIL`, `CONTACT_TO_EMAIL`.
-4. Deploy. Netlify serves `/api/chat` and `/api/contact` through the redirects in `netlify.toml` (`/.netlify/functions/:splat`).
+3. In **Site configuration → Environment variables**, add `AI_API_KEY` (plus optional `AI_BASE_URL`, `AI_MODEL`) and `RESEND_API_KEY`, `CONTACT_FROM_EMAIL`, `CONTACT_TO_EMAIL`. The visitor counter works automatically through Netlify Blobs — no extra variables needed.
+4. Deploy. Netlify serves `/api/chat`, `/api/contact` and `/api/visits` through the redirects in `netlify.toml` (`/.netlify/functions/:splat`).
 5. Add your custom domain, then update the domain URLs listed in [Replacing the placeholders](#replacing-the-placeholders).
 
 Or with the Netlify CLI:
@@ -239,8 +265,8 @@ netlify deploy --prod
 ### Vercel
 
 1. Import the repository in Vercel. Framework preset **Vite** is detected automatically; `vercel.json` holds the rewrites/headers.
-2. Build command `npm run build`, output directory `dist`. Files in `/api` become serverless functions automatically at `/api/chat` and `/api/contact`.
-3. Add the environment variables above in **Project → Settings → Environment Variables**.
+2. Build command `npm run build`, output directory `dist`. Files in `/api` become serverless functions automatically at `/api/chat`, `/api/contact` and `/api/visits`.
+3. Add the environment variables above in **Project → Settings → Environment Variables**. For the visitor counter on Vercel, connect an Upstash Redis / Vercel KV store (it sets `KV_REST_API_URL` + `KV_REST_API_TOKEN`, or use the `UPSTASH_REDIS_REST_*` pair); otherwise the footer hides the counter.
 4. Deploy.
 
 ### Local full-stack testing
@@ -268,7 +294,7 @@ The first request may take longer while the model loads. For production, switch 
 
 ### Static-only hosting
 
-The frontend also builds for any static host (GitHub Pages, Cloudflare Pages static, S3…), but `/api/chat` and `/api/contact` will not exist there. The chat widget and forms surface a friendly error with a direct email fallback; to make them work, deploy on Netlify/Vercel or point the `fetch("/api/…")` calls to your own function URLs. Local `npm run dev` / `npm run preview` do include the API routes via `server/vite-api.mjs`.
+The frontend also builds for any static host (GitHub Pages, Cloudflare Pages static, S3…), but `/api/chat`, `/api/contact` and `/api/visits` will not exist there. The chat widget and forms surface a friendly error with a direct email fallback and the visitor counter stays hidden; to make them work, deploy on Netlify/Vercel or point the `fetch("/api/…")` calls to your own function URLs. Local `npm run dev` / `npm run preview` do include the API routes via `server/vite-api.mjs` (the visitor counter uses an in-memory total there).
 
 ---
 
@@ -297,7 +323,7 @@ The frontend also builds for any static host (GitHub Pages, Cloudflare Pages sta
 ## Points to verify before going live
 
 1. **GED-2M naming** — the project is displayed as **GED-2M** (repo `akmeonuzraa/ged-2m-soread`), matching the actual repository.
-2. **OKSER repository link** — the brief listed `https://github.com/akmeonuzraa/okser`, which returned **404** when this site was built. Confirm the repository is public or update the link in `src/lib/content.ts` (`projects` → `okser` → `links.repo`). The same repository URL is also referenced by the project card and modal.
+2. **OKSER stack/date** — verified from `github.com/akmeonuzraa/Okser_Maroc` (HTML/CSS/JS + Vite, live demo on Vercel). Portfolio reflects the delivered static version (client request) and notes the initial stack choice (Vite + TS + Tailwind). Internship date set to 06–08/2025 per user confirmation.
 3. **Social handles** — LinkedIn (`in/kenza-amoura-9b334a1b9`), GitHub (`akmeonuzraa`), Instagram (`@kenza_amoura`), email and phone are taken from the brief; double-check them before sharing the site.
 4. **Resend sender** — `onboarding@resend.dev` works for testing only. Verify your sending domain and set `CONTACT_FROM_EMAIL` before launch.
 5. **Placeholder assets** — six project covers and OG image remain placeholders (the portrait and CV are set); see [Replacing the placeholders](#replacing-the-placeholders).

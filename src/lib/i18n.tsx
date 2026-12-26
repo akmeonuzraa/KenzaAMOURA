@@ -22,7 +22,6 @@ const en = {
   },
   skip: "Skip to content",
   nav: {
-    "what-i-do": "What I do",
     experience: "Experience",
     projects: "Projects",
     skills: "Skills",
@@ -48,20 +47,6 @@ const en = {
   marquee: {
     label: "Focus areas",
     items: ["Data Science", "Machine Learning", "Generative AI", "Big Data"],
-  },
-  what: {
-    eyebrow: "What I do",
-    title: "From raw data to tools people actually use.",
-    lead: "I work across the full data lifecycle.",
-    em: "From raw, messy sources to models, dashboards and APIs that hold up in production.",
-  },
-  position: {
-    eyebrow: "Position",
-    focus: "Focus",
-    previous: "Previous",
-    title: "Where I stand today.",
-    intro: "A quick snapshot of what I do now, the topics I focus on and where I come from.",
-    openTo: "Open to",
   },
   experience: {
     eyebrow: "Experience",
@@ -270,6 +255,9 @@ const en = {
     zakenFound: "Achievement unlocked -- friends call me Zaken.",
     rights: "All rights reserved.",
     backToTop: "Back to top",
+    visits: "visits",
+    builtTitle: "How this site was built",
+    builtText: "I built this site with an AI coding agent. I set the direction: what matters, how it should feel, the design notes, the limits and the real facts about my work. I made the product calls and approved what went live. The agent wrote the code: it planned the work in phases, built the interface and animations, connected the content and data, fixed bugs and ran checks.",
   },
 };
 
@@ -284,7 +272,6 @@ const fr: Ui = {
   },
   skip: "Aller au contenu",
   nav: {
-    "what-i-do": "Ce que je fais",
     experience: "Expérience",
     projects: "Projets",
     skills: "Compétences",
@@ -310,20 +297,6 @@ const fr: Ui = {
   marquee: {
     label: "Domaines de prédilection",
     items: ["Data Science", "Machine Learning", "IA générative", "Big Data"],
-  },
-  what: {
-    eyebrow: "Ce que je fais",
-    title: "Des données brutes aux outils réellement utilisés.",
-    lead: "J'interviens sur tout le cycle des données.",
-    em: "Des sources brutes et désordonnées aux modèles, tableaux de bord et API qui tiennent en production.",
-  },
-  position: {
-    eyebrow: "Position",
-    focus: "Axes",
-    previous: "Expériences précédentes",
-    title: "Où j'en suis aujourd'hui.",
-    intro: "Un aperçu rapide de ce que je fais, de mes axes de travail et de mon parcours.",
-    openTo: "Ouverte à",
   },
   experience: {
     eyebrow: "Expérience",
@@ -533,6 +506,9 @@ const fr: Ui = {
     zakenFound: "Succès débloqué -- mes amis m'appellent Zaken.",
     rights: "Tous droits réservés.",
     backToTop: "Haut de page",
+    visits: "visites",
+    builtTitle: "Comment ce site a été construit",
+    builtText: "J’ai construit ce site avec un agent de code IA. J’ai donné la direction : ce qui compte, le ressenti voulu, les notes de design, les limites et les faits réels sur mon travail. J’ai pris les décisions produit et validé ce qui a été mis en ligne. L’agent a écrit le code : il a planifié le travail par phases, construit l’interface et les animations, relié le contenu et les données, corrigé les bugs et lancé les vérifications.",
   },
 };
 
