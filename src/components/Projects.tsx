@@ -136,6 +136,7 @@ export default function Projects() {
                         lang={lang}
                         onStopChange={setActiveStop}
                         onSelectProject={handleSelectProject}
+                        selectedProjectId={selected?.id ?? null}
                         onError={handleSceneError}
                       />
                     ) : null}

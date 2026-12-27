@@ -13,6 +13,8 @@ interface Placement {
   tiltX: number;
   tiltZ: number;
   scale: number;
+  scaleXZ: number;
+  scaleY: number;
   tint: THREE.Color;
 }
 
@@ -304,7 +306,7 @@ function makeInstanced(
     const p = placements[i];
     dummy.position.set(p.x, p.y - 0.07, p.z);
     dummy.rotation.set(p.tiltX, p.rotY, p.tiltZ);
-    dummy.scale.setScalar(p.scale);
+    dummy.scale.set(p.scale * p.scaleXZ, p.scale * p.scaleY, p.scale * p.scaleXZ);
     dummy.updateMatrix();
     mesh.setMatrixAt(i, dummy.matrix);
     mesh.setColorAt(i, p.tint);
@@ -392,6 +394,8 @@ export function createForest(path: RoadPath, preset: QualityPreset): Forest {
         tiltX: (rand() - 0.5) * 0.07 - side.z * leanTowardRoad * dir,
         tiltZ: (rand() - 0.5) * 0.07 + side.x * leanTowardRoad * dir,
         scale: scaleMin + rand() * scaleRange,
+        scaleXZ: 0.82 + rand() * 0.4,
+        scaleY: 0.85 + rand() * 0.55,
         tint: greenTint(rand),
       };
     };
@@ -401,15 +405,15 @@ export function createForest(path: RoadPath, preset: QualityPreset): Forest {
     for (let i = 0; i < preset.treesPerBand; i++) {
       const layer = rand();
       const [dMin, dRange, scaleMin, scaleRange, lean] =
-        layer < 0.45 ? [6.0, 7.0, 0.85, 0.65, 0.055]
-        : layer < 0.82 ? [13.0, 15.0, 0.8, 0.8, 0.02]
-        : [28.0, 24.0, 0.9, 0.85, 0];
+        layer < 0.36 ? [6.0, 7.0, 0.85, 0.65, 0.055]
+        : layer < 0.72 ? [13.0, 15.0, 0.82, 0.85, 0.02]
+        : [26.0, 30.0, 0.9, 0.95, 0];
       const tree = makePlacement(u0 + rand() * (u1 - u0), dMin + Math.pow(rand(), 0.8) * dRange, rand() < 0.5 ? -1 : 1, scaleMin, scaleRange, lean);
       if (!tree) continue;
       items.trunk.push(tree);
       items.canopy.push({ ...tree, tint: greenTint(rand) });
       items.farTree.push(tree);
-      if (rand() < 0.11) {
+      if (rand() < 0.15) {
         items.blossom.push({ ...tree, tint: new THREE.Color().setHSL(0.91 + rand() * 0.05, 0.4, 0.88) });
       }
       // Bushes often sprout at the base of a tree.

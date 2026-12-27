@@ -31,13 +31,13 @@ export const QUALITY_PRESETS: Record<Quality, QualityPreset> = {
     shadowMapSize: 512,
     fogDensity: 0.015,
     textureSize: 128,
-    bands: 9,
-    treesPerBand: 14,
-    bushesPerBand: 20,
-    fernsPerBand: 12,
+    bands: 12,
+    treesPerBand: 26,
+    bushesPerBand: 34,
+    fernsPerBand: 18,
     flowersPerBand: 0,
     lodNearDistance: 16,
-    lodFarDistance: 44,
+    lodFarDistance: 46,
   },
   high: {
     pixelRatioCap: 1.75,
@@ -47,21 +47,23 @@ export const QUALITY_PRESETS: Record<Quality, QualityPreset> = {
     shadowMapSize: 2048,
     fogDensity: 0.0115,
     textureSize: 256,
-    bands: 12,
-    treesPerBand: 30,
-    bushesPerBand: 44,
-    fernsPerBand: 30,
-    flowersPerBand: 22,
-    lodNearDistance: 24,
-    lodFarDistance: 68,
+    bands: 16,
+    treesPerBand: 48,
+    bushesPerBand: 62,
+    fernsPerBand: 44,
+    flowersPerBand: 32,
+    lodNearDistance: 26,
+    lodFarDistance: 74,
   },
 };
+
+export type StopAnimal = "tiger" | "gazelle" | "fox";
 
 export interface JungleStop {
   /** Position along the road curve, 0 = start, 1 = end. */
   u: number;
   projectId: string;
-  animal: "tiger" | "gazelle" | "fox";
+  animal: StopAnimal;
 }
 
 /** Stop order matches the road from entrance to clearing. */

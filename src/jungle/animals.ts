@@ -1,11 +1,12 @@
 import * as THREE from "three";
 import type { QualityPreset } from "./config";
 
-export type AnimalKind = "tiger" | "gazelle" | "fox";
+export type AnimalKind = "tiger" | "gazelle" | "fox" | "deer" | "owl" | "turtle";
 
 export interface Animal {
   group: THREE.Group;
   clickables: THREE.Object3D[];
+  setPresenting: (active: boolean) => void;
   update: (cameraPosition: THREE.Vector3, dt: number, elapsed: number) => void;
   dispose: () => void;
 }
@@ -16,7 +17,13 @@ function makeFurTexture(kind: AnimalKind, size: number): THREE.CanvasTexture {
   const ctx = canvas.getContext("2d");
   if (!ctx) throw new Error("2D canvas unavailable");
 
-  const base = kind === "tiger" ? "#d98236" : kind === "gazelle" ? "#c99d6b" : "#c8602e";
+  const base =
+    kind === "tiger" ? "#d98236"
+    : kind === "gazelle" ? "#c99d6b"
+    : kind === "fox" ? "#c8602e"
+    : kind === "deer" ? "#a97b52"
+    : kind === "owl" ? "#8b6b4d"
+    : "#5d7343";
   ctx.fillStyle = base;
   ctx.fillRect(0, 0, size, size);
 
@@ -44,11 +51,17 @@ function makeFurTexture(kind: AnimalKind, size: number): THREE.CanvasTexture {
       );
       ctx.stroke();
     }
-  } else if (kind === "gazelle") {
+  } else if (kind === "gazelle" || kind === "deer") {
     // Dark flank stripe separating tan back from pale belly.
-    ctx.fillStyle = "rgba(76,52,36,0.65)";
+    ctx.fillStyle = kind === "deer" ? "rgba(74,52,38,0.4)" : "rgba(76,52,36,0.65)";
     ctx.fillRect(0, size * 0.66, size, size * 0.035);
-  } else {
+  } else if (kind === "owl") {
+    // Speckled plumage bars.
+    ctx.fillStyle = "rgba(52,36,24,0.35)";
+    for (let i = 0; i < 18; i++) {
+      ctx.fillRect((i * 37) % size, (i * 53) % size, size * 0.06, size * 0.025);
+    }
+  } else if (kind === "fox") {
     // Fox: darker dorsal shading and subtle rufous grain.
     const back = ctx.createLinearGradient(0, 0, 0, size * 0.5);
     back.addColorStop(0, "rgba(110,44,22,0.45)");
@@ -90,7 +103,8 @@ function makeMaterials(kind: AnimalKind, preset: QualityPreset) {
     roughness: 0.25,
   });
   const horn = new THREE.MeshStandardMaterial({ color: "#44372c", roughness: 0.62 });
-  return { furMap, fur, dark, cream, eye, horn };
+  const shell = new THREE.MeshStandardMaterial({ color: "#3a4c2b", roughness: 0.76 });
+  return { furMap, fur, dark, cream, eye, horn, shell };
 }
 
 function shortestAngle(from: number, to: number): number {
@@ -105,7 +119,7 @@ export function createAnimal(kind: AnimalKind, preset: QualityPreset): Animal {
   const meshes: THREE.Mesh[] = [];
   const geometries: THREE.BufferGeometry[] = [];
   const mats = makeMaterials(kind, preset);
-  const materials: THREE.Material[] = [mats.fur, mats.dark, mats.cream, mats.eye, mats.horn];
+  const materials: THREE.Material[] = [mats.fur, mats.dark, mats.cream, mats.eye, mats.horn, mats.shell];
 
   const add = (
     parent: THREE.Object3D,
@@ -189,6 +203,56 @@ export function createAnimal(kind: AnimalKind, preset: QualityPreset): Animal {
     }
     tailPivot.position.set(0, 1.16, -0.56);
     add(tailPivot, cone(0.08, 0.28), mats.dark, [0, -0.1, -0.14], [-0.7, 0, 0]);
+  } else if (kind === "deer") {
+    torso = add(bodyPivot, sphere(0.4), mats.fur, [0, 0.98, 0], [0, 0, 0], [0.55, 0.58, 1.28]);
+    add(bodyPivot, sphere(0.2), mats.cream, [0, 0.94, -0.5], [0, 0, 0], [0.8, 0.7, 0.7]);
+    for (const [lx, lz] of [[-0.19, 0.34], [0.19, 0.34], [-0.19, -0.36], [0.19, -0.36]]) {
+      add(bodyPivot, cylinder(0.04, 0.055, 0.84), mats.fur, [lx, 0.43, lz]);
+      add(bodyPivot, cylinder(0.05, 0.055, 0.09), mats.dark, [lx, 0.05, lz]);
+    }
+    headPivot.position.set(0, 1.6, 0.56);
+    headHeight = 1.6;
+    add(headPivot, sphere(0.19), mats.fur, [0, 0, 0], [0, 0, 0], [0.85, 0.85, 1.25]);
+    add(headPivot, sphere(0.1), mats.cream, [0, -0.06, 0.18], [0, 0, 0], [0.9, 0.7, 1]);
+    add(headPivot, sphere(0.04), mats.dark, [0, -0.02, 0.28]);
+    for (const ex of [-0.16, 0.16]) {
+      add(headPivot, cone(0.075, 0.16), mats.fur, [ex, 0.11, -0.08], [-0.2, 0, ex > 0 ? -0.55 : 0.55]);
+      add(headPivot, sphere(0.04), mats.dark, [ex * 0.85, 0.02, 0.11]);
+      // Branching antlers.
+      add(headPivot, cylinder(0.012, 0.025, 0.42), mats.horn, [ex * 0.55, 0.36, -0.04], [-0.12, 0, ex > 0 ? -0.28 : 0.28]);
+      add(headPivot, cylinder(0.01, 0.018, 0.2), mats.horn, [ex * 1.05, 0.5, -0.04], [0, 0, ex > 0 ? -0.6 : 0.6]);
+    }
+    tailPivot.position.set(0, 1.06, -0.56);
+    add(tailPivot, sphere(0.1), mats.cream, [0, -0.06, -0.12], [0, 0, 0], [0.8, 0.8, 1.3]);
+  } else if (kind === "owl") {
+    torso = add(bodyPivot, sphere(0.34), mats.fur, [0, 0.52, 0], [0, 0, 0], [0.92, 1.25, 0.85]);
+    add(bodyPivot, sphere(0.26), mats.cream, [0, 0.42, 0.2], [0, 0, 0], [0.8, 1.0, 0.5]);
+    add(bodyPivot, cylinder(0.09, 0.14, 0.18), mats.dark, [0, 0.09, 0.06]);
+    headPivot.position.set(0, 0.98, 0.06);
+    headHeight = 0.98;
+    add(headPivot, sphere(0.28), mats.fur, [0, 0, 0], [0, 0, 0], [1.05, 0.92, 0.95]);
+    for (const ex of [-0.14, 0.14]) {
+      add(headPivot, cylinder(0.09, 0.09, 0.05), mats.cream, [ex, 0.02, 0.23], [Math.PI / 2, 0, 0]);
+      add(headPivot, sphere(0.055), mats.eye, [ex, 0.02, 0.26]);
+      add(headPivot, cone(0.07, 0.18), mats.fur, [ex * 1.25, 0.25, 0], [0, 0, ex > 0 ? -0.22 : 0.22]);
+    }
+    add(headPivot, cone(0.04, 0.1), mats.horn, [0, -0.06, 0.28], [Math.PI / 2, 0, 0]);
+    tailPivot.position.set(0, 0.35, -0.3);
+    add(tailPivot, cone(0.16, 0.36), mats.fur, [0, -0.08, -0.14], [-1.1, 0, 0]);
+  } else if (kind === "turtle") {
+    torso = add(bodyPivot, sphere(0.42), mats.shell, [0, 0.28, 0], [0, 0, 0], [1, 0.62, 1.3]);
+    add(bodyPivot, sphere(0.36), mats.cream, [0, 0.16, 0], [0, 0, 0], [0.95, 0.3, 1.2]);
+    for (const [lx, lz] of [[-0.34, 0.32], [0.34, 0.32], [-0.34, -0.32], [0.34, -0.32]]) {
+      add(bodyPivot, sphere(0.12), mats.fur, [lx, 0.11, lz], [0, 0, 0], [1, 0.65, 1.2]);
+    }
+    headPivot.position.set(0, 0.28, 0.52);
+    headHeight = 0.28;
+    add(headPivot, sphere(0.14), mats.fur, [0, 0, 0.08], [0, 0, 0], [0.85, 0.8, 1.25]);
+    for (const ex of [-0.08, 0.08]) {
+      add(headPivot, sphere(0.028), mats.dark, [ex, 0.03, 0.17]);
+    }
+    tailPivot.position.set(0, 0.2, -0.52);
+    add(tailPivot, cone(0.06, 0.2), mats.fur, [0, -0.02, -0.1], [-Math.PI / 2, 0, 0]);
   } else {
     torso = add(bodyPivot, sphere(0.4), mats.fur, [0, 0.7, 0], [0, 0, 0], [0.58, 0.6, 1.3]);
     add(bodyPivot, sphere(0.28), mats.cream, [0, 0.78, 0.42], [0, 0, 0], [0.85, 0.85, 0.9]);
@@ -214,39 +278,68 @@ export function createAnimal(kind: AnimalKind, preset: QualityPreset): Animal {
     add(tailPivot, sphere(0.17), mats.cream, [0, -0.04, -0.78], [0, 0, 0], [0.9, 0.9, 1.2]);
   }
 
+  const torsoBaseY = torso.scale.y;
   let bodyYaw = 0;
   let headYaw = 0;
   let headPitch = 0;
+  let presentBlend = 0;
+  let presenting = false;
   const baseHeadPos = headPivot.position.clone();
+
+  // Ground contact shadow proxy so animals never look like they float on Low quality.
+  const shadowGeo = new THREE.CircleGeometry(kind === "turtle" ? 0.55 : kind === "owl" ? 0.4 : 0.7, 16);
+  const shadowMat = new THREE.MeshBasicMaterial({
+    color: "#050b08",
+    transparent: true,
+    opacity: 0.34,
+    depthWrite: false,
+  });
+  geometries.push(shadowGeo);
+  materials.push(shadowMat);
+  const shadow = new THREE.Mesh(shadowGeo, shadowMat);
+  shadow.rotation.x = -Math.PI / 2;
+  shadow.position.y = 0.03;
+  shadow.scale.set(1, kind === "turtle" || kind === "owl" ? 1 : 1.5, 1);
+  group.add(shadow);
+
+  const setPresenting = (active: boolean) => {
+    presenting = active;
+  };
 
   const update = (cameraPosition: THREE.Vector3, dt: number, elapsed: number) => {
     const dx = cameraPosition.x - group.position.x;
     const dz = cameraPosition.z - group.position.z;
     const distance = Math.hypot(dx, dz);
     const worldTargetYaw = Math.atan2(dx, dz);
-    const interest = THREE.MathUtils.clamp((26 - distance) / 16, 0, 1);
+    const interest = Math.max(
+      THREE.MathUtils.clamp((26 - distance) / 16, 0, 1),
+      presentBlend,
+    );
     const desiredRelative = shortestAngle(group.rotation.y, worldTargetYaw) * interest;
 
-    const smooth = 1 - Math.exp(-3.2 * dt);
-    bodyYaw += (desiredRelative * 0.55 - bodyYaw) * smooth;
-    headYaw += (THREE.MathUtils.clamp(desiredRelative, -1.15, 1.15) - headYaw) * (1 - Math.exp(-4.5 * dt));
+    presentBlend += ((presenting ? 1 : 0) - presentBlend) * (1 - Math.exp(-7 * dt));
+    const smooth = 1 - Math.exp(-3.6 * dt);
+    bodyYaw += (desiredRelative * (0.55 + presentBlend * 0.3) - bodyYaw) * smooth;
+    headYaw += (THREE.MathUtils.clamp(desiredRelative, -1.15, 1.15) - headYaw) * (1 - Math.exp(-5.5 * dt));
     bodyPivot.rotation.y = bodyYaw;
 
     const eyeHeight = cameraPosition.y - (group.position.y + headHeight);
     const pitchTarget = THREE.MathUtils.clamp(Math.atan2(eyeHeight, Math.max(2, distance)) * 0.55, -0.3, 0.35) * interest;
     headPitch += (pitchTarget - headPitch) * smooth;
     headPivot.rotation.y = headYaw - bodyYaw;
-    headPivot.rotation.x = headPitch;
+    // Presenting animals lift their head and give a small attentive nod.
+    headPivot.rotation.x = headPitch - presentBlend * 0.12 + Math.sin(elapsed * 4.5) * 0.035 * presentBlend;
     headPivot.rotation.z = Math.sin(elapsed * 1.3) * 0.02;
-    headPivot.position.y = baseHeadPos.y + Math.sin(elapsed * 1.8) * 0.015;
+    headPivot.position.y = baseHeadPos.y + Math.sin(elapsed * 1.8) * 0.015 + presentBlend * 0.05;
 
-    tailPivot.rotation.y = Math.sin(elapsed * (kind === "fox" ? 1.9 : 1.3)) * 0.24;
-    torso.scale.y = (kind === "tiger" ? 0.58 : kind === "gazelle" ? 0.6 : 0.6) * (1 + Math.sin(elapsed * 2.1) * 0.012);
+    tailPivot.rotation.y = Math.sin(elapsed * (kind === "fox" ? 1.9 : 1.3)) * (0.24 + presentBlend * 0.2);
+    torso.scale.y = torsoBaseY * (1 + Math.sin(elapsed * 2.1) * 0.012);
   };
 
   return {
     group,
     clickables: meshes,
+    setPresenting,
     update,
     dispose: () => {
       for (const geo of geometries) geo.dispose();

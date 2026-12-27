@@ -145,7 +145,12 @@ export interface Project {
   stack: string[];
   /** Optional app screenshots shown in the project detail modal. */
   screenshots?: { src: string; alt: L }[];
+  /** Optional video description placed in public/videos (see projectVideo). */
+  video?: string;
 }
+
+/** Default path for a project's video description under public/videos. */
+export const projectVideo = (id: string): string => `/videos/${id}.mp4`;
 
 export const projects: Project[] = [
   {

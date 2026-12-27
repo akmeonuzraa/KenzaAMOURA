@@ -5,7 +5,7 @@ import { JUNGLE_STOPS, QUALITY_PRESETS, type Quality } from "./config";
 import { clamp } from "./math";
 import { RoadPath } from "./path";
 import { createRuins } from "./ruins";
-import { createStops } from "./stops";
+import { createStops, type StopsWorld } from "./stops";
 import { createWorld } from "./terrain";
 import { createForest } from "./vegetation";
 
@@ -16,6 +16,7 @@ interface JungleSceneProps {
   lang: Lang;
   onStopChange: (index: number) => void;
   onSelectProject: (projectId: string) => void;
+  selectedProjectId: string | null;
   onError: () => void;
 }
 
@@ -25,9 +26,15 @@ export default function JungleScene({
   lang,
   onStopChange,
   onSelectProject,
+  selectedProjectId,
   onError,
 }: JungleSceneProps) {
   const hostRef = useRef<HTMLDivElement>(null);
+  const stopsRef = useRef<StopsWorld | null>(null);
+
+  useEffect(() => {
+    stopsRef.current?.focusProject(selectedProjectId);
+  }, [selectedProjectId]);
   const onStopChangeRef = useRef(onStopChange);
   const onSelectProjectRef = useRef(onSelectProject);
   const onErrorRef = useRef(onError);
@@ -73,6 +80,7 @@ export default function JungleScene({
     const forest = createForest(path, preset);
     const ruins = createRuins(path, preset);
     const stops = createStops(path, preset, lang);
+    stopsRef.current = stops;
     scene.add(world.group, forest.group, ruins.group, stops.group);
 
     const hemi = new THREE.HemisphereLight(0xa9d7b2, 0x1b271c, 1.25);
@@ -193,6 +201,7 @@ export default function JungleScene({
     let hoverRaf = 0;
     let hoverX = 0;
     let hoverY = 0;
+    let openTimer = 0;
 
     const projectIdAt = (clientX: number, clientY: number): string | null => {
       const rect = canvas.getBoundingClientRect();
@@ -213,7 +222,11 @@ export default function JungleScene({
     const onPointerUp = (event: PointerEvent) => {
       if (Math.hypot(event.clientX - downX, event.clientY - downY) > 7) return;
       const id = projectIdAt(event.clientX, event.clientY);
-      if (id) onSelectProjectRef.current(id);
+      if (!id) return;
+      // Give the animal a moment to turn toward the camera before the card opens.
+      stops.focusProject(id);
+      if (openTimer) window.clearTimeout(openTimer);
+      openTimer = window.setTimeout(() => onSelectProjectRef.current(id), 420);
     };
     const onPointerMove = (event: PointerEvent) => {
       hoverX = event.clientX;
@@ -221,7 +234,9 @@ export default function JungleScene({
       if (hoverRaf) return;
       hoverRaf = window.requestAnimationFrame(() => {
         hoverRaf = 0;
-        canvas.style.cursor = projectIdAt(hoverX, hoverY) ? "pointer" : "default";
+        const id = projectIdAt(hoverX, hoverY);
+        stops.setHovered(id);
+        canvas.style.cursor = id ? "pointer" : "default";
       });
     };
     canvas.addEventListener("pointerdown", onPointerDown);
@@ -249,6 +264,8 @@ export default function JungleScene({
     return () => {
       window.cancelAnimationFrame(raf);
       if (hoverRaf) window.cancelAnimationFrame(hoverRaf);
+      if (openTimer) window.clearTimeout(openTimer);
+      stopsRef.current = null;
       resizeObserver.disconnect();
       intersectionObserver.disconnect();
       document.removeEventListener("visibilitychange", onVisibility);

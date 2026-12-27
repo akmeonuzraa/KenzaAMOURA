@@ -1,7 +1,7 @@
 import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
-import { useEffect, useRef } from "react";
+import { useEffect, useRef, useState } from "react";
 import { createPortal } from "react-dom";
-import type { Project } from "../lib/content";
+import { projectVideo, type Project } from "../lib/content";
 import { useI18n } from "../lib/i18n";
 import { ArrowUpRight, CloseIcon, GitHubIcon } from "./Icons";
 
@@ -11,6 +11,41 @@ const FOCUSABLE =
 interface ProjectModalProps {
   project: Project | null;
   onClose: () => void;
+}
+
+/** Video description player with a graceful placeholder until the MP4 is added. */
+function VideoDescription({ src, cover, title }: { src: string; cover: string; title: string }) {
+  const { t } = useI18n();
+  const [missing, setMissing] = useState(false);
+
+  useEffect(() => setMissing(false), [src]);
+
+  return (
+    <div className="mt-6">
+      <h3 className="eyebrow text-accent-ink">{t.projects.video}</h3>
+      {missing ? (
+        <div className="mt-3 flex aspect-video flex-col items-center justify-center rounded-xl border border-dashed border-line-strong bg-bg-soft/70 px-6 text-center">
+          <span aria-hidden="true" className="flex h-12 w-12 items-center justify-center rounded-full border border-[#ff64b4]/50 text-xl text-[#ff9ad0]">
+            ▶
+          </span>
+          <p className="mt-3 text-sm font-medium text-ink">{t.projects.videoPending}</p>
+          <p className="mt-1 text-xs text-muted">{t.projects.videoPendingNote}</p>
+        </div>
+      ) : (
+        <video
+          key={src}
+          src={src}
+          poster={cover}
+          controls
+          playsInline
+          preload="metadata"
+          onError={() => setMissing(true)}
+          aria-label={`${t.projects.video} — ${title}`}
+          className="mt-3 aspect-video w-full rounded-xl border border-[#ff64b4]/35 bg-black object-contain"
+        />
+      )}
+    </div>
+  );
 }
 
 /**
@@ -159,6 +194,12 @@ export default function ProjectModal({ project, onClose }: ProjectModalProps) {
                 {project.title}
               </h2>
               <p className="mt-3 text-base leading-relaxed text-ink-soft">{pick(project.summary)}</p>
+
+              <VideoDescription
+                src={project.video ?? projectVideo(project.id)}
+                cover={project.cover}
+                title={project.title}
+              />
 
               {project.screenshots?.length ? (
                 <div className="mt-7">

@@ -1,0 +1,13 @@
+# Project video descriptions
+
+Drop one H.264 MP4 per project here using the project id as the filename:
+
+- `ged-2m.mp4` — GED-2M
+- `elaramed.mp4` — elaraMed
+- `3d-tree.mp4` — 3D-Tree
+- `okser.mp4` — OKSER
+
+Any future project gets the same path automatically via `projectVideo(id)` in `src/lib/content.ts`.
+The project modal shows a video player with the project cover as poster, and a clean
+placeholder until the matching file is added. Keep clips short and compressed
+(≈ 720p, faststart enabled) so they load smoothly on a laptop.
