@@ -10,6 +10,16 @@ export interface QualityPreset {
   shadowMapSize: number;
   fogDensity: number;
   textureSize: number;
+  /** Vegetation counts per road band (band = 1 / bands of the path). */
+  bands: number;
+  treesPerBand: number;
+  bushesPerBand: number;
+  fernsPerBand: number;
+  flowersPerBand: number;
+  /** Distance from camera below which a band uses high-poly geometry. */
+  lodNearDistance: number;
+  /** Bands beyond this distance from the camera are culled (fog hides the edge). */
+  lodFarDistance: number;
 }
 
 export const QUALITY_PRESETS: Record<Quality, QualityPreset> = {
@@ -21,6 +31,13 @@ export const QUALITY_PRESETS: Record<Quality, QualityPreset> = {
     shadowMapSize: 512,
     fogDensity: 0.015,
     textureSize: 128,
+    bands: 12,
+    treesPerBand: 10,
+    bushesPerBand: 14,
+    fernsPerBand: 8,
+    flowersPerBand: 0,
+    lodNearDistance: 18,
+    lodFarDistance: 48,
   },
   high: {
     pixelRatioCap: 1.75,
@@ -30,6 +47,13 @@ export const QUALITY_PRESETS: Record<Quality, QualityPreset> = {
     shadowMapSize: 2048,
     fogDensity: 0.0115,
     textureSize: 256,
+    bands: 16,
+    treesPerBand: 22,
+    bushesPerBand: 34,
+    fernsPerBand: 22,
+    flowersPerBand: 18,
+    lodNearDistance: 26,
+    lodFarDistance: 72,
   },
 };
 

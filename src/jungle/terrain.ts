@@ -9,7 +9,7 @@ const TERRAIN_CENTER_Z = -70;
 export const ROAD_WIDTH = 4.6;
 
 /** Seamless lattice noise for repeating procedural PBR maps. */
-function periodicNoise(u: number, v: number, freq: number, seed: number): number {
+export function periodicNoise(u: number, v: number, freq: number, seed: number): number {
   const x = u * freq;
   const y = v * freq;
   const ix = Math.floor(x);
@@ -26,7 +26,7 @@ function periodicNoise(u: number, v: number, freq: number, seed: number): number
   return lerp(lerp(a, b, sx), lerp(c, d, sx), sy);
 }
 
-function periodicFbm(u: number, v: number, seed: number): number {
+export function periodicFbm(u: number, v: number, seed: number): number {
   return (
     periodicNoise(u, v, 4, seed) * 0.45 +
     periodicNoise(u, v, 8, seed + 31) * 0.28 +
@@ -172,6 +172,17 @@ function makeRoadMaps(size: number): PbrMaps {
   };
 }
 
+/** Exact terrain height used by both the ground mesh and world dressing. */
+export function terrainHeightAt(path: RoadPath, x: number, z: number): number {
+  const near = path.nearest(x, z);
+  const ridge = ridgedFbm(x * 0.022, z * 0.022, 41, 5);
+  const detail = (valueNoise2D(x * 0.15, z * 0.15, 83) - 0.5) * 0.7;
+  const hill = 1.4 + ridge * 12.5 + detail;
+  const blend = smoothstep(3.4, 12, near.distance);
+  const bank = Math.exp(-(((near.distance - 5.4) / 2.4) ** 2)) * 0.45 * blend;
+  return near.elevation - 0.08 + (hill - near.elevation) * blend + bank;
+}
+
 export interface JungleWorld {
   group: THREE.Group;
   terrain: THREE.Mesh;
@@ -195,15 +206,7 @@ export function createWorld(path: RoadPath, preset: QualityPreset): JungleWorld 
 
   const position = terrainGeo.getAttribute("position") as THREE.BufferAttribute;
   for (let i = 0; i < position.count; i++) {
-    const x = position.getX(i);
-    const z = position.getZ(i);
-    const near = path.nearest(x, z);
-    const ridge = ridgedFbm(x * 0.022, z * 0.022, 41, 5);
-    const detail = (valueNoise2D(x * 0.15, z * 0.15, 83) - 0.5) * 0.7;
-    const hill = 1.4 + ridge * 12.5 + detail;
-    const blend = smoothstep(3.4, 12, near.distance);
-    const bank = Math.exp(-(((near.distance - 5.4) / 2.4) ** 2)) * 0.45 * blend;
-    position.setY(i, near.elevation - 0.08 + (hill - near.elevation) * blend + bank);
+    position.setY(i, terrainHeightAt(path, position.getX(i), position.getZ(i)));
   }
   position.needsUpdate = true;
   terrainGeo.computeVertexNormals();

@@ -3,7 +3,9 @@ import * as THREE from "three";
 import { JUNGLE_STOPS, QUALITY_PRESETS, type Quality } from "./config";
 import { clamp } from "./math";
 import { RoadPath } from "./path";
+import { createRuins } from "./ruins";
 import { createWorld } from "./terrain";
+import { createForest } from "./vegetation";
 
 interface JungleSceneProps {
   /** Scroll progress [0, 1] through the Projects scroll track (mutable, no React re-render). */
@@ -130,8 +132,10 @@ export default function JungleScene({
     const camera = new THREE.PerspectiveCamera(56, 1, 0.15, 240);
     const path = new RoadPath();
     const world = createWorld(path, preset);
+    const forest = createForest(path, preset);
+    const ruins = createRuins(path, preset);
     const markers = createStopMarkers(path);
-    scene.add(world.group, markers.group);
+    scene.add(world.group, forest.group, ruins.group, markers.group);
 
     const hemi = new THREE.HemisphereLight(0xa9d7b2, 0x1b271c, 1.25);
     scene.add(hemi);
@@ -179,6 +183,7 @@ export default function JungleScene({
       path.pointAt(ahead, lookPoint);
       lookPoint.y += 1.25;
       camera.lookAt(lookPoint);
+      forest.update(camera.position);
 
       // Keep the shadow frustum centred on the moving camera.
       sun.position.set(camera.position.x + 26, camera.position.y + 44, camera.position.z + 20);
@@ -265,6 +270,8 @@ export default function JungleScene({
       document.removeEventListener("visibilitychange", onVisibility);
       canvas.removeEventListener("webglcontextlost", onContextLost);
       world.dispose();
+      forest.dispose();
+      ruins.dispose();
       markers.dispose();
       sun.shadow.map?.dispose();
       renderer.dispose();
