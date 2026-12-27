@@ -73,7 +73,7 @@ const en = {
     otherReposNote: "A few smaller repos on GitHub.",
     opensNewTab: "opens in a new tab",
     jungle: {
-      scrollHint: "Scroll to follow the forest path",
+      scrollHint: "Scroll to follow the path · click an animal or sign",
       quality: "Quality",
       low: "Low",
       high: "High",
@@ -83,6 +83,9 @@ const en = {
       stop: "Stop",
       indexTitle: "Project index",
       indexNote: "Every project, also available without the 3D path.",
+      animals: { tiger: "Tiger", gazelle: "Gazelle", fox: "Fox" },
+      nearStop: "At this stop",
+      openCard: "Open project card",
     },
   },
   skills: {
@@ -335,7 +338,7 @@ const fr: Ui = {
     otherReposNote: "Quelques projets plus petits sur GitHub.",
     opensNewTab: "s'ouvre dans un nouvel onglet",
     jungle: {
-      scrollHint: "Faites défiler pour suivre le sentier",
+      scrollHint: "Faites défiler sur le sentier · cliquez sur un animal ou un panneau",
       quality: "Qualité",
       low: "Basse",
       high: "Haute",
@@ -345,6 +348,9 @@ const fr: Ui = {
       stop: "Étape",
       indexTitle: "Index des projets",
       indexNote: "Tous les projets, également accessibles sans le parcours 3D.",
+      animals: { tiger: "Tigre", gazelle: "Gazelle", fox: "Renard" },
+      nearStop: "À cette étape",
+      openCard: "Ouvrir la fiche projet",
     },
   },
   skills: {

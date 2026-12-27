@@ -1,9 +1,11 @@
 import { useEffect, useRef } from "react";
 import * as THREE from "three";
+import type { Lang } from "../lib/content";
 import { JUNGLE_STOPS, QUALITY_PRESETS, type Quality } from "./config";
 import { clamp } from "./math";
 import { RoadPath } from "./path";
 import { createRuins } from "./ruins";
+import { createStops } from "./stops";
 import { createWorld } from "./terrain";
 import { createForest } from "./vegetation";
 
@@ -11,94 +13,30 @@ interface JungleSceneProps {
   /** Scroll progress [0, 1] through the Projects scroll track (mutable, no React re-render). */
   progressRef: { readonly current: number };
   quality: Quality;
+  lang: Lang;
   onStopChange: (index: number) => void;
+  onSelectProject: (projectId: string) => void;
   onError: () => void;
-  onReady?: () => void;
-}
-
-/** Simple glowing plinth at each of the three story stops (signs/animals arrive in Phase 3). */
-function createStopMarkers(path: RoadPath) {
-  const group = new THREE.Group();
-  const geometries: THREE.BufferGeometry[] = [];
-  const materials: THREE.Material[] = [];
-  const plinthGeo = new THREE.CylinderGeometry(0.8, 1.0, 0.34, 12);
-  const postGeo = new THREE.CylinderGeometry(0.09, 0.12, 2.0, 8);
-  const capGeo = new THREE.SphereGeometry(0.13, 10, 8);
-  const ringGeo = new THREE.RingGeometry(1.18, 1.38, 32);
-  geometries.push(plinthGeo, postGeo, capGeo, ringGeo);
-
-  const stone = new THREE.MeshStandardMaterial({ color: "#4b4a42", roughness: 0.92 });
-  const wood = new THREE.MeshStandardMaterial({ color: "#42332a", roughness: 0.88 });
-  const glow = new THREE.MeshStandardMaterial({
-    color: "#ff8cc9",
-    emissive: "#ff4da6",
-    emissiveIntensity: 1.6,
-    roughness: 0.4,
-  });
-  const ring = new THREE.MeshBasicMaterial({
-    color: "#ff64b4",
-    transparent: true,
-    opacity: 0.42,
-    side: THREE.DoubleSide,
-    depthWrite: false,
-  });
-  materials.push(stone, wood, glow, ring);
-
-  const center = new THREE.Vector3();
-  const side = new THREE.Vector3();
-
-  for (const stop of JUNGLE_STOPS) {
-    path.pointAt(stop.u, center);
-    path.sideAt(stop.u, side);
-    const x = center.x + side.x * 4.0;
-    const z = center.z + side.z * 4.0;
-    const ground = path.nearest(x, z).elevation;
-
-    const plinth = new THREE.Mesh(plinthGeo, stone);
-    plinth.position.set(x, ground + 0.1, z);
-    plinth.castShadow = true;
-    plinth.receiveShadow = true;
-
-    const post = new THREE.Mesh(postGeo, wood);
-    post.position.set(x, ground + 1.25, z);
-    post.castShadow = true;
-
-    const cap = new THREE.Mesh(capGeo, glow);
-    cap.position.set(x, ground + 2.3, z);
-
-    const halo = new THREE.Mesh(ringGeo, ring);
-    halo.rotation.x = -Math.PI / 2;
-    halo.position.set(x, ground + 0.04, z);
-
-    group.add(plinth, post, cap, halo);
-  }
-
-  return {
-    group,
-    dispose: () => {
-      for (const g of geometries) g.dispose();
-      for (const m of materials) m.dispose();
-    },
-  };
 }
 
 export default function JungleScene({
   progressRef,
   quality,
+  lang,
   onStopChange,
+  onSelectProject,
   onError,
-  onReady,
 }: JungleSceneProps) {
   const hostRef = useRef<HTMLDivElement>(null);
   const onStopChangeRef = useRef(onStopChange);
+  const onSelectProjectRef = useRef(onSelectProject);
   const onErrorRef = useRef(onError);
-  const onReadyRef = useRef(onReady);
 
   useEffect(() => {
     onStopChangeRef.current = onStopChange;
+    onSelectProjectRef.current = onSelectProject;
     onErrorRef.current = onError;
-    onReadyRef.current = onReady;
-  }, [onStopChange, onError, onReady]);
+  }, [onStopChange, onSelectProject, onError]);
 
   useEffect(() => {
     const host = hostRef.current;
@@ -134,8 +72,8 @@ export default function JungleScene({
     const world = createWorld(path, preset);
     const forest = createForest(path, preset);
     const ruins = createRuins(path, preset);
-    const markers = createStopMarkers(path);
-    scene.add(world.group, forest.group, ruins.group, markers.group);
+    const stops = createStops(path, preset, lang);
+    scene.add(world.group, forest.group, ruins.group, stops.group);
 
     const hemi = new THREE.HemisphereLight(0xa9d7b2, 0x1b271c, 1.25);
     scene.add(hemi);
@@ -219,8 +157,9 @@ export default function JungleScene({
 
     updateCamera(currentU);
     resize();
+    stops.update(camera.position, 0.016, 0);
     reportStop();
-    onReadyRef.current?.();
+    renderer.render(scene, camera);
 
     const resizeObserver = new ResizeObserver(resize);
     resizeObserver.observe(host);
@@ -246,6 +185,49 @@ export default function JungleScene({
     };
     canvas.addEventListener("webglcontextlost", onContextLost);
 
+    // ---- Picking animals & lit signs ---------------------------------
+    const raycaster = new THREE.Raycaster();
+    const pointerNdc = new THREE.Vector2();
+    let downX = 0;
+    let downY = 0;
+    let hoverRaf = 0;
+    let hoverX = 0;
+    let hoverY = 0;
+
+    const projectIdAt = (clientX: number, clientY: number): string | null => {
+      const rect = canvas.getBoundingClientRect();
+      if (rect.width < 1 || rect.height < 1) return null;
+      pointerNdc.set(
+        ((clientX - rect.left) / rect.width) * 2 - 1,
+        -((clientY - rect.top) / rect.height) * 2 + 1,
+      );
+      raycaster.setFromCamera(pointerNdc, camera);
+      const hit = raycaster.intersectObjects(stops.clickables, false)[0];
+      return (hit?.object.userData.projectId as string | undefined) ?? null;
+    };
+
+    const onPointerDown = (event: PointerEvent) => {
+      downX = event.clientX;
+      downY = event.clientY;
+    };
+    const onPointerUp = (event: PointerEvent) => {
+      if (Math.hypot(event.clientX - downX, event.clientY - downY) > 7) return;
+      const id = projectIdAt(event.clientX, event.clientY);
+      if (id) onSelectProjectRef.current(id);
+    };
+    const onPointerMove = (event: PointerEvent) => {
+      hoverX = event.clientX;
+      hoverY = event.clientY;
+      if (hoverRaf) return;
+      hoverRaf = window.requestAnimationFrame(() => {
+        hoverRaf = 0;
+        canvas.style.cursor = projectIdAt(hoverX, hoverY) ? "pointer" : "default";
+      });
+    };
+    canvas.addEventListener("pointerdown", onPointerDown);
+    canvas.addEventListener("pointerup", onPointerUp);
+    canvas.addEventListener("pointermove", onPointerMove, { passive: true });
+
     let raf = 0;
     let last = performance.now();
     const tick = (now: number) => {
@@ -258,6 +240,7 @@ export default function JungleScene({
       const targetU = clamp(progressRef.current, 0, 1);
       currentU += (targetU - currentU) * (1 - Math.exp(-6 * dt));
       updateCamera(currentU);
+      stops.update(camera.position, dt, elapsed);
       reportStop();
       renderer.render(scene, camera);
     };
@@ -265,19 +248,23 @@ export default function JungleScene({
 
     return () => {
       window.cancelAnimationFrame(raf);
+      if (hoverRaf) window.cancelAnimationFrame(hoverRaf);
       resizeObserver.disconnect();
       intersectionObserver.disconnect();
       document.removeEventListener("visibilitychange", onVisibility);
       canvas.removeEventListener("webglcontextlost", onContextLost);
+      canvas.removeEventListener("pointerdown", onPointerDown);
+      canvas.removeEventListener("pointerup", onPointerUp);
+      canvas.removeEventListener("pointermove", onPointerMove);
       world.dispose();
       forest.dispose();
       ruins.dispose();
-      markers.dispose();
+      stops.dispose();
       sun.shadow.map?.dispose();
       renderer.dispose();
       canvas.remove();
     };
-  }, [progressRef, quality]);
+  }, [progressRef, quality, lang]);
 
   return <div ref={hostRef} className="h-full w-full" />;
 }

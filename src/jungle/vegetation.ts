@@ -381,7 +381,7 @@ export function createForest(path: RoadPath, preset: QualityPreset): Forest {
       const x = center.x + side.x * d * dir;
       const z = center.z + side.z * d * dir;
       for (const stop of stopPoints) {
-        if (Math.hypot(x - stop.x, z - stop.z) < 5.4) return null;
+        if (Math.hypot(x - stop.x, z - stop.z) < 6.8) return null;
       }
       if (slopeAt(path, x, z) > 0.44) return null;
       return {

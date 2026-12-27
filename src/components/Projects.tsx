@@ -31,7 +31,7 @@ function canUse3D(): boolean {
 }
 
 export default function Projects() {
-  const { t, pick } = useI18n();
+  const { t, pick, lang } = useI18n();
   const [selected, setSelected] = useState<Project | null>(null);
   const closeModal = useCallback(() => setSelected(null), []);
 
@@ -101,6 +101,12 @@ export default function Projects() {
   );
 
   const handleSceneError = useCallback(() => setMode("2d"), []);
+  const handleSelectProject = useCallback((id: string) => {
+    const project = projects.find((item) => item.id === id);
+    if (project) setSelected(project);
+  }, []);
+
+  const activeStopProject = activeStop >= 0 ? projects.find((item) => item.id === JUNGLE_STOPS[activeStop]?.projectId) : undefined;
 
   return (
     <Section
@@ -127,7 +133,9 @@ export default function Projects() {
                       <JungleScene
                         progressRef={progressRef}
                         quality={quality}
+                        lang={lang}
                         onStopChange={setActiveStop}
+                        onSelectProject={handleSelectProject}
                         onError={handleSceneError}
                       />
                     ) : null}
@@ -169,6 +177,24 @@ export default function Projects() {
 
                 <div className="pointer-events-none absolute inset-x-0 bottom-0 p-4 sm:p-6">
                   <div className="mx-auto flex max-w-3xl flex-col gap-2.5">
+                    {activeStopProject && activeStop >= 0 ? (
+                      <div className="pointer-events-auto flex flex-wrap items-center justify-between gap-3 rounded-xl border border-[#ff64b4]/40 bg-black/60 px-4 py-3 backdrop-blur-md">
+                        <div>
+                          <p className="font-mono text-[10px] uppercase tracking-[0.16em] text-[#ff9ad0]">
+                            {t.projects.jungle.nearStop} · {t.projects.jungle.animals[JUNGLE_STOPS[activeStop].animal]}
+                          </p>
+                          <p className="mt-0.5 text-sm font-semibold text-white">{activeStopProject.title}</p>
+                        </div>
+                        <button
+                          type="button"
+                          onClick={() => setSelected(activeStopProject)}
+                          aria-haspopup="dialog"
+                          className="rounded-full bg-[#ff64b4] px-3.5 py-1.5 font-mono text-[10px] font-semibold uppercase tracking-wider text-[#16060f] transition-colors hover:bg-[#ff86c7]"
+                        >
+                          {t.projects.jungle.openCard} ↗
+                        </button>
+                      </div>
+                    ) : null}
                     <div className="flex items-center gap-2">
                       {JUNGLE_STOPS.map((stop, index) => (
                         <div key={stop.projectId} className="h-0.5 flex-1 overflow-hidden rounded-full bg-white/20">
@@ -196,7 +222,7 @@ export default function Projects() {
                             <span className="text-[#ff9ad0]">
                               {t.projects.jungle.stop} {index + 1}
                             </span>{" "}
-                            · {project?.title ?? stop.projectId}
+                            · {t.projects.jungle.animals[stop.animal]} · {project?.title ?? stop.projectId}
                           </button>
                         );
                       })}
