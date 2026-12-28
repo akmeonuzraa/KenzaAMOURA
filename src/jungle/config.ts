@@ -62,6 +62,8 @@ export type FxLevel = "subtle" | "cinematic" | "vivid";
 
 export interface FxSettings {
   bloomStrength: number;
+  bloomRadius: number;
+  bloomThreshold: number;
   reflectStrength: number;
   rayOpacity: number;
   /** Strength of teal/warm split toning and contrast. */
@@ -73,7 +75,9 @@ export interface FxSettings {
 
 export const FX_PRESETS: Record<FxLevel, FxSettings> = {
   subtle: {
-    bloomStrength: 0.16,
+    bloomStrength: 0.14,
+    bloomRadius: 0.35,
+    bloomThreshold: 0.9,
     reflectStrength: 0.32,
     rayOpacity: 0.045,
     grade: 0.45,
@@ -82,7 +86,9 @@ export const FX_PRESETS: Record<FxLevel, FxSettings> = {
     vignette: 0.03,
   },
   cinematic: {
-    bloomStrength: 0.34,
+    bloomStrength: 0.36,
+    bloomRadius: 0.42,
+    bloomThreshold: 0.72,
     reflectStrength: 0.55,
     rayOpacity: 0.085,
     grade: 0.9,
@@ -91,7 +97,9 @@ export const FX_PRESETS: Record<FxLevel, FxSettings> = {
     vignette: 0.08,
   },
   vivid: {
-    bloomStrength: 0.6,
+    bloomStrength: 0.62,
+    bloomRadius: 0.55,
+    bloomThreshold: 0.58,
     reflectStrength: 0.78,
     rayOpacity: 0.14,
     grade: 1.15,

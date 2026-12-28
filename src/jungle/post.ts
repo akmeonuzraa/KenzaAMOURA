@@ -96,7 +96,12 @@ export function createPostPipeline(
   const postRatio = Math.min(pixelRatio, 1.25);
   composer.setPixelRatio(postRatio);
   const renderPass = new RenderPass(scene, camera);
-  const bloom = new UnrealBloomPass(new THREE.Vector2(width, height), fx.bloomStrength, 0.6, 0.84);
+  const bloom = new UnrealBloomPass(
+    new THREE.Vector2(width, height),
+    fx.bloomStrength,
+    fx.bloomRadius,
+    fx.bloomThreshold,
+  );
   const output = new OutputPass();
   const grade = new ShaderPass(CinematicGradeShader);
 
@@ -107,6 +112,8 @@ export function createPostPipeline(
 
   const setFx = (settings: FxSettings) => {
     bloom.strength = settings.bloomStrength;
+    bloom.radius = settings.bloomRadius;
+    bloom.threshold = settings.bloomThreshold;
     grade.uniforms.uGrade.value = settings.grade;
     grade.uniforms.uFlare.value = settings.flare;
     grade.uniforms.uGrain.value = settings.grain;
