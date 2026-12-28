@@ -1,9 +1,12 @@
 import { useEffect, useRef } from "react";
 import * as THREE from "three";
 import type { Lang } from "../lib/content";
+import { createAtmosphere } from "./atmosphere";
 import { JUNGLE_STOPS, QUALITY_PRESETS, type Quality } from "./config";
 import { clamp } from "./math";
+import { createPostPipeline } from "./post";
 import { RoadPath } from "./path";
+import { createRoadReflections } from "./reflections";
 import { createRuins } from "./ruins";
 import { createStops, type StopsWorld } from "./stops";
 import { createWorld } from "./terrain";
@@ -80,8 +83,9 @@ export default function JungleScene({
     const forest = createForest(path, preset);
     const ruins = createRuins(path, preset);
     const stops = createStops(path, preset, lang);
+    const atmosphere = createAtmosphere(path, preset);
     stopsRef.current = stops;
-    scene.add(world.group, forest.group, ruins.group, stops.group);
+    scene.add(world.group, forest.group, ruins.group, stops.group, atmosphere.group);
 
     const hemi = new THREE.HemisphereLight(0xa9d7b2, 0x1b271c, 1.25);
     scene.add(hemi);
@@ -106,7 +110,18 @@ export default function JungleScene({
 
     renderer.shadowMap.enabled = preset.shadows;
     renderer.shadowMap.type = THREE.PCFSoftShadowMap;
-    renderer.toneMapping = THREE.NoToneMapping;
+    renderer.toneMapping = THREE.ACESFilmicToneMapping;
+    renderer.toneMappingExposure = 1.06;
+
+    // High: cinematic post chain + planar wet-road reflections + god rays.
+    // Low: direct ACES render with no extra full-screen or mirrored passes.
+    const high = preset.shadows;
+    const initialW = Math.max(1, host.clientWidth);
+    const initialH = Math.max(1, host.clientHeight);
+    const post = high ? createPostPipeline(renderer, scene, camera, initialW, initialH) : null;
+    const reflections = high
+      ? createRoadReflections(renderer, scene, camera, world.road, world.roadMaterial, initialW, initialH)
+      : null;
 
     const camPoint = new THREE.Vector3();
     const lookPoint = new THREE.Vector3();
@@ -160,14 +175,23 @@ export default function JungleScene({
       renderer.setSize(w, h, false);
       camera.aspect = w / h;
       camera.updateProjectionMatrix();
-      renderer.render(scene, camera);
+      post?.resize(w, h);
+      renderFrame();
+    };
+
+    let frame = 0;
+    const renderFrame = () => {
+      reflections?.update(camPoint.y + 0.06, frame);
+      if (post) post.render(elapsed);
+      else renderer.render(scene, camera);
+      frame++;
     };
 
     updateCamera(currentU);
     resize();
     stops.update(camera.position, 0.016, 0);
     reportStop();
-    renderer.render(scene, camera);
+    renderFrame();
 
     const resizeObserver = new ResizeObserver(resize);
     resizeObserver.observe(host);
@@ -255,9 +279,10 @@ export default function JungleScene({
       const targetU = clamp(progressRef.current, 0, 1);
       currentU += (targetU - currentU) * (1 - Math.exp(-6 * dt));
       updateCamera(currentU);
+      atmosphere.update(camera.position, elapsed);
       stops.update(camera.position, dt, elapsed);
       reportStop();
-      renderer.render(scene, camera);
+      renderFrame();
     };
     raf = window.requestAnimationFrame(tick);
 
@@ -277,6 +302,9 @@ export default function JungleScene({
       forest.dispose();
       ruins.dispose();
       stops.dispose();
+      atmosphere.dispose();
+      reflections?.dispose();
+      post?.dispose();
       sun.shadow.map?.dispose();
       renderer.dispose();
       canvas.remove();

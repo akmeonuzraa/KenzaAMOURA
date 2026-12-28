@@ -241,6 +241,7 @@ export interface JungleWorld {
   group: THREE.Group;
   terrain: THREE.Mesh;
   road: THREE.Mesh;
+  roadMaterial: THREE.MeshStandardMaterial;
   dispose: () => void;
 }
 
@@ -381,6 +382,7 @@ export function createWorld(path: RoadPath, preset: QualityPreset): JungleWorld 
     group,
     terrain,
     road,
+    roadMaterial: roadMat,
     dispose: () => {
       for (const item of disposables) item.dispose();
     },

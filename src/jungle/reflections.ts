@@ -1,0 +1,118 @@
+import * as THREE from "three";
+import { Reflector } from "three/examples/jsm/objects/Reflector.js";
+
+export interface RoadReflections {
+  /** Renders a low-res planar reflection and updates the road shader (call once per frame). */
+  update: (mirrorY: number, frame: number) => void;
+  dispose: () => void;
+}
+
+/**
+ * Single low-resolution planar reflection shared by the whole winding road.
+ * A Reflector provides the oblique-clipped mirrored camera; its render target is
+ * sampled by the road's PBR shader, masked by the wetness (roughness) map and a
+ * grazing Fresnel term, so signs, lanterns and animals shimmer on the tarmac.
+ */
+export function createRoadReflections(
+  renderer: THREE.WebGLRenderer,
+  scene: THREE.Scene,
+  camera: THREE.PerspectiveCamera,
+  roadMesh: THREE.Mesh,
+  roadMaterial: THREE.MeshStandardMaterial,
+  width: number,
+  height: number,
+): RoadReflections {
+  const texW = Math.min(512, Math.max(192, Math.round(width * 0.4)));
+  const texH = Math.min(320, Math.max(128, Math.round(height * 0.4)));
+  const reflector = new Reflector(new THREE.PlaneGeometry(1, 1), {
+    textureWidth: texW,
+    textureHeight: texH,
+    multisample: 0,
+    clipBias: 0.004,
+  });
+  reflector.rotation.x = -Math.PI / 2;
+  reflector.visible = false;
+  reflector.updateMatrixWorld(true);
+
+  const uniforms = {
+    uReflectMap: { value: reflector.getRenderTarget().texture },
+    uReflectMatrix: { value: new THREE.Matrix4() },
+    uReflectStrength: { value: 0.62 },
+  };
+
+  const previousCompile = roadMaterial.onBeforeCompile;
+  roadMaterial.onBeforeCompile = (shader, webglRenderer) => {
+    previousCompile(shader, webglRenderer);
+    shader.uniforms.uReflectMap = uniforms.uReflectMap;
+    shader.uniforms.uReflectMatrix = uniforms.uReflectMatrix;
+    shader.uniforms.uReflectStrength = uniforms.uReflectStrength;
+
+    shader.vertexShader = shader.vertexShader
+      .replace(
+        "#include <common>",
+        `#include <common>
+        uniform mat4 uReflectMatrix;
+        varying vec4 vReflectProj;`,
+      )
+      .replace(
+        "#include <project_vertex>",
+        `#include <project_vertex>
+        vReflectProj = uReflectMatrix * modelMatrix * vec4(transformed, 1.0);`,
+      );
+
+    shader.fragmentShader = shader.fragmentShader
+      .replace(
+        "#include <common>",
+        `#include <common>
+        uniform sampler2D uReflectMap;
+        uniform float uReflectStrength;
+        varying vec4 vReflectProj;`,
+      )
+      .replace(
+        "#include <opaque_fragment>",
+        `vec2 reflectUv = vReflectProj.xy / max(vReflectProj.w, 0.0001);
+        vec2 wetWobble = normal.xz * 0.008;
+        vec3 reflected = texture2D(uReflectMap, clamp(reflectUv + wetWobble, 0.002, 0.998)).rgb;
+        float wetness = clamp(1.0 - roughnessFactor, 0.0, 1.0);
+        float fresnel = pow(1.0 - clamp(dot(normalize(vViewPosition), normal), 0.0, 1.0), 2.0);
+        float amount = uReflectStrength * (0.12 + wetness * 0.95) * (0.4 + fresnel * 0.6);
+        outgoingLight = mix(outgoingLight, outgoingLight * 0.45 + reflected * 0.95, amount);
+        #include <opaque_fragment>`,
+      );
+  };
+  roadMaterial.customProgramCacheKey = () => "jungle-wet-road-reflection-v1";
+  roadMaterial.needsUpdate = true;
+
+  const biasMatrix = new THREE.Matrix4().set(
+    0.5, 0, 0, 0.5,
+    0, 0.5, 0, 0.5,
+    0, 0, 0.5, 0.5,
+    0, 0, 0, 1,
+  );
+
+  return {
+    update: (mirrorY, frame) => {
+      // Half-rate reflection updates keep the extra render cheap on laptops.
+      if (frame % 2 !== 0) return;
+      reflector.position.y = mirrorY;
+      reflector.updateMatrixWorld(true);
+      reflector.visible = false;
+      roadMesh.visible = false;
+      (reflector.onBeforeRender as unknown as (
+        r: THREE.WebGLRenderer,
+        s: THREE.Scene,
+        c: THREE.Camera,
+      ) => void)(renderer, scene, camera);
+      reflector.visible = false;
+      roadMesh.visible = true;
+      const reflectionCamera = reflector.getReflectionCamera(camera) as THREE.PerspectiveCamera;
+      uniforms.uReflectMatrix.value
+        .copy(biasMatrix)
+        .multiply(reflectionCamera.projectionMatrix)
+        .multiply(reflectionCamera.matrixWorldInverse);
+    },
+    dispose: () => {
+      reflector.dispose();
+    },
+  };
+}
