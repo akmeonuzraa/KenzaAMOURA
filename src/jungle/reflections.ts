@@ -4,6 +4,7 @@ import { Reflector } from "three/examples/jsm/objects/Reflector.js";
 export interface RoadReflections {
   /** Renders a low-res planar reflection and updates the road shader (call once per frame). */
   update: (mirrorY: number, frame: number) => void;
+  setStrength: (strength: number) => void;
   dispose: () => void;
 }
 
@@ -21,6 +22,7 @@ export function createRoadReflections(
   roadMaterial: THREE.MeshStandardMaterial,
   width: number,
   height: number,
+  strength: number,
 ): RoadReflections {
   const texW = Math.min(512, Math.max(192, Math.round(width * 0.4)));
   const texH = Math.min(320, Math.max(128, Math.round(height * 0.4)));
@@ -37,7 +39,7 @@ export function createRoadReflections(
   const uniforms = {
     uReflectMap: { value: reflector.getRenderTarget().texture },
     uReflectMatrix: { value: new THREE.Matrix4() },
-    uReflectStrength: { value: 0.62 },
+    uReflectStrength: { value: strength },
   };
 
   const previousCompile = roadMaterial.onBeforeCompile;
@@ -110,6 +112,9 @@ export function createRoadReflections(
         .copy(biasMatrix)
         .multiply(reflectionCamera.projectionMatrix)
         .multiply(reflectionCamera.matrixWorldInverse);
+    },
+    setStrength: (value: number) => {
+      uniforms.uReflectStrength.value = value;
     },
     dispose: () => {
       reflector.dispose();

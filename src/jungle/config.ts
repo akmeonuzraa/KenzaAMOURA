@@ -57,6 +57,50 @@ export const QUALITY_PRESETS: Record<Quality, QualityPreset> = {
   },
 };
 
+/** Live-adjustable cinematic effect intensity (High quality only; Low stays minimal). */
+export type FxLevel = "subtle" | "cinematic" | "vivid";
+
+export interface FxSettings {
+  bloomStrength: number;
+  reflectStrength: number;
+  rayOpacity: number;
+  /** Strength of teal/warm split toning and contrast. */
+  grade: number;
+  flare: number;
+  grain: number;
+  vignette: number;
+}
+
+export const FX_PRESETS: Record<FxLevel, FxSettings> = {
+  subtle: {
+    bloomStrength: 0.16,
+    reflectStrength: 0.32,
+    rayOpacity: 0.045,
+    grade: 0.45,
+    flare: 0.06,
+    grain: 0.004,
+    vignette: 0.03,
+  },
+  cinematic: {
+    bloomStrength: 0.34,
+    reflectStrength: 0.55,
+    rayOpacity: 0.085,
+    grade: 0.9,
+    flare: 0.18,
+    grain: 0.008,
+    vignette: 0.08,
+  },
+  vivid: {
+    bloomStrength: 0.6,
+    reflectStrength: 0.78,
+    rayOpacity: 0.14,
+    grade: 1.15,
+    flare: 0.3,
+    grain: 0.012,
+    vignette: 0.14,
+  },
+};
+
 export type StopAnimal = "tiger" | "gazelle" | "fox" | "elephant";
 
 export interface JungleStop {

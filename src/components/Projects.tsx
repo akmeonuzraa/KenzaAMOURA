@@ -3,7 +3,7 @@ import { otherRepos, projects, socials, type Project } from "../lib/content";
 import { useI18n } from "../lib/i18n";
 import { useNearViewport } from "../lib/useNearViewport";
 import { clamp } from "../jungle/math";
-import { JUNGLE_STOPS, type Quality } from "../jungle/config";
+import { JUNGLE_STOPS, type FxLevel, type Quality } from "../jungle/config";
 import JungleErrorBoundary from "../jungle/JungleErrorBoundary";
 import { hasWebGL } from "../jungle/webgl";
 import { GitHubIcon, RepoIcon } from "./Icons";
@@ -24,6 +24,16 @@ function readQuality(): Quality {
   return window.matchMedia("(max-width: 768px)").matches ? "low" : "high";
 }
 
+function readFx(): FxLevel {
+  try {
+    const saved = window.localStorage.getItem("kenza.jungle.fx");
+    if (saved === "subtle" || saved === "cinematic" || saved === "vivid") return saved;
+  } catch {
+    /* storage blocked -- use the default cinematic look */
+  }
+  return "cinematic";
+}
+
 function canUse3D(): boolean {
   if (typeof window === "undefined") return false;
   if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return false;
@@ -38,6 +48,7 @@ export default function Projects() {
   const [canRender3D] = useState(canUse3D);
   const [mode, setMode] = useState<"3d" | "2d">(() => (canRender3D ? "3d" : "2d"));
   const [quality, setQuality] = useState<Quality>(readQuality);
+  const [fx, setFx] = useState<FxLevel>(readFx);
   const [activeStop, setActiveStop] = useState(-1);
   const progressRef = useRef(0);
   const trackRef = useRef<HTMLDivElement>(null);
@@ -89,6 +100,15 @@ export default function Projects() {
     }
   }, []);
 
+  const changeFx = useCallback((next: FxLevel) => {
+    setFx(next);
+    try {
+      window.localStorage.setItem("kenza.jungle.fx", next);
+    } catch {
+      /* fx level simply won't persist */
+    }
+  }, []);
+
   const goToStop = useCallback(
     (index: number) => {
       const metrics = trackMetrics();
@@ -133,6 +153,7 @@ export default function Projects() {
                       <JungleScene
                         progressRef={progressRef}
                         quality={quality}
+                        fx={fx}
                         lang={lang}
                         onStopChange={setActiveStop}
                         onSelectProject={handleSelectProject}
@@ -149,23 +170,45 @@ export default function Projects() {
                   <p className="rounded-full border border-white/15 bg-black/45 px-3 py-1.5 font-mono text-[10px] uppercase tracking-[0.16em] text-[#e8f5ea] backdrop-blur-md">
                     {t.projects.jungle.scrollHint}
                   </p>
-                  <div className="pointer-events-auto flex items-center gap-1 rounded-full border border-white/15 bg-black/45 p-1 backdrop-blur-md">
-                    <span className="px-2 font-mono text-[10px] uppercase tracking-wider text-white/60">
-                      {t.projects.jungle.quality}
-                    </span>
-                    {(["low", "high"] as const).map((level) => (
-                      <button
-                        key={level}
-                        type="button"
-                        onClick={() => changeQuality(level)}
-                        aria-pressed={quality === level}
-                        className={`rounded-full px-2.5 py-1 font-mono text-[10px] transition-colors ${
-                          quality === level ? "bg-[#ff64b4] text-[#16060f]" : "text-white/75 hover:text-white"
-                        }`}
-                      >
-                        {level === "low" ? t.projects.jungle.low : t.projects.jungle.high}
-                      </button>
-                    ))}
+                  <div className="pointer-events-auto flex flex-wrap items-center gap-2">
+                    <div className="flex items-center gap-1 rounded-full border border-white/15 bg-black/45 p-1 backdrop-blur-md">
+                      <span className="px-2 font-mono text-[10px] uppercase tracking-wider text-white/60">
+                        {t.projects.jungle.quality}
+                      </span>
+                      {(["low", "high"] as const).map((level) => (
+                        <button
+                          key={level}
+                          type="button"
+                          onClick={() => changeQuality(level)}
+                          aria-pressed={quality === level}
+                          className={`rounded-full px-2.5 py-1 font-mono text-[10px] transition-colors ${
+                            quality === level ? "bg-[#ff64b4] text-[#16060f]" : "text-white/75 hover:text-white"
+                          }`}
+                        >
+                          {level === "low" ? t.projects.jungle.low : t.projects.jungle.high}
+                        </button>
+                      ))}
+                    </div>
+                    {quality === "high" ? (
+                      <div className="flex items-center gap-1 rounded-full border border-white/15 bg-black/45 p-1 backdrop-blur-md">
+                        <span className="px-2 font-mono text-[10px] uppercase tracking-wider text-white/60">
+                          {t.projects.jungle.fx}
+                        </span>
+                        {(["subtle", "cinematic", "vivid"] as const).map((level) => (
+                          <button
+                            key={level}
+                            type="button"
+                            onClick={() => changeFx(level)}
+                            aria-pressed={fx === level}
+                            className={`rounded-full px-2.5 py-1 font-mono text-[10px] transition-colors ${
+                              fx === level ? "bg-[#ff64b4] text-[#16060f]" : "text-white/75 hover:text-white"
+                            }`}
+                          >
+                            {t.projects.jungle.fxLevels[level]}
+                          </button>
+                        ))}
+                      </div>
+                    ) : null}
                     <button
                       type="button"
                       onClick={() => setMode("2d")}

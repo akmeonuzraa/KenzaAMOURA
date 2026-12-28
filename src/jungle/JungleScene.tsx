@@ -2,7 +2,7 @@ import { useEffect, useRef } from "react";
 import * as THREE from "three";
 import type { Lang } from "../lib/content";
 import { createAtmosphere } from "./atmosphere";
-import { JUNGLE_STOPS, QUALITY_PRESETS, type Quality } from "./config";
+import { FX_PRESETS, JUNGLE_STOPS, QUALITY_PRESETS, type FxLevel, type Quality } from "./config";
 import { clamp } from "./math";
 import { createPostPipeline } from "./post";
 import { RoadPath } from "./path";
@@ -16,6 +16,7 @@ interface JungleSceneProps {
   /** Scroll progress [0, 1] through the Projects scroll track (mutable, no React re-render). */
   progressRef: { readonly current: number };
   quality: Quality;
+  fx: FxLevel;
   lang: Lang;
   onStopChange: (index: number) => void;
   onSelectProject: (projectId: string) => void;
@@ -26,6 +27,7 @@ interface JungleSceneProps {
 export default function JungleScene({
   progressRef,
   quality,
+  fx,
   lang,
   onStopChange,
   onSelectProject,
@@ -34,6 +36,13 @@ export default function JungleScene({
 }: JungleSceneProps) {
   const hostRef = useRef<HTMLDivElement>(null);
   const stopsRef = useRef<StopsWorld | null>(null);
+  const applyFxRef = useRef<((level: FxLevel) => void) | null>(null);
+  const fxRef = useRef(fx);
+
+  useEffect(() => {
+    fxRef.current = fx;
+    applyFxRef.current?.(fx);
+  }, [fx]);
 
   useEffect(() => {
     stopsRef.current?.focusProject(selectedProjectId);
@@ -83,7 +92,8 @@ export default function JungleScene({
     const forest = createForest(path, preset);
     const ruins = createRuins(path, preset);
     const stops = createStops(path, preset, lang);
-    const atmosphere = createAtmosphere(path, preset);
+    const initialFx = FX_PRESETS[fxRef.current];
+    const atmosphere = createAtmosphere(path, preset, initialFx.rayOpacity);
     stopsRef.current = stops;
     scene.add(world.group, forest.group, ruins.group, stops.group, atmosphere.group);
 
@@ -111,17 +121,23 @@ export default function JungleScene({
     renderer.shadowMap.enabled = preset.shadows;
     renderer.shadowMap.type = THREE.PCFSoftShadowMap;
     renderer.toneMapping = THREE.ACESFilmicToneMapping;
-    renderer.toneMappingExposure = 1.06;
+    renderer.toneMappingExposure = 1.16;
 
     // High: cinematic post chain + planar wet-road reflections + god rays.
     // Low: direct ACES render with no extra full-screen or mirrored passes.
     const high = preset.shadows;
     const initialW = Math.max(1, host.clientWidth);
     const initialH = Math.max(1, host.clientHeight);
-    const post = high ? createPostPipeline(renderer, scene, camera, initialW, initialH) : null;
+    const post = high ? createPostPipeline(renderer, scene, camera, initialW, initialH, initialFx) : null;
     const reflections = high
-      ? createRoadReflections(renderer, scene, camera, world.road, world.roadMaterial, initialW, initialH)
+      ? createRoadReflections(renderer, scene, camera, world.road, world.roadMaterial, initialW, initialH, initialFx.reflectStrength)
       : null;
+    applyFxRef.current = (level: FxLevel) => {
+      const settings = FX_PRESETS[level];
+      post?.setFx(settings);
+      reflections?.setStrength(settings.reflectStrength);
+      atmosphere.setRayOpacity(settings.rayOpacity);
+    };
 
     const camPoint = new THREE.Vector3();
     const lookPoint = new THREE.Vector3();
@@ -291,6 +307,7 @@ export default function JungleScene({
       if (hoverRaf) window.cancelAnimationFrame(hoverRaf);
       if (openTimer) window.clearTimeout(openTimer);
       stopsRef.current = null;
+      applyFxRef.current = null;
       resizeObserver.disconnect();
       intersectionObserver.disconnect();
       document.removeEventListener("visibilitychange", onVisibility);

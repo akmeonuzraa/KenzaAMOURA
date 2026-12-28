@@ -6,6 +6,7 @@ import type { RoadPath } from "./path";
 export interface AtmosphereWorld {
   group: THREE.Group;
   update: (cameraPosition: THREE.Vector3, elapsed: number) => void;
+  setRayOpacity: (opacity: number) => void;
   dispose: () => void;
 }
 
@@ -39,7 +40,7 @@ function makeCloudTexture(size: number): THREE.CanvasTexture {
 }
 
 /** Volumetric-looking sun shafts and drifting canopy cloud layers. */
-export function createAtmosphere(path: RoadPath, preset: QualityPreset): AtmosphereWorld {
+export function createAtmosphere(path: RoadPath, preset: QualityPreset, rayOpacity: number): AtmosphereWorld {
   const group = new THREE.Group();
   const geometries: THREE.BufferGeometry[] = [];
   const materials: THREE.Material[] = [];
@@ -89,7 +90,7 @@ export function createAtmosphere(path: RoadPath, preset: QualityPreset): Atmosph
         uniforms: {
           uTime: { value: 0 },
           uColor: { value: new THREE.Color("#ffe6bd") },
-          uOpacity: { value: 0.1 },
+          uOpacity: { value: rayOpacity },
         },
         vertexShader: /* glsl */ `
           varying vec2 vUv;
@@ -159,6 +160,9 @@ export function createAtmosphere(path: RoadPath, preset: QualityPreset): Atmosph
   return {
     group,
     update,
+    setRayOpacity: (opacity: number) => {
+      if (rayMat) rayMat.uniforms.uOpacity.value = opacity;
+    },
     dispose: () => {
       for (const geo of geometries) geo.dispose();
       for (const mat of materials) mat.dispose();
