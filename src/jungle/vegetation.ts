@@ -1,6 +1,7 @@
 import * as THREE from "three";
 import { mergeGeometries } from "three/addons/utils/BufferGeometryUtils.js";
 import { JUNGLE_STOPS, type QualityPreset } from "./config";
+import { lakeInfo } from "./terrain";
 import { clamp, valueNoise2D } from "./math";
 import type { RoadPath } from "./path";
 import { terrainHeightAt } from "./terrain";
@@ -360,6 +361,7 @@ export function createForest(path: RoadPath, preset: QualityPreset): Forest {
   const center = new THREE.Vector3();
   const side = new THREE.Vector3();
   const stopPoints = JUNGLE_STOPS.map((stop) => path.pointAt(stop.u));
+  const lake = lakeInfo(path);
   const bands: LodBand[] = [];
 
   for (let b = 0; b < preset.bands; b++) {
@@ -385,6 +387,7 @@ export function createForest(path: RoadPath, preset: QualityPreset): Forest {
       for (const stop of stopPoints) {
         if (Math.hypot(x - stop.x, z - stop.z) < 6.8) return null;
       }
+      if (Math.hypot((x - lake.x) / (lake.rx * 1.75), (z - lake.z) / (lake.rz * 1.75)) < 1) return null;
       if (slopeAt(path, x, z) > 0.44) return null;
       return {
         x,
@@ -433,7 +436,7 @@ export function createForest(path: RoadPath, preset: QualityPreset): Forest {
       }
     }
 
-    // Deliberate flowering framing at each of the three stops.
+    // Deliberate flowering framing at each stop.
     for (let s = 0; s < JUNGLE_STOPS.length; s++) {
       const stopU = JUNGLE_STOPS[s].u;
       if (stopU < u0 || stopU >= u1) continue;

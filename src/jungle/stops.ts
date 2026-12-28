@@ -1,14 +1,16 @@
 import * as THREE from "three";
 import { projects, type Lang } from "../lib/content";
 import { createAnimal, type Animal, type AnimalKind } from "./animals";
-import { JUNGLE_STOPS, type JungleStop, type QualityPreset, type StopAnimal } from "./config";
+import { JUNGLE_STOPS, LAKE_SPEC, type JungleStop, type QualityPreset, type StopAnimal } from "./config";
+import { createLake, type LakeWorld } from "./lake";
 import type { RoadPath } from "./path";
-import { terrainHeightAt } from "./terrain";
+import { lakeInfo, terrainHeightAt } from "./terrain";
 
 const ANIMAL_LABELS: Record<StopAnimal, { en: string; fr: string }> = {
   tiger: { en: "Tiger", fr: "Tigre" },
   gazelle: { en: "Gazelle", fr: "Gazelle" },
   fox: { en: "Fox", fr: "Renard" },
+  elephant: { en: "Elephant", fr: "Éléphant" },
 };
 
 /** Non-project wildlife placed along the path for atmosphere. */
@@ -19,11 +21,12 @@ const AMBIENT_ANIMALS: readonly {
   kind: Exclude<AnimalKind, StopAnimal>;
   scale: number;
 }[] = [
-  { u: 0.34, side: -1, offset: 3.6, kind: "deer", scale: 0.95 },
-  { u: 0.365, side: 1, offset: 3.9, kind: "deer", scale: 0.72 },
-  { u: 0.62, side: 1, offset: 3.5, kind: "owl", scale: 0.9 },
-  { u: 0.73, side: -1, offset: 3.7, kind: "deer", scale: 0.85 },
-  { u: 0.93, side: 1, offset: 3.4, kind: "turtle", scale: 0.95 },
+  { u: 0.28, side: -1, offset: 3.6, kind: "deer", scale: 0.95 },
+  { u: 0.305, side: 1, offset: 3.9, kind: "deer", scale: 0.72 },
+  { u: 0.51, side: 1, offset: 3.5, kind: "owl", scale: 0.9 },
+  { u: 0.74, side: -1, offset: 3.7, kind: "deer", scale: 0.85 },
+  { u: 0.79, side: 1, offset: 3.6, kind: "turtle", scale: 0.95 },
+  { u: 0.94, side: 1, offset: 3.4, kind: "turtle", scale: 0.85 },
 ];
 
 export interface StopsWorld {
@@ -114,6 +117,8 @@ export function createStops(
   const textures: THREE.Texture[] = [];
   const animals: { animal: Animal; projectId: string | null; haloMat?: THREE.MeshBasicMaterial }[] = [];
   const lanterns: THREE.MeshStandardMaterial[] = [];
+  const lake: LakeWorld = createLake(path, preset);
+  group.add(lake.group);
 
   const track = <T extends THREE.BufferGeometry | THREE.Material | THREE.Texture>(item: T): T => {
     if (item instanceof THREE.BufferGeometry) geometries.push(item);
@@ -147,13 +152,61 @@ export function createStops(
   const center = new THREE.Vector3();
   const side = new THREE.Vector3();
   const tangent = new THREE.Vector3();
+  const pond = lakeInfo(path);
+
+  const addHalo = (animal: Animal, opacity: number, scale = 1): THREE.MeshBasicMaterial => {
+    const haloMat = track(
+      new THREE.MeshBasicMaterial({
+        color: "#ff64b4",
+        transparent: true,
+        opacity,
+        side: THREE.DoubleSide,
+        depthWrite: false,
+      }),
+    );
+    const halo = new THREE.Mesh(animalRingGeo, haloMat);
+    halo.rotation.x = -Math.PI / 2;
+    halo.position.y = 0.05;
+    halo.scale.setScalar(scale);
+    animal.group.add(halo);
+    return haloMat;
+  };
 
   JUNGLE_STOPS.forEach((stop, index) => {
     const project = projects.find((item) => item.id === stop.projectId);
-    const title = project?.title ?? stop.projectId;
     path.pointAt(stop.u, center);
     path.sideAt(stop.u, side);
     path.tangentAt(stop.u, tangent);
+
+    if (stop.lake) {
+      // No sign here: a small pond with the elephant and its family beside it.
+      // The elephant itself is the clickable target that opens the video card.
+      const place = (u: number, offset: number, scale: number, isMain: boolean) => {
+        path.pointAt(u, center);
+        path.sideAt(u, side);
+        const ax = center.x + side.x * offset * LAKE_SPEC.side;
+        const az = center.z + side.z * offset * LAKE_SPEC.side;
+        const animal = createAnimal("elephant", preset);
+        animal.group.scale.setScalar(scale);
+        animal.group.position.set(ax, terrainHeightAt(path, ax, az), az);
+        animal.group.rotation.y = Math.atan2(pond.x - ax, pond.z - az);
+        group.add(animal.group);
+        let haloMat: THREE.MeshBasicMaterial | undefined;
+        if (isMain) {
+          tagClickable(animal.clickables, stop.projectId);
+          clickables.push(...animal.clickables);
+          haloMat = addHalo(animal, 0.3, 1.5);
+        }
+        animals.push({ animal, projectId: isMain ? stop.projectId : null, haloMat });
+      };
+
+      place(stop.u - 0.004, 4.9, 1.24, true);   // adult beside the near bank
+      place(stop.u + 0.014, 5.2, 0.62, false);  // calf next to it
+      place(stop.u + 0.006, 11.4, 1.02, false); // companion across the pond
+      return;
+    }
+
+    const title = project?.title ?? stop.projectId;
     const signSide = index % 2 === 0 ? 1 : -1;
     const sx = center.x + side.x * 3.9 * signSide;
     const sz = center.z + side.z * 3.9 * signSide;
@@ -233,20 +286,7 @@ export function createStops(
     group.add(animal.group);
     clickables.push(...animal.clickables);
 
-    const animalHaloMat = track(
-      new THREE.MeshBasicMaterial({
-        color: "#ff64b4",
-        transparent: true,
-        opacity: 0.28,
-        side: THREE.DoubleSide,
-        depthWrite: false,
-      }),
-    );
-    const animalHalo = new THREE.Mesh(animalRingGeo, animalHaloMat);
-    animalHalo.rotation.x = -Math.PI / 2;
-    animalHalo.position.y = 0.05;
-    animal.group.add(animalHalo);
-
+    const animalHaloMat = addHalo(animal, 0.28);
     animals.push({ animal, projectId: stop.projectId, haloMat: animalHaloMat });
   });
 
@@ -274,7 +314,7 @@ export function createStops(
       entry.animal.setPresenting(active);
       if (entry.haloMat) {
         const hovered = entry.projectId === hoveredProject;
-        entry.haloMat.opacity = active ? 0.72 : hovered ? 0.52 : 0.28;
+        entry.haloMat.opacity = active ? 0.72 : hovered ? 0.52 : entry.projectId === "smart-video-counter" ? 0.3 : 0.28;
       }
     }
   };
@@ -291,6 +331,7 @@ export function createStops(
 
   const update = (cameraPosition: THREE.Vector3, dt: number, elapsed: number) => {
     for (const entry of animals) entry.animal.update(cameraPosition, dt, elapsed);
+    lake.update(dt, elapsed);
     for (let i = 0; i < lanterns.length; i++) {
       lanterns[i].emissiveIntensity = 1.9 + Math.sin(elapsed * 5.3 + i * 2.1) * 0.18;
     }
@@ -304,6 +345,7 @@ export function createStops(
     update,
     dispose: () => {
       for (const entry of animals) entry.animal.dispose();
+      lake.dispose();
       for (const geo of geometries) geo.dispose();
       for (const mat of materials) mat.dispose();
       for (const tex of textures) tex.dispose();

@@ -1,5 +1,5 @@
 import * as THREE from "three";
-import type { QualityPreset } from "./config";
+import { LAKE_SPEC, type QualityPreset } from "./config";
 import { clamp, lerp, ridgedFbm, smoothstep, valueNoise2D } from "./math";
 import type { RoadPath } from "./path";
 
@@ -172,8 +172,7 @@ function makeRoadMaps(size: number): PbrMaps {
   };
 }
 
-/** Exact terrain height used by both the ground mesh and world dressing. */
-export function terrainHeightAt(path: RoadPath, x: number, z: number): number {
+function rawTerrainHeightAt(path: RoadPath, x: number, z: number): number {
   const near = path.nearest(x, z);
   const ridge = ridgedFbm(x * 0.022, z * 0.022, 41, 5);
   const detail = (valueNoise2D(x * 0.15, z * 0.15, 83) - 0.5) * 0.7;
@@ -181,6 +180,61 @@ export function terrainHeightAt(path: RoadPath, x: number, z: number): number {
   const blend = smoothstep(3.4, 12, near.distance);
   const bank = Math.exp(-(((near.distance - 5.4) / 2.4) ** 2)) * 0.45 * blend;
   return near.elevation - 0.08 + (hill - near.elevation) * blend + bank;
+}
+
+export interface LakeInfo {
+  x: number;
+  z: number;
+  rx: number;
+  rz: number;
+  waterY: number;
+}
+
+const lakeCache = new WeakMap<RoadPath, LakeInfo>();
+
+/** Centre, footprint and water level of the carved pond at the elephant stop. */
+export function lakeInfo(path: RoadPath): LakeInfo {
+  const cached = lakeCache.get(path);
+  if (cached) return cached;
+  const center = path.pointAt(LAKE_SPEC.u);
+  const side = path.sideAt(LAKE_SPEC.u);
+  const x = center.x + side.x * LAKE_SPEC.offset * LAKE_SPEC.side;
+  const z = center.z + side.z * LAKE_SPEC.offset * LAKE_SPEC.side;
+  // Waterline sits just above the lowest point of the surrounding bank.
+  let lowestBank = Infinity;
+  for (let i = 0; i < 16; i++) {
+    const a = (i / 16) * Math.PI * 2;
+    lowestBank = Math.min(
+      lowestBank,
+      rawTerrainHeightAt(path, x + Math.cos(a) * LAKE_SPEC.rx * 1.35, z + Math.sin(a) * LAKE_SPEC.rz * 1.35),
+    );
+  }
+  const info: LakeInfo = {
+    x,
+    z,
+    rx: LAKE_SPEC.rx,
+    rz: LAKE_SPEC.rz,
+    waterY: lowestBank + 0.22,
+  };
+  lakeCache.set(path, info);
+  return info;
+}
+
+/** Exact terrain height used by both the ground mesh and world dressing. */
+export function terrainHeightAt(path: RoadPath, x: number, z: number): number {
+  const raw = rawTerrainHeightAt(path, x, z);
+  const lake = lakeInfo(path);
+  const dx = (x - lake.x) / lake.rx;
+  const dz = (z - lake.z) / lake.rz;
+  const d = Math.hypot(dx, dz);
+  if (d >= 1.65) return raw;
+
+  // Smooth basin below the waterline with a low muddy rim so the pond never spills onto the road.
+  const floor = lake.waterY - 0.42 + Math.min(1, d * d) * 0.28;
+  const inside = Math.min(raw, floor);
+  const outside = Math.max(raw, lake.waterY + 0.18);
+  const shore = lerp(inside, outside, smoothstep(0.88, 1.12, d));
+  return lerp(shore, raw, smoothstep(1.12, 1.65, d));
 }
 
 export interface JungleWorld {

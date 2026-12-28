@@ -273,6 +273,40 @@ export const projects: Project[] = [
     stack: ["Three.js", "React", "TypeScript"],
   },
   {
+    id: "smart-video-counter",
+    title: "Smart Video Counter",
+    category: loc(
+      "Computer vision · Offline counting & VLM annotation",
+      "Vision par ordinateur · Comptage hors ligne & annotation VLM",
+    ),
+    summary: loc(
+      "Offline computer-vision project that counts objects crossing a line without double-counting tracked objects: YOLO11m + ByteTrack, a deterministic crossing state machine, Qwen2.5-VL pre-labels reviewed in Streamlit, and honest metrics.",
+      "Projet de vision par ordinateur hors ligne qui compte les objets franchissant une ligne sans double-compter les objets suivis : YOLO11m + ByteTrack, une machine à états déterministe, des pré-étiquetages Qwen2.5-VL validés dans Streamlit et des métriques transparentes.",
+    ),
+    cover: "/covers/cover-svc.svg",
+    tags: ["Python", "YOLO11m", "ByteTrack", "Qwen2.5-VL", "Streamlit"],
+    links: { repo: "https://github.com/akmeonuzraa/smart-video-counter" },
+    context: loc(
+      "An offline, manifest-driven computer-vision project (AGPL-3.0). Two pipelines share one manifest and file-backed JSON artifacts: detection/tracking with line counting, and VLM pre-labelling with Streamlit validation.",
+      "Un projet de vision par ordinateur hors ligne piloté par un manifeste (AGPL-3.0). Deux pipelines partagent un manifeste et des artefacts JSON sur disque : détection/suivi avec comptage par ligne, et pré-étiquetage VLM avec validation Streamlit.",
+    ),
+    built: locList(
+      [
+        "Counting pipeline: YOLO11m + ByteTrack with an ML-free line-crossing state machine (hysteresis, segment-bounds checks, interpolated crossings, unique mode with at most one event per track ID and line).",
+        "Annotation pipeline: deterministic frame sampling and local Qwen2.5-VL-3B-Instruct strict-JSON box proposals, tolerant parsing, coordinate normalization, provenance and latency logging.",
+        "Streamlit validation UI with a canvas box editor (accept / correct / skip) and a count-first, reveal-prediction-later tab; immutable raw proposals and atomic JSON writes.",
+        "Honest evaluation: counting WAPE 0.211 and MAE 0.80 objects per (clip, class) on 3 clips / 5 clip-class pairs, annotation precision 1.000 / recall 0.481 / F1 0.650 on 3 reviewed frames, plus per-frame timings (~558.68 ms/frame for YOLO11m on CPU). Count ground truth is AI-assisted; the VLM run was bounded to 1 sampled frame per clip on CPU-only fp32.",
+      ],
+      [
+        "Pipeline de comptage : YOLO11m + ByteTrack avec une machine à états sans ML pour le franchissement de ligne (hystérésis, limites du segment, interpolation, mode unique avec au plus un événement par identifiant de suivi et par ligne).",
+        "Pipeline d'annotation : échantillonnage déterministe et propositions de boîtes en JSON strict par Qwen2.5-VL-3B-Instruct en local, parsing tolérant, normalisation des coordonnées, traçabilité et journalisation des latences.",
+        "Interface de validation Streamlit avec éditeur de boîtes sur canvas (accepter / corriger / ignorer) et onglet où le comptage manuel précède la révélation de la prédiction ; propositions brutes immuables et écritures JSON atomiques.",
+        "Évaluation transparente : WAPE 0.211 et MAE 0.80 objet par (clip, classe) sur 3 clips / 5 paires clip-classe, précision 1.000 / rappel 0.481 / F1 0.650 sur 3 images revues, et mesures par image (~558,68 ms/image pour YOLO11m sur CPU). La vérité-terrain des comptages est assistée par IA ; le passage VLM a été limité à 1 image échantillonnée par clip sur CPU fp32.",
+      ],
+    ),
+    stack: ["Python 3.12", "YOLO11m", "ByteTrack", "Qwen2.5-VL-3B-Instruct", "Streamlit", "OpenCV", "PyTorch", "Pydantic", "Typer"],
+  },
+  {
     id: "okser",
     title: "OKSER Maroc Website",
     category: loc("Web · Frontend", "Web · Frontend"),

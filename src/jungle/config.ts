@@ -57,18 +57,30 @@ export const QUALITY_PRESETS: Record<Quality, QualityPreset> = {
   },
 };
 
-export type StopAnimal = "tiger" | "gazelle" | "fox";
+export type StopAnimal = "tiger" | "gazelle" | "fox" | "elephant";
 
 export interface JungleStop {
   /** Position along the road curve, 0 = start, 1 = end. */
   u: number;
   projectId: string;
   animal: StopAnimal;
+  /** Replaces the lit sign with a small lake and the animal's family. */
+  lake?: boolean;
 }
+
+/** Small lake at the elephant stop (see terrainHeightAt for the carved basin). */
+export const LAKE_SPEC = {
+  u: 0.86,
+  side: -1 as const,
+  offset: 8.4,
+  rx: 3.2,
+  rz: 2.7,
+};
 
 /** Stop order matches the road from entrance to clearing. */
 export const JUNGLE_STOPS: readonly JungleStop[] = [
-  { u: 0.18, projectId: "ged-2m", animal: "tiger" },
-  { u: 0.5, projectId: "elaramed", animal: "gazelle" },
-  { u: 0.82, projectId: "3d-tree", animal: "fox" },
+  { u: 0.14, projectId: "ged-2m", animal: "tiger" },
+  { u: 0.38, projectId: "elaramed", animal: "gazelle" },
+  { u: 0.62, projectId: "3d-tree", animal: "fox" },
+  { u: LAKE_SPEC.u, projectId: "smart-video-counter", animal: "elephant", lake: true },
 ];
