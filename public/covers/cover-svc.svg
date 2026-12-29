@@ -1,0 +1,55 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 750" width="1200" height="750" role="img" aria-label="Illustrated cover for Smart Video Counter — offline line-crossing counting and VLM annotation">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#10171b"/>
+      <stop offset="0.6" stop-color="#1d1629"/>
+      <stop offset="1" stop-color="#0c0b14"/>
+    </linearGradient>
+    <radialGradient id="glow" cx="0.7" cy="0.32" r="0.62">
+      <stop offset="0" stop-color="#e0218a" stop-opacity="0.42"/>
+      <stop offset="1" stop-color="#e0218a" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="brand" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#ff64b4"/>
+      <stop offset="1" stop-color="#6ad6c3"/>
+    </linearGradient>
+    <pattern id="grid" width="48" height="48" patternUnits="userSpaceOnUse">
+      <path d="M48 0H0V48" fill="none" stroke="#fff" stroke-opacity="0.05"/>
+    </pattern>
+  </defs>
+  <rect width="1200" height="750" fill="url(#bg)"/>
+  <rect width="1200" height="750" fill="url(#grid)"/>
+  <rect width="1200" height="750" fill="url(#glow)"/>
+
+  <!-- Abstract video frame with detection boxes and a counting line -->
+  <g transform="translate(560 110)" opacity="0.96">
+    <rect x="0" y="0" width="550" height="360" rx="22" fill="#0b0d12" fill-opacity="0.8" stroke="#ffffff" stroke-opacity="0.14"/>
+    <rect x="24" y="24" width="502" height="312" rx="12" fill="#16202a" fill-opacity="0.8"/>
+    <path d="M24 260 L526 170" stroke="url(#brand)" stroke-width="5" stroke-dasharray="14 10"/>
+    <rect x="86" y="118" width="88" height="132" rx="6" fill="none" stroke="#ff64b4" stroke-width="4"/>
+    <rect x="296" y="144" width="112" height="112" rx="6" fill="none" stroke="#6ad6c3" stroke-width="4"/>
+    <rect x="86" y="94" width="128" height="24" rx="5" fill="#ff64b4" fill-opacity="0.85"/>
+    <rect x="296" y="120" width="112" height="24" rx="5" fill="#6ad6c3" fill-opacity="0.85"/>
+    <circle cx="275" cy="212" r="8" fill="#ffffff" fill-opacity="0.8"/>
+    <text x="44" y="308" fill="#b9c8d1" font-family="Consolas, 'Courier New', monospace" font-size="16">IN  04   ·   OUT  02   ·   UNIQUE TRACKS</text>
+  </g>
+
+  <!-- Small validation panel -->
+  <g transform="translate(110 420) rotate(-4)" opacity="0.85">
+    <rect x="0" y="0" width="370" height="190" rx="18" fill="#150f1e" fill-opacity="0.88" stroke="#ffffff" stroke-opacity="0.12"/>
+    <rect x="24" y="24" width="130" height="14" rx="7" fill="#a06bff"/>
+    <rect x="24" y="60" width="310" height="10" rx="5" fill="#ffffff" fill-opacity="0.16"/>
+    <rect x="24" y="84" width="250" height="10" rx="5" fill="#ffffff" fill-opacity="0.1"/>
+    <circle cx="72" cy="146" r="22" fill="none" stroke="#ff64b4" stroke-width="7" stroke-dasharray="96 42"/>
+    <rect x="116" y="132" width="110" height="28" rx="14" fill="url(#brand)"/>
+  </g>
+
+  <!-- Labels -->
+  <g font-family="'Segoe UI', Arial, Helvetica, sans-serif">
+    <rect x="64" y="56" width="300" height="42" rx="21" fill="#0b0b0f" fill-opacity="0.65" stroke="#ff64b4" stroke-opacity="0.5"/>
+    <text x="86" y="83" fill="#ff64b4" font-family="Consolas, 'Courier New', monospace" font-size="16" letter-spacing="2.5">COVER PLACEHOLDER</text>
+    <text x="64" y="646" fill="#f5f2f8" font-size="58" font-weight="700" letter-spacing="-2">Smart Video Counter</text>
+    <text x="66" y="688" fill="#b9b2c6" font-family="Consolas, 'Courier New', monospace" font-size="17">Offline line-crossing counting · Qwen2.5-VL pre-labels</text>
+    <text x="66" y="716" fill="#b9b2c6" font-family="Consolas, 'Courier New', monospace" font-size="17">Streamlit validation · Honest metrics</text>
+  </g>
+</svg>

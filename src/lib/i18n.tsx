@@ -58,7 +58,7 @@ const en = {
   projects: {
     eyebrow: "Projects",
     title: "Selected work.",
-    intro: "Six projects across data science, generative AI, big data and software engineering.",
+    intro: "Eight projects across data science, generative AI, computer vision, mobile and software engineering.",
     viewDetails: "View details",
     details: "Details",
     repo: "Repository",
@@ -308,7 +308,7 @@ const fr: Ui = {
   projects: {
     eyebrow: "Projets",
     title: "Projets sélectionnés.",
-    intro: "Six projets entre data science, IA générative, big data et génie logiciel.",
+    intro: "Huit projets entre data science, IA générative, vision par ordinateur, mobile et génie logiciel.",
     viewDetails: "Voir le détail",
     details: "Détails",
     repo: "Dépôt",
