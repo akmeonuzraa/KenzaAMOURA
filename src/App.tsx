@@ -14,6 +14,7 @@ import Projects from "./components/Projects";
 // import Skills from "./components/Skills";
 // import WhatIDo from "./components/WhatIDo";
 import { useI18n } from "./lib/i18n";
+import { useSmoothScroll } from "./lib/smoothScroll";
 
 // The chat widget is not needed for first paint -- loaded once the page is idle.
 const ChatWidget = lazy(() => import("./components/ChatWidget"));
@@ -27,6 +28,9 @@ export default function App() {
   const { t } = useI18n();
   const [theme, setTheme] = useState<Theme>(readInitialTheme);
   const [chatReady, setChatReady] = useState(false);
+
+  // Inertial scrolling so section handoffs feel like pages, not a document.
+  useSmoothScroll();
 
   // Apply + persist theme (the inline script in index.html prevents a flash on load).
   useEffect(() => {

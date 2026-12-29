@@ -1,4 +1,5 @@
-import { lazy, Suspense, useEffect, useState } from "react";
+import { lazy, Suspense, useEffect, useRef, useState } from "react";
+import { motion, useReducedMotion, useScroll, useTransform } from "framer-motion";
 import { profile, socials } from "../lib/content";
 import { useI18n } from "../lib/i18n";
 import {
@@ -79,11 +80,30 @@ export default function Hero() {
   const { t, pick, locale } = useI18n();
   const time = useLocalTime(profile.timeZoneIana, locale);
   const showCanvas = useDeferredCanvas();
+  const reduce = useReducedMotion();
+  const rootRef = useRef<HTMLElement>(null);
+
+  // The hero exits slower than the page and tilts away, so the next section
+  // feels like it flows in over it instead of simply following it.
+  const { scrollYProgress } = useScroll({ target: rootRef, offset: ["start start", "end start"] });
+  const y = useTransform(scrollYProgress, [0, 1], [0, 110]);
+  const rotateX = useTransform(scrollYProgress, [0, 1], [0, 6]);
+  const scale = useTransform(scrollYProgress, [0, 1], [1, 0.965]);
+  const opacity = useTransform(scrollYProgress, [0, 0.9], [1, 0.3]);
 
   const newTab = ` (${t.projects.opensNewTab})`;
 
   return (
-    <section id="top" aria-labelledby="hero-title" className="relative overflow-hidden pb-8 pt-20 sm:pb-10 sm:pt-24 lg:pb-12 lg:pt-28">
+    <section
+      ref={rootRef}
+      id="top"
+      aria-labelledby="hero-title"
+      className="relative overflow-hidden pb-8 pt-20 [perspective:1400px] [perspective-origin:50%_0%] sm:pb-10 sm:pt-24 lg:pb-12 lg:pt-28"
+    >
+      <motion.div
+        className="page-panel"
+        style={reduce ? undefined : { y, rotateX, scale, opacity, transformOrigin: "50% 0%" }}
+      >
       {/* Ambient glows */}
       <div
         aria-hidden="true"
@@ -218,6 +238,7 @@ export default function Hero() {
           </div>
         </div>
       </div>
+      </motion.div>
     </section>
   );
 }

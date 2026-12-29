@@ -531,6 +531,74 @@
 }
 
 /* ------------------------------------------------------------------ */
+/*  Pages: smooth scroll + 3D handoffs between sections                */
+/* ------------------------------------------------------------------ */
+
+/* Lenis inertial scroll — keeps native scroll semantics for observers. */
+html.lenis,
+html.lenis body {
+  height: auto;
+}
+
+.lenis.lenis-smooth {
+  scroll-behavior: auto !important;
+}
+
+.lenis.lenis-smooth [data-lenis-prevent] {
+  overscroll-behavior: contain;
+}
+
+.lenis.lenis-stopped {
+  overflow: hidden;
+}
+
+/* A section is a page: it arrives with a slight 3D tilt that settles flat. */
+.page-section {
+  position: relative;
+  perspective: 1400px;
+  perspective-origin: 50% 0%;
+  padding-block: clamp(3rem, 5vw, 4.5rem);
+}
+
+.page-panel {
+  position: relative;
+  transform-origin: 50% 0%;
+}
+
+/* The handoff between two pages: an accent hairline with a glow spilling
+   into the incoming page — instead of the plain spacing of a normal site. */
+.page-handoff {
+  position: absolute;
+  top: 0;
+  left: 50%;
+  width: min(100% - 2.5rem, 76rem);
+  height: 1px;
+  transform: translateX(-50%);
+  background: linear-gradient(
+    90deg,
+    transparent,
+    var(--line-strong) 12%,
+    var(--accent) 50%,
+    var(--line-strong) 88%,
+    transparent
+  );
+  opacity: 0.45;
+  pointer-events: none;
+}
+
+.page-handoff::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: clamp(90px, 12vw, 170px);
+  background: linear-gradient(to bottom, var(--glow), transparent 78%);
+  opacity: 0.6;
+  pointer-events: none;
+}
+
+/* ------------------------------------------------------------------ */
 /*  Reduced motion                                                     */
 /* ------------------------------------------------------------------ */
 
