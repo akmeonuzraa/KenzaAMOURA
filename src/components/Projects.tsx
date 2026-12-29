@@ -355,30 +355,32 @@ export default function Projects() {
         </div>
 
         {/* Smaller repos */}
-        <Reveal className="mt-8">
-          <div className="flex flex-col gap-4 rounded-2xl border border-dashed border-line px-5 py-5 sm:flex-row sm:items-center sm:justify-between sm:px-7">
-            <div>
-              <p className="eyebrow text-muted">{t.projects.otherRepos}</p>
-              <p className="mt-1 text-sm text-ink-soft">{t.projects.otherReposNote}</p>
+        {otherRepos.length > 0 ? (
+          <Reveal className="mt-8">
+            <div className="flex flex-col gap-4 rounded-2xl border border-dashed border-line px-5 py-5 sm:flex-row sm:items-center sm:justify-between sm:px-7">
+              <div>
+                <p className="eyebrow text-muted">{t.projects.otherRepos}</p>
+                <p className="mt-1 text-sm text-ink-soft">{t.projects.otherReposNote}</p>
+              </div>
+              <ul className="flex flex-wrap gap-2">
+                {otherRepos.map((repo) => (
+                  <li key={repo.name}>
+                    <a
+                      href={`${socials.github}/${repo.name}`}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="chip font-mono text-[11px] transition-colors hover:border-accent hover:text-accent-ink"
+                    >
+                      <RepoIcon className="h-3.5 w-3.5" />
+                      {repo.name}
+                      <span className="text-muted">· {repo.language}</span>
+                    </a>
+                  </li>
+                ))}
+              </ul>
             </div>
-            <ul className="flex flex-wrap gap-2">
-              {otherRepos.map((repo) => (
-                <li key={repo.name}>
-                  <a
-                    href={`${socials.github}/${repo.name}`}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="chip font-mono text-[11px] transition-colors hover:border-accent hover:text-accent-ink"
-                  >
-                    <RepoIcon className="h-3.5 w-3.5" />
-                    {repo.name}
-                    <span className="text-muted">· {repo.language}</span>
-                  </a>
-                </li>
-              ))}
-            </ul>
-          </div>
-        </Reveal>
+          </Reveal>
+        ) : null}
 
         <ProjectModal project={selected} onClose={closeModal} />
       </div>

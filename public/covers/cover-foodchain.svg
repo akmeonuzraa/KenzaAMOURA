@@ -1,0 +1,60 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 750" width="1200" height="750" role="img" aria-label="Placeholder cover for FoodChain — replace with a real screenshot">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#1b1108"/>
+      <stop offset="0.6" stop-color="#2a1a0d"/>
+      <stop offset="1" stop-color="#120c07"/>
+    </linearGradient>
+    <radialGradient id="glow" cx="0.72" cy="0.3" r="0.6">
+      <stop offset="0" stop-color="#ff8a3d" stop-opacity="0.42"/>
+      <stop offset="1" stop-color="#ff8a3d" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="brand" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#ff64b4"/>
+      <stop offset="1" stop-color="#ffb347"/>
+    </linearGradient>
+    <pattern id="grid" width="48" height="48" patternUnits="userSpaceOnUse">
+      <path d="M48 0H0V48" fill="none" stroke="#fff" stroke-opacity="0.05"/>
+    </pattern>
+  </defs>
+  <rect width="1200" height="750" fill="url(#bg)"/>
+  <rect width="1200" height="750" fill="url(#grid)"/>
+  <rect width="1200" height="750" fill="url(#glow)"/>
+
+  <!-- Phone mockup with product list -->
+  <g transform="translate(700 100) rotate(5)" opacity="0.94">
+    <rect x="0" y="0" width="300" height="520" rx="42" fill="#0b0b0f" fill-opacity="0.9" stroke="#ffffff" stroke-opacity="0.16"/>
+    <rect x="22" y="34" width="256" height="452" rx="22" fill="#1a120b" fill-opacity="0.9"/>
+    <rect x="44" y="62" width="120" height="16" rx="8" fill="#ffffff" fill-opacity="0.5"/>
+    <rect x="44" y="96" width="212" height="94" rx="14" fill="#ffb347" fill-opacity="0.22"/>
+    <circle cx="90" cy="143" r="24" fill="#ffb347" fill-opacity="0.85"/>
+    <rect x="130" y="126" width="106" height="12" rx="6" fill="#ffffff" fill-opacity="0.55"/>
+    <rect x="130" y="150" width="76" height="10" rx="5" fill="#ffffff" fill-opacity="0.25"/>
+    <rect x="44" y="206" width="212" height="94" rx="14" fill="#ff64b4" fill-opacity="0.16"/>
+    <circle cx="90" cy="253" r="24" fill="#ff64b4" fill-opacity="0.8"/>
+    <rect x="130" y="236" width="106" height="12" rx="6" fill="#ffffff" fill-opacity="0.55"/>
+    <rect x="130" y="260" width="76" height="10" rx="5" fill="#ffffff" fill-opacity="0.25"/>
+    <rect x="44" y="316" width="212" height="70" rx="14" fill="#ffffff" fill-opacity="0.08"/>
+    <rect x="64" y="342" width="120" height="12" rx="6" fill="#ffffff" fill-opacity="0.35"/>
+    <rect x="44" y="410" width="212" height="44" rx="22" fill="url(#brand)"/>
+    <rect x="104" y="426" width="92" height="12" rx="6" fill="#16060f" fill-opacity="0.75"/>
+  </g>
+
+  <!-- Cart badge -->
+  <g transform="translate(520 430) rotate(-5)" opacity="0.88">
+    <rect x="0" y="0" width="270" height="160" rx="22" fill="#150f1e" fill-opacity="0.9" stroke="#ffffff" stroke-opacity="0.12"/>
+    <rect x="26" y="26" width="110" height="14" rx="7" fill="#ffb347"/>
+    <rect x="26" y="62" width="218" height="12" rx="6" fill="#ffffff" fill-opacity="0.2"/>
+    <rect x="26" y="88" width="176" height="12" rx="6" fill="#ffffff" fill-opacity="0.12"/>
+    <rect x="26" y="118" width="130" height="28" rx="14" fill="url(#brand)"/>
+    <text x="176" y="139" fill="#f5f2f8" font-family="Consolas, 'Courier New', monospace" font-size="18">120 DH</text>
+  </g>
+
+  <!-- Labels -->
+  <g font-family="'Segoe UI', Arial, Helvetica, sans-serif">
+    <rect x="64" y="56" width="300" height="42" rx="21" fill="#0b0b0f" fill-opacity="0.65" stroke="#ff64b4" stroke-opacity="0.5"/>
+    <text x="86" y="83" fill="#ff64b4" font-family="Consolas, 'Courier New', monospace" font-size="16" letter-spacing="2.5">COVER PLACEHOLDER</text>
+    <text x="64" y="678" fill="#f5f2f8" font-size="62" font-weight="700" letter-spacing="-2">FoodChain</text>
+    <text x="66" y="714" fill="#b9b2c6" font-family="Consolas, 'Courier New', monospace" font-size="18">Flutter food delivery · Firestore catalogue · Replace with a real screenshot</text>
+  </g>
+</svg>

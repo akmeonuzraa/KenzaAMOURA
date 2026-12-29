@@ -307,6 +307,95 @@ export const projects: Project[] = [
     stack: ["Python 3.12", "YOLO11m", "ByteTrack", "Qwen2.5-VL-3B-Instruct", "Streamlit", "OpenCV", "PyTorch", "Pydantic", "Typer"],
   },
   {
+    id: "gallery-meteo",
+    title: "Gallery-Météo",
+    category: loc("Web · Frontend · Weather API", "Web · Frontend · API météo"),
+    summary: loc(
+      "City photo gallery with real-time weather: search a city, browse its pictures and see the live forecast from OpenWeatherMap. Responsive, deployed on Vercel.",
+      "Galerie de photos de villes avec météo en temps réel : cherchez une ville, parcourez ses images et consultez la prévision live d'OpenWeatherMap. Responsive, déployée sur Vercel.",
+    ),
+    cover: "/covers/cover-gallery-meteo.svg",
+    tags: ["React", "JavaScript", "OpenWeatherMap", "Unsplash"],
+    links: { repo: "https://github.com/akmeonuzraa/Gallery-M-t-o", demo: "https://gallery-m-t-o.vercel.app" },
+    context: loc(
+      "A personal web project combining city photography with live weather data: “Your Window to the World's Cities”.",
+      "Un projet web personnel mêlant photographie de villes et météo en temps réel : « Your Window to the World's Cities ».",
+    ),
+    built: locList(
+      [
+        "City photo gallery with detailed descriptions, discovered by searching for a city name.",
+        "Real-time weather fetched from the OpenWeatherMap API, city images served by Unsplash.",
+        "Responsive layout for desktop, tablet and mobile, deployed as a static build on Vercel.",
+      ],
+      [
+        "Galerie de photos de villes avec descriptions détaillées, trouvées en tapant le nom d'une ville.",
+        "Météo en temps réel récupérée via l'API OpenWeatherMap, images de villes servies par Unsplash.",
+        "Mise en page responsive pour desktop, tablette et mobile, déployée en build statique sur Vercel.",
+      ],
+    ),
+    stack: ["React", "JavaScript", "OpenWeatherMap API", "Unsplash API", "CSS", "Vercel"],
+  },
+  {
+    id: "habit-tracker",
+    title: "Habit Tracker",
+    category: loc("Web · Frontend · Analytics", "Web · Frontend · Analytique"),
+    summary: loc(
+      "Monochrome habit-tracking app: a monthly check-in grid that turns into a daily progress chart, an overall completion ring and a top-habits ranking — everything saved in the browser.",
+      "Application de suivi d'habitudes en noir et blanc : une grille de pointage mensuelle qui se transforme en graphique de progression, un anneau de complétion et un classement des meilleures habitudes — tout enregistré dans le navigateur.",
+    ),
+    cover: "/covers/cover-habit-tracker.svg",
+    tags: ["React", "TypeScript", "Vite", "Tailwind CSS"],
+    links: { repo: "https://github.com/akmeonuzraa/Habit-Tracker", demo: "https://habit-tracker-five-gray.vercel.app" },
+    context: loc(
+      "A personal app built around a strict black-and-white design system: no sign-up, no server — your data lives in the browser and saves the moment you change it.",
+      "Une application personnelle construite autour d'un système de design strictement noir et blanc : sans compte ni serveur — vos données vivent dans le navigateur et s'enregistrent dès la modification.",
+    ),
+    built: locList(
+      [
+        "Monthly tracker grid grouped by week with one-click check-ins, today's column highlighted and a pinned habit column on mobile.",
+        "Analytics row: live daily-progress bar chart, overall completion donut and a ranking of habits by completion rate.",
+        "Instant local-storage persistence with a saving/saved indicator, and a monochrome hierarchy built on contrast and weight.",
+      ],
+      [
+        "Grille de pointage mensuelle groupée par semaine avec validation en un clic, colonne du jour mise en avant et colonne des habitudes épinglée sur mobile.",
+        "Ligne d'analyse : graphique à barres de progression journalière, anneau de complétion global et classement des habitudes par taux de complétion.",
+        "Persistance instantanée dans le stockage local avec indicateur de sauvegarde, et hiérarchie monochrome fondée sur le contraste et le poids.",
+      ],
+    ),
+    stack: ["React 19", "TypeScript", "Vite 6", "Tailwind CSS 4", "lucide-react", "Motion"],
+  },
+  {
+    id: "food-chain",
+    title: "FoodChain",
+    category: loc("Mobile · Flutter (academic project)", "Mobile · Flutter (projet académique)"),
+    summary: loc(
+      "Food-delivery e-commerce app in Flutter: a product catalogue streamed from Firestore, a cart with quantities and automatic totals, and order history — with fluid Material 3 animations.",
+      "Application mobile e-commerce de livraison de repas en Flutter : un catalogue diffusé en direct depuis Firestore, un panier avec quantités et totaux automatiques, et l'historique des commandes — avec des animations Material 3 fluides.",
+    ),
+    cover: "/covers/cover-foodchain.svg",
+    tags: ["Flutter", "Dart", "Firebase", "Provider"],
+    links: { repo: "https://github.com/akmeonuzraa/FoodChain" },
+    context: loc(
+      "Academic project for the Mobile Technologies module: an e-commerce food-delivery app using dynamic Firebase data instead of static lists, with collaborative Git workflow.",
+      "Projet académique du module Technologies Mobiles : une application e-commerce de livraison de repas avec des données Firebase dynamiques au lieu de listes statiques, et un travail collaboratif sur Git.",
+    ),
+    built: locList(
+      [
+        "Product catalogue streamed in real time from Cloud Firestore, filtered by category and restaurant.",
+        "Cart managed with Provider: add/remove items, quantity updates, automatic totals, persistence and swipe-to-delete.",
+        "Screens for home, cart, order history and profile, wired with StreamBuilder and Consumer for live data.",
+        "Material 3 UI with advanced widgets: Hero, AnimatedContainer, SlideTransition, FadeTransition and AnimatedSwitcher; Flutter tests and release builds (APK / app bundle).",
+      ],
+      [
+        "Catalogue de produits diffusé en temps réel depuis Cloud Firestore, filtré par catégorie et restaurant.",
+        "Panier géré avec Provider : ajout/suppression d'articles, modification des quantités, totaux automatiques, persistance et suppression par glissement.",
+        "Écrans d'accueil, de panier, d'historique de commandes et de profil, reliés avec StreamBuilder et Consumer pour des données en direct.",
+        "Interface Material 3 avec widgets avancés : Hero, AnimatedContainer, SlideTransition, FadeTransition et AnimatedSwitcher ; tests Flutter et builds de production (APK / app bundle).",
+      ],
+    ),
+    stack: ["Flutter", "Dart", "Firebase", "Cloud Firestore", "Provider", "Material Design 3"],
+  },
+  {
     id: "okser",
     title: "OKSER Maroc Website",
     category: loc("Web · Frontend", "Web · Frontend"),
@@ -338,11 +427,7 @@ export const projects: Project[] = [
 ];
 
 /** Smaller repos shown as a compact row under the project grid. */
-export const otherRepos: { name: string; language: string }[] = [
-  { name: "FoodChain", language: "Dart" },
-  { name: "Habit-Tracker", language: "TypeScript" },
-  { name: "Gallery-Météo", language: "JavaScript" },
-];
+export const otherRepos: { name: string; language: string }[] = [];
 
 /* ------------------------------------------------------------------ */
 /*  05 -- Skills                                                        */
