@@ -2,6 +2,7 @@ import { lazy, Suspense, useEffect, useRef, useState } from "react";
 import { motion, useReducedMotion, useScroll, useTransform } from "framer-motion";
 import { profile, socials } from "../lib/content";
 import { useI18n } from "../lib/i18n";
+import LineReveal from "./LineReveal";
 import {
   ArrowDown,
   ClockIcon,
@@ -14,6 +15,8 @@ import {
 } from "./Icons";
 
 const ParticleField = lazy(() => import("./ParticleField"));
+
+const EASE: [number, number, number, number] = [0.22, 1, 0.36, 1];
 
 function formatTime(timeZone: string, locale: string): string {
   try {
@@ -93,6 +96,17 @@ export default function Hero() {
 
   const newTab = ` (${t.projects.opensNewTab})`;
 
+  // Staged load-in for everything above the fold: each block rises into place
+  // a beat after the previous one. Flattened entirely for reduced motion.
+  const rise = (delay: number) =>
+    reduce
+      ? {}
+      : {
+          initial: { opacity: 0, y: 14 },
+          animate: { opacity: 1, y: 0 },
+          transition: { duration: 0.75, delay, ease: EASE },
+        };
+
   return (
     <section
       ref={rootRef}
@@ -117,26 +131,41 @@ export default function Hero() {
       <div className="relative mx-auto grid w-full max-w-6xl items-center gap-10 px-5 sm:px-8 lg:grid-cols-[1.08fr_0.92fr] lg:gap-8">
         {/* Copy */}
         <div className="relative z-10">
-          <p className="inline-flex items-center gap-2.5 rounded-full border border-line bg-panel px-3.5 py-1.5 font-mono text-[11px] tracking-wide text-ink-soft">
+          <motion.p
+            {...rise(0.05)}
+            className="inline-flex items-center gap-2.5 rounded-full border border-line bg-panel px-3.5 py-1.5 font-mono text-[11px] tracking-wide text-ink-soft"
+          >
             <span className="pulse-dot" aria-hidden="true" />
             {pick(profile.availability)}
-          </p>
+          </motion.p>
 
           <h1
             id="hero-title"
             className="mt-5 text-[clamp(3rem,9.5vw,6.2rem)] font-semibold leading-[0.88] tracking-[-0.05em]"
           >
-            <span className="block font-light text-ink">{profile.firstName}</span>
-            <span className="text-gradient block pb-1 font-extrabold">{profile.lastName}</span>
+            <span className="block font-light text-ink">
+              <LineReveal text={profile.firstName} delay={0.14} />
+            </span>
+            <span className="block pb-1 font-extrabold">
+              <LineReveal text={profile.lastName} lineClassName="text-gradient" delay={0.24} />
+            </span>
           </h1>
 
-          <p className="mt-6 font-mono text-[11px] font-medium uppercase tracking-[0.2em] text-accent-ink sm:text-xs">
+          <motion.p
+            {...rise(0.32)}
+            className="mt-6 font-mono text-[11px] font-medium uppercase tracking-[0.2em] text-accent-ink sm:text-xs"
+          >
             {pick(profile.role)}
-          </p>
+          </motion.p>
 
-          <p className="mt-4 max-w-xl text-lg leading-snug text-ink-soft sm:text-xl">{pick(profile.tagline)}</p>
+          <motion.p {...rise(0.38)} className="mt-4 max-w-xl text-lg leading-snug text-ink-soft sm:text-xl">
+            {pick(profile.tagline)}
+          </motion.p>
 
-          <div className="mt-6 flex flex-wrap items-center gap-x-5 gap-y-2 font-mono text-[11px] text-muted">
+          <motion.div
+            {...rise(0.46)}
+            className="mt-6 flex flex-wrap items-center gap-x-5 gap-y-2 font-mono text-[11px] text-muted"
+          >
             <span className="inline-flex items-center gap-1.5">
               <MapPinIcon className="h-3.5 w-3.5 shrink-0" />
               {pick(profile.location)}
@@ -148,9 +177,9 @@ export default function Hero() {
                 <time>{time}</time> {profile.timezone}
               </span>
             </span>
-          </div>
+          </motion.div>
 
-          <div className="mt-8 flex flex-wrap items-center gap-3">
+          <motion.div {...rise(0.54)} className="mt-8 flex flex-wrap items-center gap-3">
             <a href="#contact" className="btn btn-primary">
               {t.hero.contact}
               <ArrowDown className="h-4 w-4" />
@@ -163,9 +192,9 @@ export default function Hero() {
               <GitHubIcon className="h-4 w-4" />
               {t.hero.github}
             </a>
-          </div>
+          </motion.div>
 
-          <ul className="mt-8 flex items-center gap-2.5" aria-label={t.hero.socials}>
+          <motion.ul {...rise(0.62)} className="mt-8 flex items-center gap-2.5" aria-label={t.hero.socials}>
             <li>
               <a href={socials.linkedin} target="_blank" rel="noopener noreferrer" className="icon-btn" aria-label={`LinkedIn${newTab}`}>
                 <LinkedInIcon className="h-4 w-4" />
@@ -186,11 +215,16 @@ export default function Hero() {
                 <MailIcon className="h-4 w-4" />
               </a>
             </li>
-          </ul>
+          </motion.ul>
         </div>
 
         {/* Portrait + 3D field */}
-        <div className="relative mx-auto w-full max-w-[420px] lg:max-w-none">
+        <motion.div
+          initial={reduce ? false : { opacity: 0, y: 24, scale: 0.95 }}
+          animate={{ opacity: 1, y: 0, scale: 1 }}
+          transition={{ duration: 0.9, delay: reduce ? 0 : 0.18, ease: EASE }}
+          className="relative mx-auto w-full max-w-[420px] lg:max-w-none"
+        >
           <div
             aria-hidden="true"
             className="pointer-events-none absolute left-1/2 top-1/2 h-[130%] w-[130%] -translate-x-1/2 -translate-y-1/2 sm:h-[122%] sm:w-[132%]"
@@ -236,7 +270,7 @@ export default function Hero() {
               {profile.timezone} · Casablanca
             </div>
           </div>
-        </div>
+        </motion.div>
       </div>
       </motion.div>
     </section>

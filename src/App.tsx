@@ -12,6 +12,7 @@ import Nav, { type Theme } from "./components/Nav";
 // import PositionFocus from "./components/PositionFocus";
 import Projects from "./components/Projects";
 // import Skills from "./components/Skills";
+import SectionRail from "./components/SectionRail";
 // import WhatIDo from "./components/WhatIDo";
 import { useI18n } from "./lib/i18n";
 import { useSmoothScroll } from "./lib/smoothScroll";
@@ -78,6 +79,7 @@ export default function App() {
       </a>
 
       <Nav theme={theme} onToggleTheme={toggleTheme} />
+      <SectionRail />
 
       <main id="main" tabIndex={-1} className="outline-none">
         <Hero />

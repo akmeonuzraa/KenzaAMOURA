@@ -1,3 +1,4 @@
+import { motion, useReducedMotion, type MotionProps } from "framer-motion";
 import { moments, quickFacts } from "../lib/content";
 import { useI18n } from "../lib/i18n";
 import MarqueeScroller from "./MarqueeScroller";
@@ -7,8 +8,11 @@ import ZoomImage from "./ZoomImage";
 
 type FactKey = "location" | "languages" | "interests" | "activities" | "aka";
 
+const EASE: [number, number, number, number] = [0.22, 1, 0.36, 1];
+
 export default function About() {
   const { t, pick } = useI18n();
+  const reduce = useReducedMotion();
 
   return (
     <Section id="about" index="04" eyebrow={t.about.eyebrow} title={t.about.title} intro={t.about.intro}>
@@ -95,24 +99,36 @@ export default function About() {
         >
           {[0, 1].map((half) => (
             <ul key={half} className="flex shrink-0 gap-3 pr-3" aria-hidden={half === 1 || undefined}>
-              {moments.map((moment) => (
-                <li key={moment.src} className="shrink-0">
-                  <figure className="w-20 sm:w-24">
-                    <ZoomImage
-                      src={moment.src}
-                      alt={pick(moment.caption)}
-                      caption={pick(moment.caption)}
-                      width={192}
-                      height={192}
-                      zoom={false}
-                      className="relative aspect-square w-full cursor-default select-none rounded-lg border border-line object-cover [-webkit-user-drag:none]"
-                    />
-                    <figcaption className="mt-1.5 font-mono text-[9px] uppercase leading-snug tracking-[0.12em] text-muted">
-                      {pick(moment.caption)}
-                    </figcaption>
-                  </figure>
-                </li>
-              ))}
+              {moments.map((moment, index) => {
+                const enterProps: MotionProps = reduce
+                  ? {}
+                  : {
+                      initial: { opacity: 0, scale: 0.9, clipPath: "inset(8% 8% 8% 8% round 8px)" },
+                      whileInView: { opacity: 1, scale: 1, clipPath: "inset(0% 0% 0% 0% round 8px)" },
+                      viewport: { once: true, amount: 0.5 },
+                      transition: { duration: 0.7, delay: Math.min(index * 0.07, 0.42), ease: EASE },
+                    };
+                return (
+                  <li key={moment.src} className="shrink-0">
+                    <motion.figure className="group w-20 sm:w-24" {...enterProps}>
+                      <div className="overflow-hidden rounded-lg">
+                        <ZoomImage
+                          src={moment.src}
+                          alt={pick(moment.caption)}
+                          caption={pick(moment.caption)}
+                          width={192}
+                          height={192}
+                          zoom={false}
+                          className="relative aspect-square w-full cursor-default select-none rounded-lg border border-line object-cover transition-transform duration-500 ease-out group-hover:scale-[1.07] [-webkit-user-drag:none]"
+                        />
+                      </div>
+                      <figcaption className="mt-1.5 font-mono text-[9px] uppercase leading-snug tracking-[0.12em] text-muted transition-colors duration-300 group-hover:text-ink">
+                        {pick(moment.caption)}
+                      </figcaption>
+                    </motion.figure>
+                  </li>
+                );
+              })}
             </ul>
           ))}
         </MarqueeScroller>

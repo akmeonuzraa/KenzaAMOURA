@@ -558,6 +558,9 @@ html.lenis body {
   perspective: 1400px;
   perspective-origin: 50% 0%;
   padding-block: clamp(3rem, 5vw, 4.5rem);
+  /* The page edge casts a shadow upward onto the page behind it, so the
+     incoming section reads as a layer sliding over the previous one. */
+  box-shadow: 0 -26px 50px -30px rgba(0, 0, 0, 0.72);
 }
 
 .page-panel {
