@@ -3,6 +3,7 @@ import { motion, useReducedMotion, useScroll, useTransform } from "framer-motion
 import { cn } from "../lib/utils";
 import LineReveal from "./LineReveal";
 import Reveal from "./Reveal";
+import WordReveal from "./WordReveal";
 
 interface SectionProps {
   id: string;
@@ -62,9 +63,15 @@ export default function Section({ id, index, eyebrow, title, intro, children, cl
           </h2>
 
           {intro ? (
-            <Reveal delay={0.3} y={16}>
-              <p className="mt-4 max-w-2xl text-base leading-relaxed text-muted sm:text-[1.05rem]">{intro}</p>
-            </Reveal>
+            typeof intro === "string" ? (
+              <p className="mt-4 max-w-2xl text-base leading-relaxed text-muted sm:text-[1.05rem]">
+                <WordReveal text={intro} delay={0.26} />
+              </p>
+            ) : (
+              <Reveal delay={0.3} y={16}>
+                <p className="mt-4 max-w-2xl text-base leading-relaxed text-muted sm:text-[1.05rem]">{intro}</p>
+              </Reveal>
+            )
           ) : null}
 
           <Reveal className="mt-5 sm:mt-7" delay={0.32} y={16}>

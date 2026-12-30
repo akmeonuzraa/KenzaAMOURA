@@ -1,4 +1,5 @@
-import { useEffect, useMemo, useRef } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
+import { useInView, useReducedMotion } from "framer-motion";
 import { socials } from "../lib/content";
 import {
   GITHUB_USERNAME,
@@ -39,15 +40,53 @@ function groupByWeeks(days: ContributionDay[]): Cell[][] {
 }
 
 function StatTile({ label, value, accent = false }: { label: string; value: string; accent?: boolean }) {
+  const { locale } = useI18n();
+  const reduce = useReducedMotion();
+  const ref = useRef<HTMLParagraphElement>(null);
+  const inView = useInView(ref, { once: true, amount: 0.6 });
+  const format = useMemo(() => (n: number) => n.toLocaleString(locale), [locale]);
+
+  // Digits only — "1 234" / "1,234" both parse; "--" stays static.
+  const digits = value.replace(/\D/g, "");
+  const target = digits ? Number(digits) : null;
+  const [display, setDisplay] = useState(value);
+  const [counting, setCounting] = useState(false);
+
+  // Count up from zero the first time the tile scrolls into view, then snap
+  // to the original string so the final separators always match exactly.
+  useEffect(() => {
+    if (!inView || reduce || target === null || target < 1) return;
+    let frame = 0;
+    const start = performance.now();
+    setCounting(true);
+    setDisplay(format(0));
+    const tick = (now: number) => {
+      const progress = Math.min(1, (now - start) / 1100);
+      const eased = 1 - Math.pow(1 - progress, 3);
+      setDisplay(format(Math.round(eased * target)));
+      if (progress < 1) {
+        frame = window.requestAnimationFrame(tick);
+      } else {
+        setDisplay(value);
+        setCounting(false);
+      }
+    };
+    frame = window.requestAnimationFrame(tick);
+    return () => window.cancelAnimationFrame(frame);
+  }, [inView, reduce, target, format, value]);
+
   return (
     <div className="glass rounded-2xl p-3">
       <p
+        ref={ref}
         className={cn(
           "text-lg font-semibold leading-none tracking-[-0.03em] tabular-nums sm:text-xl",
           accent ? "text-accent-ink" : "text-ink",
         )}
       >
-        {value}
+        {/* While counting, assistive tech gets the final value up front. */}
+        <span aria-hidden={counting || undefined}>{display}</span>
+        {counting ? <span className="sr-only">{value}</span> : null}
       </p>
       <p className="mt-1.5 font-mono text-[8.5px] uppercase leading-relaxed tracking-[0.16em] text-muted">{label}</p>
     </div>

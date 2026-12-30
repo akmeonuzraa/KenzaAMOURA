@@ -686,8 +686,13 @@ html.lenis body {
   cursor: text !important;
 }
 
-/* Desktop nav links: underline draws in from the left on hover */
-.nav-link::after {
+/* Links: underline draws in from the left on hover (desktop nav, back-to-top) */
+.link-draw {
+  position: relative;
+}
+
+.nav-link::after,
+.link-draw::after {
   content: "";
   position: absolute;
   left: 0.6rem;
@@ -702,7 +707,9 @@ html.lenis body {
 }
 
 .nav-link:hover::after,
-.nav-link:focus-visible::after {
+.nav-link:focus-visible::after,
+.link-draw:hover::after,
+.link-draw:focus-visible::after {
   transform: scaleX(1);
 }
 
@@ -723,7 +730,8 @@ html.lenis body {
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .nav-link::after {
+  .nav-link::after,
+  .link-draw::after {
     transition: none;
   }
 }

@@ -121,10 +121,10 @@ export default function ProjectModal({ project, onClose }: ProjectModalProps) {
             aria-modal="true"
             aria-labelledby="project-modal-title"
             tabIndex={-1}
-            initial={reduce ? false : { opacity: 0, y: 28, scale: 0.98 }}
-            animate={{ opacity: 1, y: 0, scale: 1 }}
-            exit={reduce ? { opacity: 0 } : { opacity: 0, y: 18, scale: 0.98 }}
-            transition={{ duration: 0.3, ease: [0.22, 1, 0.36, 1] }}
+            initial={reduce ? false : { opacity: 0, y: 28, scale: 0.96, filter: "blur(10px)" }}
+            animate={{ opacity: 1, y: 0, scale: 1, filter: "blur(0px)" }}
+            exit={reduce ? { opacity: 0 } : { opacity: 0, y: 18, scale: 0.98, filter: "blur(6px)" }}
+            transition={{ duration: 0.34, ease: [0.22, 1, 0.36, 1] }}
             className="glass-strong thin-scroll relative z-10 max-h-[92dvh] w-full max-w-2xl overflow-y-auto rounded-t-3xl border border-line shadow-2xl outline-none sm:max-h-[88dvh] sm:rounded-3xl"
           >
             <div className="relative aspect-[16/9] overflow-hidden border-b border-line bg-bg-soft">
@@ -164,13 +164,16 @@ export default function ProjectModal({ project, onClose }: ProjectModalProps) {
                 <div className="mt-7">
                   <h3 className="eyebrow text-accent-ink">{t.projects.screenshots}</h3>
                   <div className="mt-3 columns-1 gap-3 sm:columns-2 [&>*]:mb-3 [&>*]:break-inside-avoid">
-                    {project.screenshots.map((shot) => (
-                      <a
+                    {project.screenshots.map((shot, index) => (
+                      <motion.a
                         key={shot.src}
                         href={shot.src}
                         target="_blank"
                         rel="noopener noreferrer"
                         aria-label={`${pick(shot.alt)} (${t.projects.opensNewTab})`}
+                        initial={reduce ? false : { opacity: 0, y: 16 }}
+                        animate={{ opacity: 1, y: 0 }}
+                        transition={{ duration: 0.5, delay: 0.16 + index * 0.07, ease: [0.22, 1, 0.36, 1] }}
                         className="group block overflow-hidden rounded-xl border border-line bg-bg-soft transition-colors hover:border-accent focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent-ink"
                       >
                         <img
@@ -180,7 +183,7 @@ export default function ProjectModal({ project, onClose }: ProjectModalProps) {
                           decoding="async"
                           className="h-auto w-full transition-transform duration-500 ease-out group-hover:scale-[1.02]"
                         />
-                      </a>
+                      </motion.a>
                     ))}
                   </div>
                 </div>
