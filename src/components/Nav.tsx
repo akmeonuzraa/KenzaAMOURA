@@ -115,7 +115,7 @@ export default function Nav({ theme, onToggleTheme }: NavProps) {
                     href={section.href}
                     aria-current={isActive ? "location" : undefined}
                     className={cn(
-                      "relative rounded-full px-2.5 py-2 text-[13px] font-medium transition-colors xl:px-3",
+                      "nav-link relative rounded-full px-2.5 py-2 text-[13px] font-medium transition-colors xl:px-3",
                       isActive ? "text-ink" : "text-muted hover:text-ink",
                     )}
                   >

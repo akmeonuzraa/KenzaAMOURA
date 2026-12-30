@@ -2,6 +2,7 @@ import { lazy, Suspense, useEffect, useState } from "react";
 import About from "./components/About";
 // import Connect from "./components/Connect";
 import Contact from "./components/Contact";
+import CustomCursor from "./components/CustomCursor";
 import Education from "./components/Education";
 import Experience from "./components/Experience";
 import Footer from "./components/Footer";
@@ -15,6 +16,7 @@ import Projects from "./components/Projects";
 import SectionRail from "./components/SectionRail";
 // import WhatIDo from "./components/WhatIDo";
 import { useI18n } from "./lib/i18n";
+import { usePointerFx } from "./lib/pointerFx";
 import { useSmoothScroll } from "./lib/smoothScroll";
 
 // The chat widget is not needed for first paint -- loaded once the page is idle.
@@ -32,6 +34,9 @@ export default function App() {
 
   // Inertial scrolling so section handoffs feel like pages, not a document.
   useSmoothScroll();
+
+  // Magnetic buttons + 3D card tilt for precise pointers.
+  usePointerFx();
 
   // Apply + persist theme (the inline script in index.html prevents a flash on load).
   useEffect(() => {
@@ -77,6 +82,8 @@ export default function App() {
       <a href="#main" className="skip-link">
         {t.skip}
       </a>
+
+      <CustomCursor />
 
       <Nav theme={theme} onToggleTheme={toggleTheme} />
       <SectionRail />

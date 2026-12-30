@@ -205,9 +205,19 @@
     line-height: 1.2;
     color: var(--ink-soft);
     white-space: nowrap;
+    transition:
+      border-color 0.25s ease,
+      color 0.25s ease;
+  }
+
+  .chip:hover {
+    border-color: color-mix(in srgb, var(--accent) 55%, var(--line));
+    color: var(--ink);
   }
 
   .btn {
+    position: relative;
+    overflow: hidden;
     display: inline-flex;
     align-items: center;
     justify-content: center;
@@ -225,6 +235,36 @@
       border-color 0.2s ease,
       color 0.2s ease,
       box-shadow 0.2s ease;
+  }
+
+  /* Shine sweep: a light band crosses the pill once per hover */
+  .btn::after,
+  .icon-btn::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(
+      115deg,
+      transparent 32%,
+      rgba(255, 255, 255, 0.26) 48%,
+      rgba(255, 255, 255, 0.07) 53%,
+      transparent 68%
+    );
+    transform: translateX(-130%);
+    pointer-events: none;
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .btn:hover::after,
+    .icon-btn:hover::after {
+      animation: shine-sweep 0.75s ease;
+    }
+  }
+
+  @keyframes shine-sweep {
+    to {
+      transform: translateX(130%);
+    }
   }
 
   .btn:active {
@@ -255,6 +295,8 @@
   }
 
   .icon-btn {
+    position: relative;
+    overflow: hidden;
     display: inline-flex;
     height: 2.05rem;
     width: 2.05rem;
@@ -267,7 +309,8 @@
     transition:
       border-color 0.2s ease,
       color 0.2s ease,
-      background-color 0.2s ease;
+      background-color 0.2s ease,
+      transform 0.2s ease;
   }
 
   .icon-btn:hover {
@@ -599,6 +642,90 @@ html.lenis body {
   background: linear-gradient(to bottom, var(--glow), transparent 78%);
   opacity: 0.6;
   pointer-events: none;
+}
+
+/* ------------------------------------------------------------------ */
+/*  Pointer micro-interactions (stage 3): custom cursor, nav underline  */
+/* ------------------------------------------------------------------ */
+
+/* Custom cursor: instant dot + lagging ring. The `has-custom-cursor`
+   class is only added by JS for fine pointers without reduced motion. */
+.cursor-dot,
+.cursor-ring {
+  position: fixed;
+  left: 0;
+  top: 0;
+  border-radius: 999px;
+  pointer-events: none;
+  will-change: transform;
+}
+
+.cursor-dot {
+  z-index: 10001;
+  width: 7px;
+  height: 7px;
+  background-color: var(--accent-strong);
+  transition: opacity 0.2s ease;
+}
+
+.cursor-ring {
+  z-index: 10000;
+  width: 34px;
+  height: 34px;
+  border: 1px solid color-mix(in srgb, var(--accent) 65%, transparent);
+  background-color: color-mix(in srgb, var(--accent) 7%, transparent);
+  transition: opacity 0.25s ease;
+}
+
+.has-custom-cursor,
+.has-custom-cursor * {
+  cursor: none !important;
+}
+
+.has-custom-cursor :where(input, textarea, [contenteditable="true"]) {
+  cursor: text !important;
+}
+
+/* Desktop nav links: underline draws in from the left on hover */
+.nav-link::after {
+  content: "";
+  position: absolute;
+  left: 0.6rem;
+  right: 0.6rem;
+  bottom: 0.1rem;
+  height: 1px;
+  background-color: currentColor;
+  opacity: 0.55;
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.nav-link:hover::after,
+.nav-link:focus-visible::after {
+  transform: scaleX(1);
+}
+
+.nav-link[aria-current="location"]::after {
+  content: none;
+}
+
+/* While the pointer drives these transforms directly, the CSS transform
+   transition is dropped so tracking stays crisp; removing the class
+   re-enables it for the eased return to rest. */
+.btn.is-magnetic,
+.icon-btn.is-magnetic {
+  transition-property: background-color, border-color, color, box-shadow;
+}
+
+.card-lift.is-tilting {
+  transition-property: border-color, background-color, box-shadow;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .nav-link::after {
+    transition: none;
+  }
 }
 
 /* ------------------------------------------------------------------ */
