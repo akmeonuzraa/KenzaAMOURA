@@ -595,15 +595,11 @@ html.lenis body {
   overflow: hidden;
 }
 
-/* A section is a page: it arrives with a slight 3D tilt that settles flat. */
+/* A section is content inside a page; pages themselves are switched by the
+   router's push transition. */
 .page-section {
   position: relative;
-  perspective: 1400px;
-  perspective-origin: 50% 0%;
   padding-block: clamp(3rem, 5vw, 4.5rem);
-  /* The page edge casts a shadow upward onto the page behind it, so the
-     incoming section reads as a layer sliding over the previous one. */
-  box-shadow: 0 -26px 50px -30px rgba(0, 0, 0, 0.72);
 }
 
 .page-panel {
@@ -611,37 +607,18 @@ html.lenis body {
   transform-origin: 50% 0%;
 }
 
-/* The handoff between two pages: an accent hairline with a glow spilling
-   into the incoming page — instead of the plain spacing of a normal site. */
-.page-handoff {
-  position: absolute;
-  top: 0;
-  left: 50%;
-  width: min(100% - 2.5rem, 76rem);
-  height: 1px;
-  transform: translateX(-50%);
-  background: linear-gradient(
-    90deg,
-    transparent,
-    var(--line-strong) 12%,
-    var(--accent) 50%,
-    var(--line-strong) 88%,
-    transparent
-  );
-  opacity: 0.45;
-  pointer-events: none;
+/* The page stage clips the incoming page as it swings in (no horizontal
+   scrollbar flash) and, while a push transition is playing, provides the
+   perspective that makes the tilt read as 3D. Kept off at rest so fixed
+   previews inside pages behave normally. */
+.page-stage {
+  position: relative;
+  overflow-x: clip;
 }
 
-.page-handoff::after {
-  content: "";
-  position: absolute;
-  top: 0;
-  left: 0;
-  width: 100%;
-  height: clamp(90px, 12vw, 170px);
-  background: linear-gradient(to bottom, var(--glow), transparent 78%);
-  opacity: 0.6;
-  pointer-events: none;
+.page-stage.is-transitioning {
+  perspective: 1400px;
+  perspective-origin: 50% 0%;
 }
 
 /* ------------------------------------------------------------------ */

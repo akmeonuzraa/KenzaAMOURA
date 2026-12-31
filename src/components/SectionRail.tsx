@@ -1,52 +1,29 @@
-import { useEffect, useState } from "react";
 import { motion, useScroll } from "framer-motion";
 import { useI18n } from "../lib/i18n";
+import { useRouter, type PagePath } from "../lib/router";
 import { cn } from "../lib/utils";
 
-interface RailItem {
-  id: string;
-  label: string;
-}
-
 /**
- * App-style section rail: fixed dots on the right edge showing which "page"
- * of the site is on screen, with a scroll-progress line behind them. Labels
- * fade in on hover; clicking a dot glides to that section (Lenis handles the
- * anchor scroll). Hidden on small screens where the nav menu takes over.
+ * App-style page rail: fixed dots on the right edge, one per page of the
+ * site. The active dot tracks the current route; labels fade in on hover;
+ * clicking a dot pushes to that page. A scroll-progress line behind the
+ * dots shows how far through the current page you are. Hidden on small
+ * screens where the nav menu takes over.
  */
 export default function SectionRail() {
   const { t } = useI18n();
-  const [items, setItems] = useState<RailItem[]>([]);
-  const [active, setActive] = useState("top");
+  const { path } = useRouter();
   const { scrollYProgress } = useScroll();
 
-  useEffect(() => {
-    const sections = Array.from(document.querySelectorAll<HTMLElement>("main section[id]"));
-    const readLabel = (section: HTMLElement): string => {
-      if (section.id === "top") return t.nav.home;
-      const eyebrow = section.querySelector(".eyebrow span:last-child");
-      const heading = document.getElementById(section.getAttribute("aria-labelledby") ?? "");
-      return (eyebrow?.textContent || heading?.textContent || section.id).trim();
-    };
-
-    setItems(sections.map((section) => ({ id: section.id, label: readLabel(section) })));
-    if (sections.length === 0) return;
-
-    // The section crossing the middle of the viewport is the active "page".
-    const observer = new IntersectionObserver(
-      (entries) => {
-        for (const entry of entries) {
-          if (entry.isIntersecting) setActive(entry.target.id);
-        }
-      },
-      { rootMargin: "-45% 0px -45% 0px" },
-    );
-    sections.forEach((section) => observer.observe(section));
-    return () => observer.disconnect();
-    // Labels only depend on the rendered locale; re-read when it changes.
-  }, [t]);
-
-  if (items.length < 2) return null;
+  const pages: { path: PagePath; label: string }[] = [
+    { path: "/", label: t.nav.home },
+    { path: "/experience", label: t.experience.eyebrow },
+    { path: "/projects", label: t.projects.eyebrow },
+    { path: "/education", label: t.education.eyebrow },
+    { path: "/about", label: t.about.eyebrow },
+    { path: "/github", label: t.github.eyebrow },
+    { path: "/contact", label: t.contact.eyebrow },
+  ];
 
   return (
     <nav
@@ -61,12 +38,12 @@ export default function SectionRail() {
         style={{ scaleY: scrollYProgress }}
       />
 
-      {items.map((item) => {
-        const isActive = item.id === active;
+      {pages.map((page) => {
+        const isActive = page.path === path;
         return (
           <a
-            key={item.id}
-            href={`#${item.id}`}
+            key={page.path}
+            href={page.path}
             aria-current={isActive ? "true" : undefined}
             className="group relative flex items-center"
           >
@@ -80,7 +57,7 @@ export default function SectionRail() {
                 isActive && "text-accent-ink",
               )}
             >
-              {item.label}
+              {page.label}
             </span>
             <span
               aria-hidden="true"
@@ -91,7 +68,7 @@ export default function SectionRail() {
                   : "h-1.5 w-1.5 bg-line-strong group-hover:bg-ink-soft",
               )}
             />
-            <span className="sr-only">{item.label}</span>
+            <span className="sr-only">{page.label}</span>
           </a>
         );
       })}

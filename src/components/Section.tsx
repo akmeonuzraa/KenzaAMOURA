@@ -17,11 +17,11 @@ interface SectionProps {
 }
 
 /**
- * Shared section shell — treated as a *page* rather than a block of content:
- * - it flows in on scroll (slight 3D tilt that settles to flat),
- * - it lifts off, scales back and dims as the next page arrives over it,
- * - the top edge is a handoff line with a glow spill instead of plain spacing,
- * - the heading rises line by line from behind masks.
+ * Shared section shell — content of a page (pages themselves are switched
+ * by the router's push transition):
+ * - it drifts up slightly as it scrolls into view (subtle parallax),
+ * - the heading rises line by line from behind masks,
+ * - the intro rises word by word, content fades in staggered.
  * Automatically flattened for visitors who prefer reduced motion.
  */
 export default function Section({ id, index, eyebrow, title, intro, children, className }: SectionProps) {
@@ -30,22 +30,11 @@ export default function Section({ id, index, eyebrow, title, intro, children, cl
 
   // 0 → the section enters from below the fold, 1 → its top reaches mid-screen.
   const { scrollYProgress: enter } = useScroll({ target: ref, offset: ["start end", "start center"] });
-  // 0 → the section's bottom is at the viewport bottom (fully read),
-  // 1 → its bottom has left the top of the screen (fully gone).
-  const { scrollYProgress: exit } = useScroll({ target: ref, offset: ["end end", "end start"] });
-
-  const rotateX = useTransform(enter, [0, 1], [4.5, 0]);
-  const y = useTransform<number, number>([enter, exit], ([inP, outP]) => 56 * (1 - inP) - 36 * outP);
-  const scale = useTransform<number, number>([enter, exit], ([inP, outP]) => (0.982 + 0.018 * inP) * (1 - 0.02 * outP));
-  const opacity = useTransform(exit, [0, 1], [1, 0.55]);
+  const y = useTransform(enter, [0, 1], [40, 0]);
 
   return (
     <section ref={ref} id={id} aria-labelledby={`${id}-title`} className={cn("page-section relative", className)}>
-      <span className="page-handoff" aria-hidden="true" />
-      <motion.div
-        className="page-panel"
-        style={reduce ? undefined : { rotateX, y, scale, opacity, transformOrigin: "50% 0%" }}
-      >
+      <motion.div className="page-panel" style={reduce ? undefined : { y }}>
         <div className="mx-auto w-full max-w-6xl px-5 sm:px-8">
           <Reveal>
             <p className="eyebrow flex items-center gap-3 text-accent-ink">

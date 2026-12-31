@@ -1,4 +1,5 @@
 import { lazy, Suspense, useEffect, useState } from "react";
+import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
 import About from "./components/About";
 // import Connect from "./components/Connect";
 import Contact from "./components/Contact";
@@ -16,8 +17,10 @@ import Projects from "./components/Projects";
 import SectionRail from "./components/SectionRail";
 // import WhatIDo from "./components/WhatIDo";
 import { useI18n } from "./lib/i18n";
+import { RouterProvider, useRouter, type PagePath } from "./lib/router";
 import { usePointerFx } from "./lib/pointerFx";
 import { useSmoothScroll } from "./lib/smoothScroll";
+import { cn } from "./lib/utils";
 
 // The chat widget is not needed for first paint -- loaded once the page is idle.
 const ChatWidget = lazy(() => import("./components/ChatWidget"));
@@ -27,12 +30,77 @@ function readInitialTheme(): Theme {
   return document.documentElement.dataset.theme === "light" ? "light" : "dark";
 }
 
-export default function App() {
+/** The content of each page — exactly one is mounted at a time. */
+function PageBody({ path }: { path: PagePath }) {
+  switch (path) {
+    case "/experience":
+      return <Experience />;
+    case "/projects":
+      return <Projects />;
+    case "/education":
+      return <Education />;
+    case "/about":
+      return <About />;
+    case "/github":
+      return <GitHubSection />;
+    case "/contact":
+      return <Contact />;
+    default:
+      return (
+        <>
+          <Hero />
+          <Marquee />
+        </>
+      );
+  }
+}
+
+/**
+ * The page stage: holds the current page and plays the app-style push
+ * transition between pages — the outgoing page slides away with a 3D tilt,
+ * the incoming one swings in from the side. Each page owns its own scroll;
+ * navigation resets it (restoring where you were when you come back).
+ */
+function Pages() {
+  const { path, dir, transitioning, onExitComplete, onEnterComplete } = useRouter();
+  const reduce = useReducedMotion();
+
+  return (
+    <div className={cn("page-stage", transitioning && "is-transitioning")}>
+      <AnimatePresence mode="wait" initial={false} onExitComplete={onExitComplete}>
+        <motion.div
+          key={path}
+          className="page-root min-h-dvh"
+          initial={reduce ? { opacity: 0 } : { opacity: 0, x: dir * 110, rotateY: dir * 8, scale: 0.985 }}
+          animate={{ opacity: 1, x: 0, rotateY: 0, scale: 1 }}
+          exit={
+            reduce
+              ? { opacity: 0, transition: { duration: 0.15 } }
+              : {
+                  opacity: 0,
+                  x: dir * -90,
+                  rotateY: dir * -6,
+                  scale: 0.99,
+                  transition: { duration: 0.25, ease: [0.4, 0, 1, 1] },
+                }
+          }
+          transition={{ duration: reduce ? 0.2 : 0.45, ease: [0.22, 1, 0.36, 1] }}
+          onAnimationComplete={() => onEnterComplete(path)}
+        >
+          <PageBody path={path} />
+          <Footer />
+        </motion.div>
+      </AnimatePresence>
+    </div>
+  );
+}
+
+function AppInner() {
   const { t } = useI18n();
   const [theme, setTheme] = useState<Theme>(readInitialTheme);
   const [chatReady, setChatReady] = useState(false);
 
-  // Inertial scrolling so section handoffs feel like pages, not a document.
+  // Inertial scrolling inside the current page.
   useSmoothScroll();
 
   // Magnetic buttons + 3D card tilt for precise pointers.
@@ -89,21 +157,8 @@ export default function App() {
       <SectionRail />
 
       <main id="main" tabIndex={-1} className="outline-none">
-        <Hero />
-        <Marquee />
-        {/* <WhatIDo /> */}
-        {/* <PositionFocus /> */}
-        <Experience />
-        <Projects />
-        {/* <Skills /> */}
-        <Education />
-        <About />
-        <GitHubSection />
-        {/* <Connect /> */}
-        <Contact />
+        <Pages />
       </main>
-
-      <Footer />
 
       {chatReady ? (
         <Suspense fallback={null}>
@@ -111,5 +166,13 @@ export default function App() {
         </Suspense>
       ) : null}
     </div>
+  );
+}
+
+export default function App() {
+  return (
+    <RouterProvider>
+      <AppInner />
+    </RouterProvider>
   );
 }

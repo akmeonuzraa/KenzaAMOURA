@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from "react";
-import { navSections, type NavSectionId } from "../lib/content";
+import { navSections } from "../lib/content";
 import { useI18n } from "../lib/i18n";
+import { useRouter } from "../lib/router";
 import { cn } from "../lib/utils";
 import { CloseIcon, MenuIcon, MoonIcon, SunIcon } from "./Icons";
 
@@ -13,15 +14,15 @@ interface NavProps {
 
 export default function Nav({ theme, onToggleTheme }: NavProps) {
   const { t, lang, setLang, languages } = useI18n();
+  const { path } = useRouter();
   const [scrolled, setScrolled] = useState(false);
   const [progress, setProgress] = useState(0);
-  const [active, setActive] = useState<NavSectionId | null>(null);
   const [menuOpen, setMenuOpen] = useState(false);
 
   const menuButtonRef = useRef<HTMLButtonElement>(null);
   const mobilePanelRef = useRef<HTMLDivElement>(null);
 
-  // Scroll progress + active section (rAF-throttled, passive listener)
+  // Reading progress of the current page (rAF-throttled, passive listener)
   useEffect(() => {
     let raf = 0;
 
@@ -31,15 +32,6 @@ export default function Nav({ theme, onToggleTheme }: NavProps) {
       const max = document.documentElement.scrollHeight - window.innerHeight;
       setScrolled(y > 12);
       setProgress(max > 0 ? Math.min(1, Math.max(0, y / max)) : 0);
-
-      let current: NavSectionId | null = null;
-      for (const section of navSections) {
-        const el = document.getElementById(section.id);
-        if (!el) continue;
-        const top = el.getBoundingClientRect().top + y;
-        if (top <= y + window.innerHeight * 0.35) current = section.id;
-      }
-      setActive((previous) => (previous === current ? previous : current));
     };
 
     const onScroll = () => {
@@ -108,7 +100,7 @@ export default function Nav({ theme, onToggleTheme }: NavProps) {
         <nav aria-label={t.nav.primary} className="ml-auto hidden lg:block">
           <ul className="flex items-center gap-0.5">
             {navSections.map((section) => {
-              const isActive = active === section.id;
+              const isActive = path === `/${section.id}`;
               return (
                 <li key={section.id}>
                   <a
@@ -203,7 +195,7 @@ export default function Nav({ theme, onToggleTheme }: NavProps) {
                   <a
                     href={section.href}
                     onClick={() => setMenuOpen(false)}
-                    aria-current={active === section.id ? "location" : undefined}
+                    aria-current={path === `/${section.id}` ? "location" : undefined}
                     className="flex items-center justify-between rounded-xl px-3 py-3 text-[15px] font-medium text-ink-soft transition-colors hover:bg-panel-2 hover:text-ink"
                   >
                     {t.nav[section.id]}
