@@ -625,33 +625,21 @@ html.lenis body {
 /*  Pointer micro-interactions (stage 3): custom cursor, nav underline  */
 /* ------------------------------------------------------------------ */
 
-/* Custom cursor: instant dot + lagging ring. The `has-custom-cursor`
-   class is only added by JS for fine pointers without reduced motion. */
-.cursor-dot,
-.cursor-ring {
+/* Custom cursor: a single dot that tracks the pointer exactly. The
+   `has-custom-cursor` class is only added by JS for fine pointers without
+   reduced motion. */
+.cursor-dot {
   position: fixed;
   left: 0;
   top: 0;
   border-radius: 999px;
   pointer-events: none;
   will-change: transform;
-}
-
-.cursor-dot {
   z-index: 10001;
-  width: 7px;
-  height: 7px;
+  width: 8px;
+  height: 8px;
   background-color: var(--accent-strong);
   transition: opacity 0.2s ease;
-}
-
-.cursor-ring {
-  z-index: 10000;
-  width: 34px;
-  height: 34px;
-  border: 1px solid color-mix(in srgb, var(--accent) 65%, transparent);
-  background-color: color-mix(in srgb, var(--accent) 7%, transparent);
-  transition: opacity 0.25s ease;
 }
 
 .has-custom-cursor,

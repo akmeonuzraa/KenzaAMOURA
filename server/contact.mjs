@@ -2,7 +2,7 @@ import { createRateLimiter } from "./rate-limit.mjs";
 
 /* ------------------------------------------------------------------ */
 /*  Contact form handler                                               */
-/*  Validates three form types and delivers them by email via Resend.  */
+/*  Validates two form types and delivers them by email via Resend.    */
 /*  Env: RESEND_API_KEY · CONTACT_TO_EMAIL · CONTACT_FROM_EMAIL        */
 /* ------------------------------------------------------------------ */
 
@@ -39,11 +39,6 @@ function validatePayload(type, data) {
     if (data.message.length < 10) errors.push("message");
   } else if (type === "call") {
     if (data.topic.length < 2) errors.push("topic");
-  } else if (type === "internship") {
-    if (data.company.length < 2) errors.push("company");
-    if (data.role.length < 2) errors.push("role");
-    if (data.duration.length < 1) errors.push("duration");
-    if (data.message.length < 10) errors.push("message");
   }
 
   return errors;
@@ -77,13 +72,11 @@ function buildEmail(type, data, attachment) {
     if (value) lines.push(`${label}: ${value}`);
   };
 
-  add("Form", type === "hello" ? "Say hello" : type === "call" ? "Schedule a call" : "Internship opportunity");
+  add("Form", type === "hello" ? "Say hello" : "Schedule a call");
   lines.push("");
   add("Name", data.name);
   add("Email", data.email);
   add("Company", data.company);
-  add("Role", data.role);
-  add("Duration", data.duration);
   add("Preferred date", data.date);
   add("Preferred time", data.time);
   add("Topic", data.topic);
@@ -96,11 +89,9 @@ function buildEmail(type, data, attachment) {
   lines.push("", `Sent from the portfolio contact form · ${new Date().toISOString()}`);
 
   const subject =
-    type === "internship"
-      ? `Portfolio — internship opportunity from ${data.company}`
-      : type === "call"
-        ? `Portfolio — call request from ${data.name}${data.company ? ` (${data.company})` : ""}`
-        : `Portfolio — message from ${data.name}`;
+    type === "call"
+      ? `Portfolio — call request from ${data.name}${data.company ? ` (${data.company})` : ""}`
+      : `Portfolio — message from ${data.name}`;
 
   return { subject: subject.slice(0, 180), text: lines.join("\n") };
 }
@@ -121,14 +112,12 @@ export async function handleContact(body, env = process.env, ip = "anonymous") {
   if (!limit.allowed) return fail(429, "rate_limited");
 
   const type = body.formType;
-  if (type !== "hello" && type !== "call" && type !== "internship") return fail(400, "invalid", ["formType"]);
+  if (type !== "hello" && type !== "call") return fail(400, "invalid", ["formType"]);
 
   const data = {
     name: clean(body.name, 120),
     email: clean(body.email, 200).toLowerCase(),
     company: clean(body.company, 160),
-    role: clean(body.role, 160),
-    duration: clean(body.duration, 80),
     message: clean(body.message, 5000),
     date: clean(body.date, 10),
     time: clean(body.time, 5),

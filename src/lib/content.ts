@@ -22,7 +22,7 @@ export const profile = {
   lastName: "AMOURA",
   fullName: "Kenza AMOURA",
   nickname: "Zaken",
-  role: loc("Data Engineering · PFE 2027", "Data Engineering · PFE 2027"),
+  role: loc("Data Engineering", "Data Engineering"),
   tagline: loc(
     "I turn data into models people can actually use.",
     "Je transforme les données en modèles réellement exploitables.",
@@ -30,7 +30,7 @@ export const profile = {
   location: loc("Casablanca / Agadir, Morocco", "Casablanca / Agadir, Maroc"),
   timezone: "GMT+1",
   timeZoneIana: "Africa/Casablanca",
-  availability: loc("Available for a PFE internship -- 2027", "Disponible pour un stage PFE -- 2027"),
+  availability: loc("Open to Data Science & AI opportunities", "Ouverte aux opportunités Data Science & IA"),
   /** Replace with the final PDF: public/cv/kenza-amoura-cv.pdf */
   cvUrl: "/cv/kenza-amoura-cv.pdf",
   /** Portrait: 4:5 crop of the provided photo. */

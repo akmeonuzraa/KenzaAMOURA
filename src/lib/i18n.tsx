@@ -17,7 +17,7 @@ const en = {
   meta: {
     title: "Kenza AMOURA -- AI Engineering Student · Big Data & AI",
     description:
-      "Portfolio of Kenza AMOURA, AI Engineering Student specializing in Big Data & AI. Data Science, Machine Learning and Generative AI projects. Available for a PFE internship in Data Science -- 2027.",
+      "Portfolio of Kenza AMOURA, AI Engineering Student specializing in Big Data & AI. Data Science, Machine Learning and Generative AI projects.",
     ogLocale: "en_US",
   },
   skip: "Skip to content",
@@ -93,7 +93,7 @@ const en = {
     paragraphs: [
       "I'm a Big Data & AI engineering student, passionate about mathematics since childhood. I'm versatile across data science, machine learning, generative AI and software development -- and I like understanding the data first, then building the models that make it useful.",
       "For me, a result only matters if it's actionable. What drives me is taking data from collection and cleaning through statistical analysis and forecasting models to monitoring dashboards, automated reports and deployment.",
-      "That's the kind of work I'm looking for in a PFE internship. I've already shipped data and AI solutions in a company setting at SOREAD-2M, while leading a team of four.",
+      "I've already shipped data and AI solutions in a company setting at SOREAD-2M, while leading a team of four.",
     ],
     factsTitle: "Quick facts",
     fileLabel: "profile.json",
@@ -151,22 +151,18 @@ const en = {
     eyebrow: "Contact",
     title: "Let's build something with data.",
     intro:
-      "Open to a PFE internship in Data Science for 2027. Pick the option that fits -- or just say hello.",
+      "Pick the option that fits -- or just say hello.",
     tabsLabel: "Contact options",
-    tabs: { hello: "Say hello", call: "Schedule a call", internship: "Internship opportunity" },
+    tabs: { hello: "Say hello", call: "Schedule a call" },
     tabIntro: {
       hello: "A question, a project, or just want to connect? Send a message.",
       call: "Propose a slot and I'll confirm by email.",
-      internship: "Share the role and I'll get back to you with my CV.",
     },
     fields: {
       name: "Name",
       email: "Email",
       company: "Company",
-      companyOptional: "Company (optional)",
       message: "Message",
-      role: "Role",
-      duration: "Duration",
       date: "Preferred date",
       time: "Preferred time",
       topic: "Topic",
@@ -177,8 +173,6 @@ const en = {
       email: "you@example.com",
       company: "Company name",
       message: "A few words about your project, question or opportunity…",
-      role: "e.g. Data Science Intern",
-      duration: "e.g. 6 months",
       topic: "What would you like to talk about?",
       fileHint: "PDF, DOC, DOCX, PNG or JPG -- max 3 MB",
       fileButton: "Choose a file",
@@ -188,7 +182,7 @@ const en = {
     required: "Required",
     optional: "Optional",
     requiredNote: "Fields marked * are required.",
-    submit: { hello: "Send message", call: "Request a call", internship: "Send opportunity" },
+    submit: { hello: "Send message", call: "Request a call" },
     sending: "Sending…",
     successTitle: "Message sent -- thank you!",
     successBody: "I'll get back to you as soon as I can.",
@@ -198,17 +192,13 @@ const en = {
     directBody: "Email is the fastest way to reach me.",
     openTo: "Currently open to",
     openToItems: [
-      "PFE internship -- 2027",
       "Data Science · Machine Learning · Generative AI",
       "Casablanca, Morocco",
     ],
     errors: {
       name: "Please enter your name.",
       email: "Please enter a valid email address.",
-      company: "Please enter the company name.",
       message: "Please write a short message (at least 10 characters).",
-      role: "Please enter the role.",
-      duration: "Please indicate the duration.",
       topic: "Please add a topic.",
       fileSize: "The file is too large -- 3 MB maximum.",
       fileType: "Accepted formats: PDF, DOC, DOCX, PNG or JPG.",
@@ -225,11 +215,11 @@ const en = {
     subtitle: "Answers about her background",
     close: "Close chat",
     greeting:
-      "Hi! I'm Kenza's AI assistant. Ask me about her experience, projects, skills or availability for a PFE internship.",
+      "Hi! I'm Kenza's AI assistant. Ask me about her experience, projects or skills.",
     suggestions: [
       "What did Kenza build at SOREAD-2M?",
       "Which projects use generative AI?",
-      "Is Kenza available for a PFE internship in 2027?",
+      "What is Kenza's educational background?",
     ],
     input: "Ask about her experience…",
     inputLabel: "Message to the AI assistant",
@@ -257,8 +247,6 @@ const en = {
     rights: "All rights reserved.",
     backToTop: "Back to top",
     visits: "visits",
-    builtTitle: "How this site was built",
-    builtText: "I built this site with an AI coding agent. I set the direction: what matters, how it should feel, the design notes, the limits and the real facts about my work. I made the product calls and approved what went live. The agent wrote the code: it planned the work in phases, built the interface and animations, connected the content and data, fixed bugs and ran checks.",
   },
 };
 
@@ -268,7 +256,7 @@ const fr: Ui = {
   meta: {
     title: "Kenza AMOURA -- Étudiante ingénieure IA · Big Data & IA",
     description:
-      "Portfolio de Kenza AMOURA, étudiante ingénieure en Big Data & IA. Projets Data Science, Machine Learning et IA générative. Disponible pour un stage PFE en Data Science -- 2027.",
+      "Portfolio de Kenza AMOURA, étudiante ingénieure en Big Data & IA. Projets Data Science, Machine Learning et IA générative.",
     ogLocale: "fr_FR",
   },
   skip: "Aller au contenu",
@@ -344,7 +332,7 @@ const fr: Ui = {
     paragraphs: [
       "Je suis étudiante ingénieure en Big Data & IA, passionnée de mathématiques depuis l'enfance. Je suis à l'aise en data science, machine learning, IA générative et développement logiciel -- j'aime comprendre les données d'abord, puis construire les modèles qui les rendent utiles.",
       "Pour moi, un résultat ne compte que s'il est actionnable. Ce qui m'anime : prendre les données depuis la collecte et le nettoyage jusqu'à l'analyse statistique, les modèles de prévision, les tableaux de bord de suivi, l'automatisation des rapports et le déploiement.",
-      "C'est ce type de mission que je recherche pour mon stage PFE. J'ai déjà livré des solutions data et IA en entreprise chez SOREAD-2M, tout en encadrant une équipe de quatre personnes.",
+      "J'ai déjà livré des solutions data et IA en entreprise chez SOREAD-2M, tout en encadrant une équipe de quatre personnes.",
     ],
     factsTitle: "En bref",
     fileLabel: "profile.json",
@@ -402,22 +390,18 @@ const fr: Ui = {
     eyebrow: "Contact",
     title: "Construisons quelque chose avec vos données.",
     intro:
-      "Ouverte à un stage PFE en Data Science pour 2027. Choisissez l'option qui vous convient -- ou dites simplement bonjour.",
+      "Choisissez l'option qui vous convient -- ou dites simplement bonjour.",
     tabsLabel: "Options de contact",
-    tabs: { hello: "Dire bonjour", call: "Planifier un appel", internship: "Proposition de stage" },
+    tabs: { hello: "Dire bonjour", call: "Planifier un appel" },
     tabIntro: {
       hello: "Une question, un projet, envie d'échanger ? Écrivez-moi.",
       call: "Proposez un créneau, je confirme par e-mail.",
-      internship: "Présentez le poste, je reviens vers vous avec mon CV.",
     },
     fields: {
       name: "Nom",
       email: "E-mail",
       company: "Entreprise",
-      companyOptional: "Entreprise (facultatif)",
       message: "Message",
-      role: "Poste",
-      duration: "Durée",
       date: "Date souhaitée",
       time: "Heure souhaitée",
       topic: "Sujet",
@@ -428,8 +412,6 @@ const fr: Ui = {
       email: "vous@exemple.com",
       company: "Nom de l'entreprise",
       message: "Quelques mots sur votre projet, votre question ou l'opportunité…",
-      role: "ex. Stage Data Science",
-      duration: "ex. 6 mois",
       topic: "De quoi souhaitez-vous parler ?",
       fileHint: "PDF, DOC, DOCX, PNG ou JPG -- 3 Mo max",
       fileButton: "Choisir un fichier",
@@ -439,7 +421,7 @@ const fr: Ui = {
     required: "Obligatoire",
     optional: "Facultatif",
     requiredNote: "Les champs marqués d'un * sont obligatoires.",
-    submit: { hello: "Envoyer le message", call: "Demander un appel", internship: "Envoyer la proposition" },
+    submit: { hello: "Envoyer le message", call: "Demander un appel" },
     sending: "Envoi…",
     successTitle: "Message envoyé -- merci !",
     successBody: "Je vous réponds dès que possible.",
@@ -449,17 +431,13 @@ const fr: Ui = {
     directBody: "L'e-mail est le moyen le plus rapide de me joindre.",
     openTo: "Actuellement ouverte à",
     openToItems: [
-      "Stage PFE -- 2027",
       "Data Science · Machine Learning · IA générative",
       "Casablanca, Maroc",
     ],
     errors: {
       name: "Veuillez indiquer votre nom.",
       email: "Veuillez saisir une adresse e-mail valide.",
-      company: "Veuillez indiquer le nom de l'entreprise.",
       message: "Veuillez écrire un message de 10 caractères minimum.",
-      role: "Veuillez indiquer le poste.",
-      duration: "Veuillez préciser la durée.",
       topic: "Veuillez indiquer un sujet.",
       fileSize: "Le fichier est trop volumineux -- 3 Mo maximum.",
       fileType: "Formats acceptés : PDF, DOC, DOCX, PNG ou JPG.",
@@ -477,11 +455,11 @@ const fr: Ui = {
     subtitle: "Répond à vos questions sur son parcours",
     close: "Fermer le chat",
     greeting:
-      "Bonjour ! Je suis l'assistant IA de Kenza. Posez-moi vos questions sur son expérience, ses projets, ses compétences ou sa disponibilité pour un stage PFE.",
+      "Bonjour ! Je suis l'assistant IA de Kenza. Posez-moi vos questions sur son expérience, ses projets ou ses compétences.",
     suggestions: [
       "Qu'a réalisé Kenza chez SOREAD-2M ?",
       "Quels projets utilisent l'IA générative ?",
-      "Kenza est-elle disponible pour un stage PFE en 2027 ?",
+      "Quelle est la formation de Kenza ?",
     ],
     input: "Une question sur son parcours…",
     inputLabel: "Message à l'assistant IA",
@@ -509,8 +487,6 @@ const fr: Ui = {
     rights: "Tous droits réservés.",
     backToTop: "Haut de page",
     visits: "visites",
-    builtTitle: "Comment ce site a été construit",
-    builtText: "J’ai construit ce site avec un agent de code IA. J’ai donné la direction : ce qui compte, le ressenti voulu, les notes de design, les limites et les faits réels sur mon travail. J’ai pris les décisions produit et validé ce qui a été mis en ligne. L’agent a écrit le code : il a planifié le travail par phases, construit l’interface et les animations, relié le contenu et les données, corrigé les bugs et lancé les vérifications.",
   },
 };
 

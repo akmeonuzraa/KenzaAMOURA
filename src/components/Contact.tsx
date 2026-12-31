@@ -17,16 +17,14 @@ import Section from "./Section";
 /*  Types & constants                                                  */
 /* ------------------------------------------------------------------ */
 
-type FormType = "hello" | "call" | "internship";
-type FieldName = "name" | "email" | "company" | "role" | "duration" | "message" | "date" | "time" | "topic";
+type FormType = "hello" | "call";
+type FieldName = "name" | "email" | "company" | "message" | "date" | "time" | "topic";
 type Errors = Partial<Record<FieldName, string>>;
 
 interface FormValues {
   name: string;
   email: string;
   company: string;
-  role: string;
-  duration: string;
   message: string;
   date: string;
   time: string;
@@ -37,15 +35,13 @@ const EMPTY_VALUES: FormValues = {
   name: "",
   email: "",
   company: "",
-  role: "",
-  duration: "",
   message: "",
   date: "",
   time: "",
   topic: "",
 };
 
-const FORM_TYPES: FormType[] = ["hello", "call", "internship"];
+const FORM_TYPES: FormType[] = ["hello", "call"];
 const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
 // Raw bytes; base64-encoded this stays under serverless request body limits.
 const MAX_FILE_BYTES = 3 * 1024 * 1024;
@@ -163,7 +159,6 @@ export default function Contact() {
   const tabRefs = useRef<Record<FormType, HTMLButtonElement | null>>({
     hello: null,
     call: null,
-    internship: null,
   });
 
   const clearForm = () => {
@@ -210,13 +205,6 @@ export default function Contact() {
 
     if (type === "call" && input.topic.trim().length < 2) {
       next.topic = copy.topic;
-    }
-
-    if (type === "internship") {
-      if (input.company.trim().length < 2) next.company = copy.company;
-      if (input.role.trim().length < 2) next.role = copy.role;
-      if (input.duration.trim().length < 1) next.duration = copy.duration;
-      if (input.message.trim().length < 10) next.message = copy.message;
     }
 
     return next;
@@ -311,8 +299,6 @@ export default function Contact() {
         name: values.name.trim(),
         email: values.email.trim(),
         company: values.company.trim(),
-        role: values.role.trim(),
-        duration: values.duration.trim(),
         message: values.message.trim(),
         date: values.date,
         time: values.time,
@@ -448,114 +434,6 @@ export default function Contact() {
               />
             </Field>
           </div>
-        </>
-      );
-    }
-
-    if (tab === "internship") {
-      return (
-        <>
-          <div className="grid gap-4 sm:grid-cols-2">
-            <Field id="contact-company" label={t.contact.fields.company} required error={errors.company}>
-              <input
-                id="contact-company"
-                name="company"
-                type="text"
-                autoComplete="organization"
-                className={fieldClass("company")}
-                placeholder={t.contact.placeholders.company}
-                value={values.company}
-                onChange={update("company")}
-                aria-required="true"
-                aria-invalid={errors.company ? true : undefined}
-                aria-describedby={describedBy("company")}
-                maxLength={160}
-              />
-            </Field>
-            <Field id="contact-role" label={t.contact.fields.role} required error={errors.role}>
-              <input
-                id="contact-role"
-                name="role"
-                type="text"
-                className={fieldClass("role")}
-                placeholder={t.contact.placeholders.role}
-                value={values.role}
-                onChange={update("role")}
-                aria-required="true"
-                aria-invalid={errors.role ? true : undefined}
-                aria-describedby={describedBy("role")}
-                maxLength={160}
-              />
-            </Field>
-          </div>
-
-          <div className="grid gap-4 sm:grid-cols-2">
-            <Field id="contact-name" label={t.contact.fields.name} required error={errors.name}>
-              <input
-                id="contact-name"
-                name="name"
-                type="text"
-                autoComplete="name"
-                className={fieldClass("name")}
-                placeholder={t.contact.placeholders.name}
-                value={values.name}
-                onChange={update("name")}
-                aria-required="true"
-                aria-invalid={errors.name ? true : undefined}
-                aria-describedby={describedBy("name")}
-                maxLength={120}
-              />
-            </Field>
-            <Field id="contact-email" label={t.contact.fields.email} required error={errors.email}>
-              <input
-                id="contact-email"
-                name="email"
-                type="email"
-                inputMode="email"
-                autoComplete="email"
-                className={fieldClass("email")}
-                placeholder={t.contact.placeholders.email}
-                value={values.email}
-                onChange={update("email")}
-                aria-required="true"
-                aria-invalid={errors.email ? true : undefined}
-                aria-describedby={describedBy("email")}
-                maxLength={200}
-              />
-            </Field>
-          </div>
-
-          <Field id="contact-duration" label={t.contact.fields.duration} required error={errors.duration}>
-            <input
-              id="contact-duration"
-              name="duration"
-              type="text"
-              className={fieldClass("duration")}
-              placeholder={t.contact.placeholders.duration}
-              value={values.duration}
-              onChange={update("duration")}
-              aria-required="true"
-              aria-invalid={errors.duration ? true : undefined}
-              aria-describedby={describedBy("duration")}
-              maxLength={80}
-            />
-          </Field>
-
-          <Field id="contact-message" label={t.contact.fields.message} required error={errors.message}>
-            <textarea
-              id="contact-message"
-              name="message"
-              rows={5}
-              className={cn(fieldClass("message"), "resize-y")}
-              placeholder={t.contact.placeholders.message}
-              value={values.message}
-              onChange={update("message")}
-              aria-required="true"
-              aria-invalid={errors.message ? true : undefined}
-              aria-describedby={describedBy("message")}
-              maxLength={5000}
-            />
-          </Field>
         </>
       );
     }
