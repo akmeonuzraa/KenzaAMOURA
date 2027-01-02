@@ -3,7 +3,7 @@ import { Reflector } from "three/examples/jsm/objects/Reflector.js";
 
 export interface RoadReflections {
   /** Renders a low-res planar reflection and updates the road shader (call once per frame). */
-  update: (mirrorY: number, frame: number) => void;
+  update: (mirrorY: number, frame: number, elapsed: number) => void;
   setStrength: (strength: number) => void;
   dispose: () => void;
 }
@@ -24,8 +24,8 @@ export function createRoadReflections(
   height: number,
   strength: number,
 ): RoadReflections {
-  const texW = Math.min(512, Math.max(192, Math.round(width * 0.4)));
-  const texH = Math.min(320, Math.max(128, Math.round(height * 0.4)));
+  const texW = Math.min(640, Math.max(224, Math.round(width * 0.5)));
+  const texH = Math.min(400, Math.max(144, Math.round(height * 0.5)));
   const reflector = new Reflector(new THREE.PlaneGeometry(1, 1), {
     textureWidth: texW,
     textureHeight: texH,
@@ -40,6 +40,7 @@ export function createRoadReflections(
     uReflectMap: { value: reflector.getRenderTarget().texture },
     uReflectMatrix: { value: new THREE.Matrix4() },
     uReflectStrength: { value: strength },
+    uReflectTime: { value: 0 },
   };
 
   const previousCompile = roadMaterial.onBeforeCompile;
@@ -48,6 +49,7 @@ export function createRoadReflections(
     shader.uniforms.uReflectMap = uniforms.uReflectMap;
     shader.uniforms.uReflectMatrix = uniforms.uReflectMatrix;
     shader.uniforms.uReflectStrength = uniforms.uReflectStrength;
+    shader.uniforms.uReflectTime = uniforms.uReflectTime;
 
     shader.vertexShader = shader.vertexShader
       .replace(
@@ -68,21 +70,33 @@ export function createRoadReflections(
         `#include <common>
         uniform sampler2D uReflectMap;
         uniform float uReflectStrength;
+        uniform float uReflectTime;
         varying vec4 vReflectProj;`,
       )
       .replace(
         "#include <opaque_fragment>",
         `vec2 reflectUv = vReflectProj.xy / max(vReflectProj.w, 0.0001);
-        vec2 wetWobble = normal.xz * 0.008;
-        vec3 reflected = texture2D(uReflectMap, clamp(reflectUv + wetWobble, 0.002, 0.998)).rgb;
         float wetness = clamp(1.0 - roughnessFactor, 0.0, 1.0);
+        // Gentle animated ripple on wet patches plus normal-driven surface wobble.
+        vec2 ripple = vec2(
+          sin(reflectUv.y * 90.0 + uReflectTime * 1.5),
+          cos(reflectUv.x * 75.0 - uReflectTime * 1.2)
+        ) * 0.0012 * wetness;
+        vec2 wetUv = clamp(reflectUv + normal.xz * 0.008 + ripple, 0.002, 0.998);
+        // Rougher damp tarmac blurs the reflection; puddles stay sharp.
+        float blur = 0.0012 + (1.0 - wetness) * 0.006;
+        vec3 reflected = texture2D(uReflectMap, wetUv).rgb * 0.52;
+        reflected += texture2D(uReflectMap, clamp(wetUv + vec2(blur, 0.0), 0.002, 0.998)).rgb * 0.12;
+        reflected += texture2D(uReflectMap, clamp(wetUv - vec2(blur, 0.0), 0.002, 0.998)).rgb * 0.12;
+        reflected += texture2D(uReflectMap, clamp(wetUv + vec2(0.0, blur), 0.002, 0.998)).rgb * 0.12;
+        reflected += texture2D(uReflectMap, clamp(wetUv - vec2(0.0, blur), 0.002, 0.998)).rgb * 0.12;
         float fresnel = pow(1.0 - clamp(dot(normalize(vViewPosition), normal), 0.0, 1.0), 2.0);
-        float amount = uReflectStrength * (0.12 + wetness * 0.95) * (0.4 + fresnel * 0.6);
-        outgoingLight = mix(outgoingLight, outgoingLight * 0.45 + reflected * 0.95, amount);
+        float amount = uReflectStrength * (0.06 + wetness * wetness * 1.15) * (0.42 + fresnel * 0.58);
+        outgoingLight = mix(outgoingLight, outgoingLight * 0.42 + reflected * 0.9, amount);
         #include <opaque_fragment>`,
       );
   };
-  roadMaterial.customProgramCacheKey = () => "jungle-wet-road-reflection-v1";
+  roadMaterial.customProgramCacheKey = () => "jungle-wet-road-reflection-v2";
   roadMaterial.needsUpdate = true;
 
   const biasMatrix = new THREE.Matrix4().set(
@@ -93,7 +107,8 @@ export function createRoadReflections(
   );
 
   return {
-    update: (mirrorY, frame) => {
+    update: (mirrorY, frame, elapsed) => {
+      uniforms.uReflectTime.value = elapsed;
       // Half-rate reflection updates keep the extra render cheap on laptops.
       if (frame % 2 !== 0) return;
       reflector.position.y = mirrorY;

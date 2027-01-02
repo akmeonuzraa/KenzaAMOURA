@@ -197,7 +197,7 @@ export default function JungleScene({
 
     let frame = 0;
     const renderFrame = () => {
-      reflections?.update(camPoint.y + 0.06, frame);
+      reflections?.update(camPoint.y + 0.06, frame, elapsed);
       if (post) post.render(elapsed);
       else renderer.render(scene, camera);
       frame++;
