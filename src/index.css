@@ -792,7 +792,7 @@
   margin: 0;
   font-family: var(--font-display);
   font-weight: 400;
-  font-size: clamp(6.2rem, 18.6vw, 24.8rem);
+  font-size: clamp(6.4rem, 19.2vw, 25.6rem);
   line-height: 0.8;
   letter-spacing: -0.045em;
   text-align: center;
@@ -869,7 +869,7 @@
     transform: none;
     order: 2;
     margin: 0.5rem 0 0;
-    font-size: clamp(5.2rem, 22.7vw, 8.3rem);
+    font-size: clamp(5.4rem, 23.4vw, 8.6rem);
     line-height: 0.84;
     white-space: normal;
   }
