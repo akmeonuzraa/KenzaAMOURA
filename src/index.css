@@ -839,7 +839,7 @@
   .ed-nav__left { display: none; }
   .ed-nav__center-stack { align-items: flex-start; gap: 0.45rem; }
   .ed-nav__brand--full { font-size: 0.62rem; letter-spacing: 0.18em; }
-  .ed-nav__center { gap: 1rem; }
+  .ed-nav__center { gap: 2.5rem; }
   .ed-nav__lang { gap: 0.15rem; }
 
   .ed-hero { min-height: auto; }
