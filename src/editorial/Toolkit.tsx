@@ -166,19 +166,25 @@ export default function Toolkit({ onSelectProject }: { onSelectProject: (id: str
 
   return (
     <section id="toolkit" ref={sectionRef} className="kbd3d" aria-labelledby="toolkit-title" onMouseMove={onMove}>
-            <div className="kbd3d__bg" aria-hidden="true">
-        <span className="kbd3d__eq" style={{ top: "6%", left: "3%" }}>f(x) = wx + b</span>
-        <span className="kbd3d__eq" style={{ top: "14%", right: "6%" }}>? (y ? ?)?</span>
-        <span className="kbd3d__eq" style={{ top: "28%", left: "8%" }}>?(z) = 1 / (1 + e??)</span>
-        <span className="kbd3d__eq" style={{ top: "34%", right: "14%" }}>?L(?)</span>
-        <span className="kbd3d__eq" style={{ top: "46%", left: "2%" }}>E[X] = ? x? p(x?)</span>
-        <span className="kbd3d__eq" style={{ top: "52%", right: "4%" }}>softmax(z?)=e??/?e??</span>
-        <span className="kbd3d__eq" style={{ bottom: "28%", left: "6%" }}>P(A|B) = P(B|A)P(A) / P(B)</span>
-        <span className="kbd3d__eq" style={{ bottom: "20%", right: "18%" }}>?L/?w</span>
-        <span className="kbd3d__eq" style={{ bottom: "12%", left: "18%" }}>||x||?</span>
-        <span className="kbd3d__eq" style={{ bottom: "8%", right: "8%" }}>argmin L(?)</span>
-        <span className="kbd3d__eq" style={{ top: "70%", left: "42%" }}>? = (1/n) ? x?</span>
-        <span className="kbd3d__eq" style={{ top: "10%", left: "42%" }}>ReLU(x)=max(0,x)</span>
+                  <div className="kbd3d__bg" aria-hidden="true">
+        <span className="kbd3d__eq" style={{ top: "5%", left: "3%" }}>f(x) = w*x + b</span>
+        <span className="kbd3d__eq" style={{ top: "10%", right: "5%" }}>L = sum(y - y_hat)^2</span>
+        <span className="kbd3d__eq" style={{ top: "18%", left: "38%" }}>sigma(z) = 1 / (1 + e^-z)</span>
+        <span className="kbd3d__eq" style={{ top: "24%", right: "14%" }}>grad L(theta)</span>
+        <span className="kbd3d__eq" style={{ top: "32%", left: "6%" }}>E[X] = sum x * p(x)</span>
+        <span className="kbd3d__eq" style={{ top: "40%", right: "3%" }}>softmax(zi) = e^zi / sum(e^zj)</span>
+        <span className="kbd3d__eq" style={{ top: "48%", left: "2%" }}>P(A|B) = P(B|A)*P(A) / P(B)</span>
+        <span className="kbd3d__eq" style={{ top: "56%", right: "16%" }}>dL / dw</span>
+        <span className="kbd3d__eq" style={{ top: "62%", left: "18%" }}>||x||2 = sqrt(sum x^2)</span>
+        <span className="kbd3d__eq" style={{ top: "68%", right: "6%" }}>theta = theta - lr * grad L</span>
+        <span className="kbd3d__eq" style={{ top: "74%", left: "44%" }}>mu = (1/n) * sum xi</span>
+        <span className="kbd3d__eq" style={{ top: "80%", right: "28%" }}>Var(X) = E[X^2] - (E[X])^2</span>
+        <span className="kbd3d__eq" style={{ bottom: "14%", left: "7%" }}>ReLU(x) = max(0, x)</span>
+        <span className="kbd3d__eq" style={{ bottom: "8%", right: "8%" }}>argmin L(theta)</span>
+        <span className="kbd3d__eq" style={{ bottom: "20%", left: "52%" }}>cos(a) = (u.v) / (||u|| ||v||)</span>
+        <span className="kbd3d__eq" style={{ top: "14%", left: "10%" }}>y = m*x + c</span>
+        <span className="kbd3d__eq" style={{ bottom: "30%", right: "4%" }}>H(p) = -sum p(x) log p(x)</span>
+        <span className="kbd3d__eq" style={{ top: "86%", left: "5%" }}>accuracy = (TP + TN) / total</span>
       </div>
 
       <div className="kbd3d__inner">
