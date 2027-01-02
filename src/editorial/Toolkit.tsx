@@ -15,22 +15,23 @@ interface KeyDef {
 }
 
 const keys: KeyDef[] = [
-  { id: "python", label: "Python", zone: "Data", use: loc("Data processing, ML pipelines, and backend services.", "Traitement de données, pipelines ML et services backend.") },
-  { id: "sql", label: "SQL", zone: "Data", use: loc("Querying and structuring relational data.", "Requêtes et structuration de données relationnelles.") },
-  { id: "plotly", label: "Plotly", zone: "Data", use: loc("Interactive data visualizations.", "Visualisations de données interactives.") },
-  { id: "powerbi", label: "Power BI", zone: "Data", use: loc("Dashboards and reporting.", "Tableaux de bord et reporting.") },
-  { id: "sklearn", label: "scikit-learn", zone: "AI", use: loc("Classification, model training, and comparison.", "Classification, entraînement et comparaison de modèles.") },
-  { id: "tensorflow", label: "TensorFlow", zone: "AI", use: loc("Deep learning experiments and model building.", "Expérimentations deep learning et construction de modèles.") },
-  { id: "jupyter", label: "Jupyter", zone: "AI", use: loc("Exploration, notebooks, and model evaluation.", "Exploration, notebooks et évaluation de modèles.") },
-  { id: "rag", label: "RAG", zone: "AI", use: loc("Retrieval-augmented generation workflows.", "Workflows de génération augmentée par récupération.") },
-  { id: "gan", label: "GAN", zone: "AI", use: loc("Generative adversarial model experiments.", "Expérimentations autour des modèles génératifs adversariaux.") },
+  { id: "python", label: "Python", zone: "Data", use: loc("Data processing, ML pipelines, and backend services.", "Traitement de donn?es, pipelines ML et services backend.") },
+  { id: "sql", label: "SQL", zone: "Data", use: loc("Querying and structuring relational data.", "Requ?tes et structuration de donn?es relationnelles.") },
+  { id: "kafka", label: "Kafka", zone: "Data", use: loc("Event streaming pipelines.", "Pipelines de streaming d'?v?nements.") },
+  { id: "spark", label: "Apache Spark", zone: "Data", use: loc("Distributed data processing.", "Traitement distribu? de donn?es.") },
+  { id: "sklearn", label: "scikit-learn", zone: "AI", use: loc("Classification, model training, and comparison.", "Classification, entra?nement et comparaison de mod?les.") },
+  { id: "tensorflow", label: "TensorFlow", zone: "AI", use: loc("Deep learning experiments and model building.", "Exp?rimentations deep learning et construction de mod?les.") },
+  { id: "jupyter", label: "Jupyter", zone: "AI", use: loc("Exploration, notebooks, and model evaluation.", "Exploration, notebooks et ?valuation de mod?les.") },
+  { id: "rag", label: "RAG", zone: "AI", use: loc("Retrieval-augmented generation workflows.", "Workflows de g?n?ration augment?e par r?cup?ration.") },
+  { id: "gan", label: "GAN", zone: "AI", use: loc("Generative adversarial model experiments.", "Exp?rimentations autour des mod?les g?n?ratifs adversariaux.") },
   { id: "nextjs", label: "Next.js", zone: "Backend", use: loc("Web interfaces and product frontends.", "Interfaces web et frontends produit.") },
   { id: "streamlit", label: "Streamlit", zone: "Backend", use: loc("Validation UIs and data apps.", "Interfaces de validation et apps data.") },
-  { id: "kafka", label: "Kafka", zone: "Backend", use: loc("Event streaming pipelines.", "Pipelines de streaming d'événements.") },
-  { id: "docker", label: "Docker", zone: "DevOps", use: loc("Containerized services and local setups.", "Services conteneurisés et environnements locaux.") },
+  { id: "plotly", label: "Plotly", zone: "Backend", use: loc("Interactive data visualizations.", "Visualisations de donn?es interactives.") },
+  { id: "powerbi", label: "Power BI", zone: "Backend", use: loc("Dashboards and reporting.", "Tableaux de bord et reporting.") },
+  { id: "docker", label: "Docker", zone: "DevOps", use: loc("Containerized services and local setups.", "Services conteneuris?s et environnements locaux.") },
   { id: "git", label: "Git", zone: "DevOps", use: loc("Version control and collaboration.", "Versioning et collaboration.") },
-  { id: "github", label: "GitHub", zone: "DevOps", use: loc("Repositories, reviews, and project hosting.", "Dépôts, revues et hébergement de projets.") },
-  { id: "spark", label: "Apache Spark", zone: "DevOps", use: loc("Distributed data processing.", "Traitement distribué de données.") },
+  { id: "github", label: "GitHub", zone: "DevOps", use: loc("Repositories, reviews, and project hosting.", "D?p?ts, revues et h?bergement de projets.") },
+  { id: "docs", label: "Tech Docs", zone: "DevOps", use: loc("READMEs, reports, and project handoff notes.", "READMEs, rapports et notes de passation projet.") },
 ];
 
 const proofTerms: Record<string, string[]> = {
@@ -50,6 +51,7 @@ const proofTerms: Record<string, string[]> = {
   git: ["Git"],
   github: ["GitHub"],
   spark: ["Spark", "PySpark"],
+  docs: ["documentation", "report", "README"],
 };
 
 function proves(keyId: string, project: Project): boolean {
