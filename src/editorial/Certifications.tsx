@@ -48,7 +48,7 @@ export default function Certifications() {
       </div>
 
       <h2 id="certifications-title" className="ed-serif ed-numbers__headline ed-reveal">
-        {pick(loc("15 courses. Filed in order.", "15 cours. Classés dans l'ordre."))}
+        {pick(loc("10+ courses. Filed in order.", "10+ cours. Classés dans l'ordre."))}
       </h2>
 
       <div className="ed-passes__controls flex items-center justify-between gap-4 mb-4">

@@ -490,7 +490,7 @@ export const editorialProjects: Project[] = editorialProjectIds.map((id) => {
 /** Three fixed real numbers; the fourth (GitHub contributions) is live in Numbers.tsx. */
 export const editorialStats = [
   { value: "9", label: loc("Projects, including TruckNet & SafeDetect contributions", "Projets, dont les contributions à TruckNet & SafeDetect") },
-  { value: "15", label: loc("Courses", "Cours") },
+  { value: "10+", label: loc("Courses", "Cours") },
   { value: "1st", label: loc("FEECRA 2026 — Best Entrepreneurial Potential", "FEECRA 2026 — 1er prix, Meilleur potentiel entrepreneurial") },
 ];
 
