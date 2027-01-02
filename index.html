@@ -1,10 +1,10 @@
 <!doctype html>
-<html lang="en" data-theme="dark">
+<html lang="en" data-theme="light">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta name="color-scheme" content="dark light" />
-    <meta name="theme-color" content="#0b0b0f" />
+    <meta name="color-scheme" content="light" />
+    <meta name="theme-color" content="#f3f1ee" />
 
     <!-- Primary meta -->
     <title>Kenza AMOURA -- AI Engineering Student · Big Data &amp; AI</title>
@@ -51,17 +51,13 @@
     <link rel="manifest" href="/site.webmanifest" />
 
     <!-- Self-hosted fonts: preload the two files used above the fold -->
-    <link rel="preload" href="/fonts/inter-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="/fonts/playfair-display-latin-400.woff2" as="font" type="font/woff2" crossorigin />
     <link rel="preload" href="/fonts/jetbrains-mono-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" as="image" href="/images/kenza-cutout.webp" type="image/webp" fetchpriority="high" />
 
-    <!-- Set the theme before first paint to avoid a flash -->
+    <!-- Editorial light theme: never show a dark flash. -->
     <script>
-      (function () {
-        try {
-          var saved = localStorage.getItem("kenza.theme");
-          document.documentElement.dataset.theme = saved === "light" ? "light" : "dark";
-        } catch (e) {}
-      })();
+      document.documentElement.dataset.theme = "light";
     </script>
 
     <!-- Always open/reload on the hero (top), never on the last scrolled section or a stale #hash -->
@@ -108,10 +104,10 @@
   <body>
     <div id="root"></div>
     <noscript>
-      <div style="font-family: system-ui, sans-serif; padding: 2rem; color: #f5f2f8; background: #0b0b0f; min-height: 100vh">
+      <div style="font-family: Georgia, serif; padding: 2rem; color: #2d1022; background: #f3f1ee; min-height: 100vh">
         <h1>Kenza AMOURA</h1>
         <p>AI Engineering Student · Big Data &amp; AI -- available for a PFE internship in Data Science (2027).</p>
-        <p>This portfolio needs JavaScript to run. You can reach me at <a style="color: #ff64b4" href="mailto:kenzaamoura20@gmail.com">kenzaamoura20@gmail.com</a>.</p>
+        <p>This portfolio needs JavaScript to run. You can reach me at <a style="color: #4b1834" href="mailto:kenzaamoura20@gmail.com">kenzaamoura20@gmail.com</a>.</p>
       </div>
     </noscript>
     <script type="module" src="/src/main.tsx"></script>
