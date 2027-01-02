@@ -5,26 +5,23 @@ import { useEditorialReveal } from "./reveal";
 
 /** Explicit, verifiable links from a skill (English label) to terms in project content. */
 const proofTerms: Record<string, string[]> = {
-  "Python (pandas, NumPy)": ["Python", "pandas"],
-  "SQL (MySQL, PostgreSQL)": ["SQL / MySQL", "MySQL"],
-  "ETL & automated pipelines": ["pipeline", "Data-processing"],
-  "Supervised learning (Random Forest, XGBoost, KNN)": ["Random Forest", "XGBoost", "KNN"],
+  Python: ["Python"],
+  SQL: ["SQL / MySQL", "MySQL"],
   "scikit-learn": ["scikit-learn"],
-  PyTorch: ["PyTorch"],
-  "Model comparison": ["Compared Random Forest", "Model comparison"],
+  RAG: ["RAG", "semantic search", "Qwen2.5-VL"],
+  GAN: ["GAN"],
+  TensorFlow: ["TensorFlow"],
   Jupyter: ["notebook"],
+  Plotly: ["Plotly"],
   Streamlit: ["Streamlit"],
-  "KPI dashboards": ["KPI indicators", "KPI dashboards"],
-  "Automated PDF & monthly reports": ["automated monthly reports"],
-  FastAPI: ["FastAPI"],
-  Laravel: ["Laravel"],
+  "Power BI": ["Power BI"],
+  Kafka: ["Kafka"],
+  "Apache Spark": ["Spark", "PySpark"],
   Docker: ["Docker"],
-  "Git / GitHub (pull requests)": ["Git/GitHub", "Git, GitHub"],
-  "GitHub Actions": ["GitHub Actions"],
-  React: ["React"],
+  Git: ["Git"],
+  GitHub: ["GitHub"],
+  "Technical documentation": ["documentation", "provenance", "report"],
   "Next.js": ["Next.js"],
-  TypeScript: ["TypeScript"],
-  "Tailwind CSS": ["Tailwind CSS"],
 };
 
 function provesSkill(skillEn: string, project: Project): boolean {

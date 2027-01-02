@@ -62,14 +62,28 @@ function ProjectDetails({
 }: {
   project: Project;
   pick: (value: { en: string; fr: string }) => string;
-  t: { projects: { repo: string; demo: string } };
+  t: { projects: { repo: string; demo: string; video: string } };
   showPipeline: boolean;
 }) {
   const note = resultNote(project);
   const steps = pipelineSteps(project);
+  const preview = project.cover || project.screenshots?.[0]?.src || "";
+  const hasVideo = project.id === "ged-2m" || project.id === "smart-video-counter";
 
   return (
     <>
+      <div className="amp__preview">
+        {preview ? (
+          <img src={preview} alt={project.title} loading="lazy" decoding="async" />
+        ) : (
+          <div className="amp__preview-empty">
+            <span className="amp__label">{pick(loc("Preview coming soon", "Aperçu à venir"))}</span>
+            <span className="amp__preview-name">{project.title}</span>
+          </div>
+        )}
+        {hasVideo ? <span className="amp__preview-badge">{t.projects.video}</span> : null}
+      </div>
+
       <div className="amp__block">
         <h4>{pick(loc("Problem", "Problème"))}</h4>
         <p>{pick(project.summary)}</p>
