@@ -2,7 +2,7 @@
 
 Drop one H.264 MP4 per project here using the project id as the filename:
 
-- `ged-2m.mp4` — GED-2M
+- `ged-2m.mp4` — GED-2M / Soread-2m (2:14 screen recording, added; compressed to 1280×612 H.264 + faststart)
 - `elaramed.mp4` — elaraMed
 - `3d-tree.mp4` — 3D-Tree
 - `smart-video-counter.mp4` — Smart Video Counter (67-second demo, added)
