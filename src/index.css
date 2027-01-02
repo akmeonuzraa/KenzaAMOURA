@@ -567,8 +567,10 @@
 
 .ed-nav {
   position: fixed;
-  inset-x: 0;
   top: 0;
+  left: 0;
+  right: 0;
+  width: 100%;
   z-index: 60;
   background-color: color-mix(in srgb, var(--bg) 88%, transparent);
   -webkit-backdrop-filter: blur(8px);
