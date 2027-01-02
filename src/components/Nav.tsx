@@ -1,8 +1,8 @@
-import { profile, socials } from "../lib/content";
+import { loc, profile, socials } from "../lib/content";
 import { useI18n } from "../lib/i18n";
 
 export default function Nav() {
-  const { t, lang, setLang, languages } = useI18n();
+  const { t, pick, lang, setLang, languages } = useI18n();
 
   return (
     <header className="ed-nav">
@@ -13,6 +13,11 @@ export default function Nav() {
         </a>
 
         <div className="flex items-center gap-6">
+          <div className="ed-nav__section-links hidden items-center gap-6 md:flex">
+            <a href="#numbers" className="ed-nav__link">{pick(loc("Numbers", "Chiffres"))}</a>
+            <a href="#projects" className="ed-nav__link">{t.nav.projects}</a>
+            <a href="#about" className="ed-nav__link">{t.nav.about}</a>
+          </div>
           <a href={`mailto:${socials.email}`} className="ed-nav__link">
             {t.nav.contact}
           </a>

@@ -396,7 +396,7 @@ export const projects: Project[] = [
     stack: ["Flutter", "Dart", "Firebase", "Cloud Firestore", "Provider", "Material Design 3"],
   },
   {
-    id: "okser",
+    id: "okser-website",
     title: "OKSER Maroc Website",
     category: loc("Web · Frontend", "Web · Frontend"),
     summary: loc(
@@ -424,6 +424,74 @@ export const projects: Project[] = [
     ),
     stack: ["Vite", "HTML", "CSS", "JavaScript", "Git", "GitHub"],
   },
+  {
+    id: "trucknet",
+    title: "TruckNet",
+    category: loc("Open-source contribution", "Contribution open source"),
+    summary: loc(
+      "Contribution on the `kenza` branch of LUZAmaxxp/TruckNet.",
+      "Contribution sur la branche `kenza` de LUZAmaxxp/TruckNet.",
+    ),
+    cover: "",
+    tags: ["Contribution", "GitHub"],
+    links: { repo: "https://github.com/LUZAmaxxp/TruckNet/tree/kenza" },
+    context: loc(
+      "Contribution to the TruckNet repository on the `kenza` branch.",
+      "Contribution au dépôt TruckNet sur la branche `kenza`.",
+    ),
+    built: locList(
+      ["Contribution on the `kenza` branch of `LUZAmaxxp/TruckNet`."],
+      ["Contribution sur la branche `kenza` de `LUZAmaxxp/TruckNet`."],
+    ),
+    stack: [],
+  },
+  {
+    id: "safedetect",
+    title: "SafeDetect",
+    category: loc("Open-source contribution", "Contribution open source"),
+    summary: loc(
+      "Contribution on the `kenza` branch of LUZAmaxxp/SafeDetect.",
+      "Contribution sur la branche `kenza` de LUZAmaxxp/SafeDetect.",
+    ),
+    cover: "",
+    tags: ["Contribution", "GitHub"],
+    links: { repo: "https://github.com/LUZAmaxxp/SafeDetect/tree/kenza" },
+    context: loc(
+      "Contribution to the SafeDetect repository on the `kenza` branch.",
+      "Contribution au dépôt SafeDetect sur la branche `kenza`.",
+    ),
+    built: locList(
+      ["Contribution on the `kenza` branch of `LUZAmaxxp/SafeDetect`."],
+      ["Contribution sur la branche `kenza` de `LUZAmaxxp/SafeDetect`."],
+    ),
+    stack: [],
+  },
+];
+
+/** The nine projects in Kenza's own ordered list (7 repos + 2 branch contributions). */
+const editorialProjectIds = [
+  "trucknet",
+  "ged-2m",
+  "okser-website",
+  "elaramed",
+  "smart-video-counter",
+  "safedetect",
+  "habit-tracker",
+  "food-chain",
+  "3d-tree",
+] as const;
+
+export const editorialProjects: Project[] = editorialProjectIds.map((id) => {
+  const found = projects.find((project) => project.id === id);
+  if (!found) throw new Error(`Missing editorial project: ${id}`);
+  return found;
+});
+
+/** Three fixed real numbers; the fourth (GitHub contributions) is live in Numbers.tsx. */
+export const editorialStats = [
+  { value: "9", label: loc("Projects, including TruckNet & SafeDetect contributions", "Projets, dont les contributions à TruckNet & SafeDetect") },
+  { value: "15", label: loc("Courses", "Cours") },
+  { value: "1st", label: loc("FEECRA 2026 — Best Entrepreneurial Potential", "FEECRA 2026 — 1er prix, Meilleur potentiel entrepreneurial") },
 ];
 
 /** Smaller repos shown as a compact row under the project grid. */
@@ -571,12 +639,23 @@ export interface Certification {
   provider?: string;
 }
 
+/** 15 courses from Kenza's certification list. */
 export const certifications: Certification[] = [
-  { name: "Machine Learning with PySpark: Customer Churn Analysis", provider: "Coursera" },
-  { name: "Convolutional Neural Networks" },
-  { name: "Deep Learning with PyTorch: Generative Adversarial Network" },
+  { name: "Innovation for Entrepreneurs: From Idea to Marketplace", provider: "University of Maryland, College Park" },
+  { name: "IBM AI Foundations for Business", provider: "IBM" },
+  { name: "Microsoft Cybersecurity Analyst", provider: "Microsoft" },
+  { name: "Introduction to Machine Learning: Supervised Learning", provider: "University of Colorado Boulder" },
+  { name: "Algorithms, Part I", provider: "Princeton University" },
+  { name: "Successful Presentation", provider: "University of Colorado Boulder" },
+  { name: "Convolutional Neural Networks", provider: "DeepLearning.AI" },
+  { name: "Basics of entrepreneurship: thinking and doing", provider: "ESSEC Business School" },
+  { name: "Flutter and Dart: Developing iOS, Android, and Mobile Apps", provider: "IBM" },
+  { name: "Deep Learning with PyTorch : Generative Adversarial Network", provider: "Coursera" },
+  { name: "Using MySQL Database with PHP", provider: "Coursera" },
   { name: "AI For Everyone", provider: "DeepLearning.AI" },
-  { name: "Using MySQL Database with PHP" },
+  { name: "Machine Learning with PySpark: Customer Churn Analysis", provider: "Coursera" },
+  { name: "Advanced Java", provider: "LearnKartS" },
+  { name: "AWS Cloud Technical Essentials", provider: "Amazon Web Services" },
 ];
 
 /* ------------------------------------------------------------------ */

@@ -58,7 +58,7 @@ const en = {
   projects: {
     eyebrow: "Projects",
     title: "Selected work.",
-    intro: "Eight projects across data science, generative AI, computer vision, mobile and software engineering.",
+    intro: "Nine projects across data science, generative AI, computer vision, mobile and software engineering, including contributions to TruckNet and SafeDetect.",
     viewDetails: "View details",
     details: "Details",
     repo: "Repository",
@@ -328,7 +328,7 @@ const fr: Ui = {
   projects: {
     eyebrow: "Projets",
     title: "Projets sélectionnés.",
-    intro: "Huit projets entre data science, IA générative, vision par ordinateur, mobile et génie logiciel.",
+    intro: "Neuf projets entre data science, IA générative, vision par ordinateur, mobile et génie logiciel, dont les contributions à TruckNet et SafeDetect.",
     viewDetails: "Voir le détail",
     details: "Détails",
     repo: "Dépôt",
