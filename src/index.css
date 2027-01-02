@@ -794,7 +794,7 @@
   width: 100%;
   font-family: var(--font-display);
   font-weight: 400;
-  font-size: clamp(6.2rem, 18.6vw, 24.8rem);
+  font-size: clamp(8rem, 22vw, 30rem);
   line-height: 0.8;
   letter-spacing: -0.045em;
   text-align: center;
