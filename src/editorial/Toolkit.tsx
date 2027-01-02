@@ -71,10 +71,18 @@ export default function Toolkit({ onSelectProject }: { onSelectProject: (id: str
   const [dropped, setDropped] = useState(false);
   const [typed, setTyped] = useState("");
   const [rgb, setRgb] = useState(false);
+  const [score, setScore] = useState(0);
+  const [targetId, setTargetId] = useState<string>(keys[3].id);
   useEditorialReveal(sectionRef);
 
   const active = keys.find((k) => k.id === activeId) ?? keys[0];
   const proofs = useMemo(() => editorialProjects.filter((p) => proves(active.id, p)), [active.id]);
+  const target = keys.find((k) => k.id === targetId) ?? keys[0];
+
+  const pickTarget = (avoid?: string) => {
+    const pool = keys.filter((k) => k.id !== avoid);
+    setTargetId(pool[Math.floor(Math.random() * pool.length)].id);
+  };
 
   useEffect(() => {
     if (prefersReducedMotion()) { setDropped(true); return; }
@@ -107,18 +115,40 @@ export default function Toolkit({ onSelectProject }: { onSelectProject: (id: str
       if (!char) return;
       const next = (typed + char).slice(-5);
       setTyped(next);
-      if (next === "ZAKEN") setRgb((v) => !v);
+      if (next === "ZAKEN") {
+        setRgb((v) => {
+          const on = !v;
+          if (on) {
+            setScore(0);
+            setTargetId(keys[Math.floor(Math.random() * keys.length)].id);
+          }
+          return on;
+        });
+      }
 
       const match = keys.find((k) => k.label.toUpperCase().startsWith(char) || k.id.toUpperCase().startsWith(char));
       if (match) {
         setActiveId(match.id);
         setPressedId(match.id);
         window.setTimeout(() => setPressedId((current) => (current === match.id ? null : current)), 140);
+        if (rgb && match.id === targetId) {
+          setScore((s) => s + 1);
+          pickTarget(match.id);
+        }
       }
     };
     window.addEventListener("keydown", onKeyDown);
     return () => window.removeEventListener("keydown", onKeyDown);
-  }, [typed]);
+  }, [typed, rgb, targetId]);
+
+  const onKeyPress = (k: KeyDef) => {
+    setActiveId(k.id);
+    setPressedId(k.id);
+    if (rgb && k.id === targetId) {
+      setScore((s) => s + 1);
+      pickTarget(k.id);
+    }
+  };
 
   const openProof = (id: string) => onSelectProject(id);
 
@@ -136,11 +166,19 @@ export default function Toolkit({ onSelectProject }: { onSelectProject: (id: str
 
   return (
     <section id="toolkit" ref={sectionRef} className="kbd3d" aria-labelledby="toolkit-title" onMouseMove={onMove}>
-      <div className="kbd3d__bg" aria-hidden="true">
-        <span className="kbd3d__eq" style={{ top: "8%", left: "4%" }}>f(x) = wx + b</span>
-        <span className="kbd3d__eq" style={{ top: "18%", right: "6%" }}>∑ (y − ŷ)²</span>
-        <span className="kbd3d__eq" style={{ bottom: "16%", left: "7%" }}>P(A|B) = P(B|A)P(A) / P(B)</span>
-        <span className="kbd3d__eq" style={{ bottom: "10%", right: "10%" }}>∇L(θ)</span>
+            <div className="kbd3d__bg" aria-hidden="true">
+        <span className="kbd3d__eq" style={{ top: "6%", left: "3%" }}>f(x) = wx + b</span>
+        <span className="kbd3d__eq" style={{ top: "14%", right: "6%" }}>? (y ? ?)?</span>
+        <span className="kbd3d__eq" style={{ top: "28%", left: "8%" }}>?(z) = 1 / (1 + e??)</span>
+        <span className="kbd3d__eq" style={{ top: "34%", right: "14%" }}>?L(?)</span>
+        <span className="kbd3d__eq" style={{ top: "46%", left: "2%" }}>E[X] = ? x? p(x?)</span>
+        <span className="kbd3d__eq" style={{ top: "52%", right: "4%" }}>softmax(z?)=e??/?e??</span>
+        <span className="kbd3d__eq" style={{ bottom: "28%", left: "6%" }}>P(A|B) = P(B|A)P(A) / P(B)</span>
+        <span className="kbd3d__eq" style={{ bottom: "20%", right: "18%" }}>?L/?w</span>
+        <span className="kbd3d__eq" style={{ bottom: "12%", left: "18%" }}>||x||?</span>
+        <span className="kbd3d__eq" style={{ bottom: "8%", right: "8%" }}>argmin L(?)</span>
+        <span className="kbd3d__eq" style={{ top: "70%", left: "42%" }}>? = (1/n) ? x?</span>
+        <span className="kbd3d__eq" style={{ top: "10%", left: "42%" }}>ReLU(x)=max(0,x)</span>
       </div>
 
       <div className="kbd3d__inner">
@@ -160,26 +198,38 @@ export default function Toolkit({ onSelectProject }: { onSelectProject: (id: str
         </div>
 
         <div className="kbd3d__screen" aria-live="polite">
-          <span className="kbd3d__screen-label">{active.zone} / {active.label}</span>
-          <p className="kbd3d__screen-main">{pick(active.use)}</p>
-          <div className="kbd3d__screen-sub">
-            {proofs.length > 0 ? (
-              <div className="kbd3d__screen-proof">
-                <span className="ed-label" style={{ color: "#d4b7c7" }}>{pick(loc("Proof", "Preuve"))}:</span>
-                {proofs.map((p) => (
-                  <button key={p.id} type="button" className="kbd3d__proof" onClick={() => openProof(p.id)}>
-                    {p.title}
-                  </button>
-                ))}
+          {rgb ? (
+            <>
+              <span className="kbd3d__screen-label">PLAYER 1 / {pick(loc("SCORE", "SCORE"))} {score}</span>
+              <p className="kbd3d__screen-main">{pick(loc("Press the glowing key:", "Appuie sur la touche lumineuse :"))} <span style={{ color: "#f4b9dc" }}>{target.label}</span></p>
+              <div className="kbd3d__screen-sub">
+                <span className="ed-label" style={{ color: "#d4b7c7" }}>{pick(loc("Type ZAKEN again to exit. Click or type keys to play.", "Tape ZAKEN encore pour quitter. Clique ou tape les touches pour jouer."))}</span>
               </div>
-            ) : (
-              <span className="ed-label" style={{ color: "#d4b7c7" }}>{pick(loc("Tool from my repo / CV toolkit.", "Outil issu de mon repo / CV."))}</span>
-            )}
-          </div>
+            </>
+          ) : (
+            <>
+              <span className="kbd3d__screen-label">{active.zone} / {active.label}</span>
+              <p className="kbd3d__screen-main">{pick(active.use)}</p>
+              <div className="kbd3d__screen-sub">
+                {proofs.length > 0 ? (
+                  <div className="kbd3d__screen-proof">
+                    <span className="ed-label" style={{ color: "#d4b7c7" }}>{pick(loc("Proof", "Preuve"))}:</span>
+                    {proofs.map((p) => (
+                      <button key={p.id} type="button" className="kbd3d__proof" onClick={() => openProof(p.id)}>
+                        {p.title}
+                      </button>
+                    ))}
+                  </div>
+                ) : (
+                  <span className="ed-label" style={{ color: "#d4b7c7" }}>{pick(loc("Tool from my repo / CV toolkit.", "Outil issu de mon repo / CV."))}</span>
+                )}
+              </div>
+            </>
+          )}
         </div>
 
         <div className="kbd3d__stage">
-          {rgb ? <div className="kbd3d__player"><span>Mode</span><strong>Player 1</strong></div> : null}
+          {rgb ? <div className="kbd3d__player"><span>Player 1</span><strong>{pick(loc("Key Hunt", "Chasse aux touches"))}</strong><span style={{display:'block',marginTop:'.35rem',color:'#f4b9dc'}}>Score: {score}</span></div> : null}
           <div ref={boardRef} className={`kbd3d__board ${rgb ? "is-rgb" : ""}`}>
             <div className="kbd3d__zones">
               {zones.map((zone) => (
@@ -190,10 +240,10 @@ export default function Toolkit({ onSelectProject }: { onSelectProject: (id: str
                       <button
                         key={k.id}
                         type="button"
-                        className={`kbd3d__key ${dropped || prefersReducedMotion() ? "is-in" : ""} ${activeId === k.id ? "is-lit" : ""} ${pressedId === k.id ? "is-pressed" : ""}`}
+                        className={`kbd3d__key ${dropped || prefersReducedMotion() ? "is-in" : ""} ${activeId === k.id ? "is-lit" : ""} ${pressedId === k.id ? "is-pressed" : ""} ${rgb && targetId === k.id ? "is-target" : ""}`}
                         onMouseEnter={() => setActiveId(k.id)}
                         onFocus={() => setActiveId(k.id)}
-                        onPointerDown={() => { setActiveId(k.id); setPressedId(k.id); }}
+                        onPointerDown={() => onKeyPress(k)}
                         onPointerUp={() => setPressedId(null)}
                         onPointerLeave={() => setPressedId((c) => (c === k.id ? null : c))}
                         aria-pressed={activeId === k.id}
