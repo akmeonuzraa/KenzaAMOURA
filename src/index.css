@@ -613,7 +613,7 @@
   display: flex;
   align-items: center;
   justify-content: center;
-  gap: clamp(1.25rem, 3vw, 2.75rem);
+  gap: clamp(8rem, 20vw, 24rem);
 }
 .ed-nav__links {
   display: flex;
