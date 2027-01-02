@@ -43,10 +43,9 @@ export default function Hero() {
 
       gsap.fromTo(
         name,
-        { scale: 1, xPercent: -50, yPercent: -50, color: "#b29aaa" },
+        { scale: 1, yPercent: -50, color: "#b29aaa" },
         {
           scale: 0.72,
-          xPercent: -50,
           yPercent: -42,
           color: "#2d1022",
           ease: "none",

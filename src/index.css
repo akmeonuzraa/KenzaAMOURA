@@ -786,13 +786,15 @@
 .ed-hero__name {
   position: absolute;
   z-index: 1;
-  left: 50%;
+  left: 0;
+  right: 0;
   top: 50%;
-  transform: translate(-50%, -50%);
+  transform: translateY(-50%);
   margin: 0;
+  width: 100%;
   font-family: var(--font-display);
   font-weight: 400;
-  font-size: clamp(6.4rem, 19.2vw, 25.6rem);
+  font-size: clamp(6.2rem, 18.6vw, 24.8rem);
   line-height: 0.8;
   letter-spacing: -0.045em;
   text-align: center;
