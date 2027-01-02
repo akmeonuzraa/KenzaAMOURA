@@ -3,12 +3,26 @@ import { profile } from "../lib/content";
 import { useI18n } from "../lib/i18n";
 import { gsap, prefersReducedMotion } from "../lib/motion";
 
+function TrophyIcon() {
+  return (
+    <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+      <path d="M7 4h10v3a5 5 0 0 1-10 0V4Z" />
+      <path d="M7 6H4.5A1.5 1.5 0 0 0 3 7.5v0A2.5 2.5 0 0 0 5.5 10H7" />
+      <path d="M17 6h2.5A1.5 1.5 0 0 1 21 7.5v0A2.5 2.5 0 0 1 18.5 10H17" />
+      <path d="M10 12v3" />
+      <path d="M14 12v3" />
+      <path d="M8 20h8" />
+      <path d="M9 15h6v2a1 1 0 0 1-1 1h-4a1 1 0 0 1-1-1v-2Z" />
+    </svg>
+  );
+}
+
 export default function Hero() {
   const { t, pick } = useI18n();
   const heroRef = useRef<HTMLElement>(null);
   const nameRef = useRef<HTMLHeadingElement>(null);
   const portraitRef = useRef<HTMLDivElement>(null);
-  const bottomRef = useRef<HTMLDivElement>(null);
+  const cornersRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
     if (prefersReducedMotion()) return;
@@ -16,6 +30,7 @@ export default function Hero() {
     const name = nameRef.current;
     const portrait = portraitRef.current;
     if (!hero || !name || !portrait) return;
+    if (window.matchMedia("(max-width: 767px)").matches) return;
 
     const ctx = gsap.context(() => {
       const scroll = {
@@ -29,10 +44,10 @@ export default function Hero() {
 
       gsap.fromTo(
         name,
-        { scale: 1, yPercent: 0, color: "#ad94a2" },
+        { scale: 1, yPercent: 0, color: "#b29aaa" },
         {
-          scale: 0.62,
-          yPercent: -10,
+          scale: 0.56,
+          yPercent: -8,
           color: "#2d1022",
           ease: "none",
           scrollTrigger: scroll,
@@ -40,17 +55,17 @@ export default function Hero() {
       );
 
       gsap.to(portrait, {
-        yPercent: -5,
-        scale: 0.93,
+        yPercent: -4,
+        scale: 0.96,
         ease: "none",
         scrollTrigger: { trigger: hero, start: "top top", end: "+=85%", scrub: 0.6 },
       });
 
-      if (bottomRef.current) {
-        gsap.to(bottomRef.current, {
-          opacity: 0.35,
+      if (cornersRef.current) {
+        gsap.to(cornersRef.current, {
+          opacity: 0.25,
           ease: "none",
-          scrollTrigger: { trigger: hero, start: "top top", end: "+=85%", scrub: 0.6 },
+          scrollTrigger: { trigger: hero, start: "top top", end: "+=60%", scrub: 0.6 },
         });
       }
     }, hero);
@@ -60,14 +75,34 @@ export default function Hero() {
 
   return (
     <section id="top" ref={heroRef} className="ed-hero" aria-labelledby="hero-title">
-      <div className="ed-hero__top">
-        <span className="ed-label">Kenza Amoura — Portfolio</span>
-        <span className="ed-label">{pick(profile.location)}</span>
-      </div>
-
       <div className="ed-hero__stage">
+        <div ref={cornersRef} className="ed-hero__corners">
+          <p className="ed-hero__quote ed-hero__corner ed-hero__corner--tl">
+            {pick({ en: "\u201cFirst the data, then the story.\u201d", fr: "\u201cD'abord les donn?es, puis l'histoire.\u201d" })}
+          </p>
+
+          <a href="#projects" className="ed-hero__worklink ed-hero__corner ed-hero__corner--tr">
+            <span>{pick({ en: "Work & Projects", fr: "Projets & r?alisations" })}</span>
+            <span aria-hidden="true" className="ed-hero__workarrow">?</span>
+          </a>
+
+          <div className="ed-hero__corner ed-hero__corner--bl">
+            <p className="ed-hero__role">{pick({ en: "DATA ENGINEER", fr: "DATA ENGINEER" })}</p>
+            <p className="ed-hero__location">{pick({ en: "Agadir ? Casablanca ? Open to relocation", fr: "Agadir ? Casablanca ? Ouverte ? la mobilit?" })}</p>
+            <p className="ed-hero__availability"><span className="ed-hero__avail-dot" aria-hidden="true" />{pick({ en: "Available ? PFE 2027", fr: "Disponible ? PFE 2027" })}</p>
+          </div>
+
+          <div className="ed-hero__corner ed-hero__corner--br">
+            <div className="ed-hero__prize">
+              <TrophyIcon />
+              <span className="ed-hero__prize-text">2? 1ST PRIZE</span>
+            </div>
+          </div>
+        </div>
+
         <h1 id="hero-title" ref={nameRef} className="ed-hero__name">
-          {profile.firstName}
+          <span className="ed-hero__name-line">{profile.firstName}</span>
+          <span className="ed-hero__name-line">{profile.lastName}</span>
         </h1>
 
         <div ref={portraitRef} className="ed-hero__portrait">
@@ -83,11 +118,6 @@ export default function Hero() {
             />
           </picture>
         </div>
-      </div>
-
-      <div ref={bottomRef} className="ed-hero__bottom">
-        <p className="ed-label">{pick(profile.role)}</p>
-        <p className="ed-label ed-hero__availability">PFE 2027</p>
       </div>
     </section>
   );
