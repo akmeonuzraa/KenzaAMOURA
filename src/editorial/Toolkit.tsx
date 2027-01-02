@@ -1,88 +1,228 @@
-import { useRef } from "react";
-import { editorialProjects, loc, skillGroups, type Project } from "../lib/content";
+﻿import { useEffect, useMemo, useRef, useState } from "react";
+import { editorialProjects, loc, type Project } from "../lib/content";
 import { useI18n } from "../lib/i18n";
+import { gsap, prefersReducedMotion } from "../lib/motion";
 import { useEditorialReveal } from "./reveal";
+import "./keyboard.css";
 
-/** Explicit, verifiable links from a skill (English label) to terms in project content. */
+type Zone = "Data" | "AI" | "Backend" | "DevOps";
+
+interface KeyDef {
+  id: string;
+  label: string;
+  zone: Zone;
+  use: { en: string; fr: string };
+}
+
+const keys: KeyDef[] = [
+  { id: "python", label: "Python", zone: "Data", use: loc("Data processing, ML pipelines, and backend services.", "Traitement de données, pipelines ML et services backend.") },
+  { id: "sql", label: "SQL", zone: "Data", use: loc("Querying and structuring relational data.", "Requêtes et structuration de données relationnelles.") },
+  { id: "plotly", label: "Plotly", zone: "Data", use: loc("Interactive data visualizations.", "Visualisations de données interactives.") },
+  { id: "powerbi", label: "Power BI", zone: "Data", use: loc("Dashboards and reporting.", "Tableaux de bord et reporting.") },
+  { id: "sklearn", label: "scikit-learn", zone: "AI", use: loc("Classification, model training, and comparison.", "Classification, entraînement et comparaison de modèles.") },
+  { id: "tensorflow", label: "TensorFlow", zone: "AI", use: loc("Deep learning experiments and model building.", "Expérimentations deep learning et construction de modèles.") },
+  { id: "jupyter", label: "Jupyter", zone: "AI", use: loc("Exploration, notebooks, and model evaluation.", "Exploration, notebooks et évaluation de modèles.") },
+  { id: "rag", label: "RAG", zone: "AI", use: loc("Retrieval-augmented generation workflows.", "Workflows de génération augmentée par récupération.") },
+  { id: "gan", label: "GAN", zone: "AI", use: loc("Generative adversarial model experiments.", "Expérimentations autour des modèles génératifs adversariaux.") },
+  { id: "nextjs", label: "Next.js", zone: "Backend", use: loc("Web interfaces and product frontends.", "Interfaces web et frontends produit.") },
+  { id: "streamlit", label: "Streamlit", zone: "Backend", use: loc("Validation UIs and data apps.", "Interfaces de validation et apps data.") },
+  { id: "kafka", label: "Kafka", zone: "Backend", use: loc("Event streaming pipelines.", "Pipelines de streaming d'événements.") },
+  { id: "docker", label: "Docker", zone: "DevOps", use: loc("Containerized services and local setups.", "Services conteneurisés et environnements locaux.") },
+  { id: "git", label: "Git", zone: "DevOps", use: loc("Version control and collaboration.", "Versioning et collaboration.") },
+  { id: "github", label: "GitHub", zone: "DevOps", use: loc("Repositories, reviews, and project hosting.", "Dépôts, revues et hébergement de projets.") },
+  { id: "spark", label: "Apache Spark", zone: "DevOps", use: loc("Distributed data processing.", "Traitement distribué de données.") },
+];
+
 const proofTerms: Record<string, string[]> = {
-  Python: ["Python"],
-  SQL: ["SQL / MySQL", "MySQL"],
-  "scikit-learn": ["scikit-learn"],
-  RAG: ["RAG", "semantic search", "Qwen2.5-VL"],
-  GAN: ["GAN"],
-  TensorFlow: ["TensorFlow"],
-  Jupyter: ["notebook"],
-  Plotly: ["Plotly"],
-  Streamlit: ["Streamlit"],
-  "Power BI": ["Power BI"],
-  Kafka: ["Kafka"],
-  "Apache Spark": ["Spark", "PySpark"],
-  Docker: ["Docker"],
-  Git: ["Git"],
-  GitHub: ["GitHub"],
-  "Technical documentation": ["documentation", "provenance", "report"],
-  "Next.js": ["Next.js"],
+  python: ["Python"],
+  sql: ["SQL / MySQL", "MySQL"],
+  plotly: ["Plotly"],
+  powerbi: ["Power BI"],
+  sklearn: ["scikit-learn"],
+  tensorflow: ["TensorFlow"],
+  jupyter: ["notebook"],
+  rag: ["semantic search", "RAG", "Qwen2.5-VL"],
+  gan: ["GAN"],
+  nextjs: ["Next.js"],
+  streamlit: ["Streamlit"],
+  kafka: ["Kafka"],
+  docker: ["Docker"],
+  git: ["Git"],
+  github: ["GitHub"],
+  spark: ["Spark", "PySpark"],
 };
 
-function provesSkill(skillEn: string, project: Project): boolean {
-  const terms = proofTerms[skillEn];
-  if (!terms) return false;
-  const haystack = [...project.stack, ...project.tags, ...project.built.en].join(" ").toLowerCase();
-  return terms.some((term) => haystack.includes(term.toLowerCase()));
+function proves(keyId: string, project: Project): boolean {
+  const terms = proofTerms[keyId] || [];
+  const hay = [...project.stack, ...project.tags, ...project.built.en].join(" ").toLowerCase();
+  return terms.some((term) => hay.includes(term.toLowerCase()));
 }
 
-interface ToolkitProps {
-  onSelectProject: (id: string) => void;
-}
+const zones: Zone[] = ["Data", "AI", "Backend", "DevOps"];
 
-export default function Toolkit({ onSelectProject }: ToolkitProps) {
-  const { t, pick } = useI18n();
+export default function Toolkit({ onSelectProject }: { onSelectProject: (id: string) => void }) {
+  const { pick } = useI18n();
   const sectionRef = useRef<HTMLElement>(null);
+  const boardRef = useRef<HTMLDivElement>(null);
+  const [activeId, setActiveId] = useState(keys[0].id);
+  const [pressedId, setPressedId] = useState<string | null>(null);
+  const [dropped, setDropped] = useState(false);
+  const [typed, setTyped] = useState("");
+  const [rgb, setRgb] = useState(false);
   useEditorialReveal(sectionRef);
 
-  const openProof = (id: string) => {
-    onSelectProject(id);
+  const active = keys.find((k) => k.id === activeId) ?? keys[0];
+  const proofs = useMemo(() => editorialProjects.filter((p) => proves(active.id, p)), [active.id]);
+
+  useEffect(() => {
+    if (prefersReducedMotion()) { setDropped(true); return; }
+    const root = sectionRef.current;
+    if (!root) return;
+    const ctx = gsap.context(() => {
+      gsap.fromTo(
+        ".kbd3d__key",
+        { y: -40, opacity: 0, scale: 0.96 },
+        {
+          y: 0,
+          opacity: 1,
+          scale: 1,
+          duration: 0.45,
+          stagger: 0.04,
+          ease: "power2.out",
+          scrollTrigger: { trigger: boardRef.current, start: "top 82%", once: true },
+          onStart: () => setDropped(true),
+        },
+      );
+    }, root);
+    return () => ctx.revert();
+  }, []);
+
+  useEffect(() => {
+    const onKeyDown = (e: KeyboardEvent) => {
+      const tag = (e.target as HTMLElement | null)?.tagName?.toLowerCase();
+      if (tag === "input" || tag === "textarea" || (e.target as HTMLElement | null)?.isContentEditable) return;
+      const char = e.key.length === 1 ? e.key.toUpperCase() : "";
+      if (!char) return;
+      const next = (typed + char).slice(-5);
+      setTyped(next);
+      if (next === "ZAKEN") setRgb((v) => !v);
+
+      const match = keys.find((k) => k.label.toUpperCase().startsWith(char) || k.id.toUpperCase().startsWith(char));
+      if (match) {
+        setActiveId(match.id);
+        setPressedId(match.id);
+        window.setTimeout(() => setPressedId((current) => (current === match.id ? null : current)), 140);
+      }
+    };
+    window.addEventListener("keydown", onKeyDown);
+    return () => window.removeEventListener("keydown", onKeyDown);
+  }, [typed]);
+
+  const openProof = (id: string) => onSelectProject(id);
+
+  const onMove = (e: { clientX: number; clientY: number }) => {
+    const root = sectionRef.current;
+    if (!root) return;
+    const r = root.getBoundingClientRect();
+    const x = (e.clientX - r.left) / r.width - 0.5;
+    const y = (e.clientY - r.top) / r.height - 0.5;
+    root.querySelectorAll<HTMLElement>(".kbd3d__eq").forEach((el, i) => {
+      const d = 6 + i * 2;
+      el.style.transform = `translate(${x * d}px, ${y * d}px)`;
+    });
   };
 
   return (
-    <section id="toolkit" ref={sectionRef} className="ed-section" aria-labelledby="toolkit-title">
-      <div className="ed-section__head">
-        <span className="ed-label">06 — {t.skills.title}</span>
+    <section id="toolkit" ref={sectionRef} className="kbd3d" aria-labelledby="toolkit-title" onMouseMove={onMove}>
+      <div className="kbd3d__bg" aria-hidden="true">
+        <span className="kbd3d__eq" style={{ top: "8%", left: "4%" }}>f(x) = wx + b</span>
+        <span className="kbd3d__eq" style={{ top: "18%", right: "6%" }}>∑ (y − ŷ)²</span>
+        <span className="kbd3d__eq" style={{ bottom: "16%", left: "7%" }}>P(A|B) = P(B|A)P(A) / P(B)</span>
+        <span className="kbd3d__eq" style={{ bottom: "10%", right: "10%" }}>∇L(θ)</span>
       </div>
 
-      <h2 id="toolkit-title" className="ed-serif ed-numbers__headline ed-reveal">
-        {pick(loc("Tools, backed by work.", "Des outils, appuyés par des projets."))}
-      </h2>
+      <div className="kbd3d__inner">
+        <div className="ed-section__head">
+          <span className="ed-label">06 — {pick(loc("Toolkit", "Outils"))}</span>
+        </div>
 
-      <div className="ed-toolkit__groups">
-        {skillGroups.map((group) => (
-          <div key={group.id} className="ed-toolkit__group ed-reveal">
-            <h3 className="ed-serif">{pick(group.title)}</h3>
-            {group.items.map((item) => {
-              const proofs = editorialProjects.filter((project) => provesSkill(item.en, project));
-              return (
-                <div key={item.en} className="ed-skill">
-                  <span className="ed-skill__name">{pick(item)}</span>
-                  {proofs.length > 0 ? (
-                    <div className="ed-skill__proof">
-                      {proofs.map((project) => (
-                        <button
-                          key={project.id}
-                          type="button"
-                          className="ed-skill__link"
-                          onClick={() => openProof(project.id)}
-                          title={project.title}
-                        >
-                          {project.title}
-                        </button>
-                      ))}
-                    </div>
-                  ) : null}
-                </div>
-              );
-            })}
+        <div className="kbd3d__top">
+          <h2 id="toolkit-title" className="kbd3d__title ed-reveal">
+            {pick(loc("Tools I use daily.", "Les outils que j'utilise au quotidien."))}
+          </h2>
+          <div className="kbd3d__status ed-reveal">
+            <span className="kbd3d__steam" aria-hidden="true"><i /><i /><i /></span>
+            <span className="kbd3d__cup" aria-hidden="true" />
+            <span>{pick(loc("currently compiling...", "compilation en cours..."))}</span>
           </div>
-        ))}
+        </div>
+
+        <div className="kbd3d__screen" aria-live="polite">
+          <span className="kbd3d__screen-label">{active.zone} / {active.label}</span>
+          <p className="kbd3d__screen-main">{pick(active.use)}</p>
+          <div className="kbd3d__screen-sub">
+            {proofs.length > 0 ? (
+              <div className="kbd3d__screen-proof">
+                <span className="ed-label" style={{ color: "#d4b7c7" }}>{pick(loc("Proof", "Preuve"))}:</span>
+                {proofs.map((p) => (
+                  <button key={p.id} type="button" className="kbd3d__proof" onClick={() => openProof(p.id)}>
+                    {p.title}
+                  </button>
+                ))}
+              </div>
+            ) : (
+              <span className="ed-label" style={{ color: "#d4b7c7" }}>{pick(loc("Tool from my repo / CV toolkit.", "Outil issu de mon repo / CV."))}</span>
+            )}
+          </div>
+        </div>
+
+        <div className="kbd3d__stage">
+          {rgb ? <div className="kbd3d__player"><span>Mode</span><strong>Player 1</strong></div> : null}
+          <div ref={boardRef} className={`kbd3d__board ${rgb ? "is-rgb" : ""}`}>
+            <div className="kbd3d__zones">
+              {zones.map((zone) => (
+                <div key={zone} className="kbd3d__zone">
+                  <span className="kbd3d__zone-label">{zone}</span>
+                  <div className="kbd3d__keys">
+                    {keys.filter((k) => k.zone === zone).map((k) => (
+                      <button
+                        key={k.id}
+                        type="button"
+                        className={`kbd3d__key ${dropped || prefersReducedMotion() ? "is-in" : ""} ${activeId === k.id ? "is-lit" : ""} ${pressedId === k.id ? "is-pressed" : ""}`}
+                        onMouseEnter={() => setActiveId(k.id)}
+                        onFocus={() => setActiveId(k.id)}
+                        onPointerDown={() => { setActiveId(k.id); setPressedId(k.id); }}
+                        onPointerUp={() => setPressedId(null)}
+                        onPointerLeave={() => setPressedId((c) => (c === k.id ? null : c))}
+                        aria-pressed={activeId === k.id}
+                        aria-label={`${k.label} — ${zone}`}
+                      >
+                        <span className="kbd3d__key-sub">{zone.slice(0, 1)}</span>
+                        <span className="kbd3d__key-label">{k.label}</span>
+                      </button>
+                    ))}
+                  </div>
+                </div>
+              ))}
+            </div>
+
+            <div className="kbd3d__space-row">
+              <button
+                type="button"
+                className={`kbd3d__key kbd3d__key--space ${dropped || prefersReducedMotion() ? "is-in" : ""} ${pressedId === "space" ? "is-pressed" : ""}`}
+                onPointerDown={() => { setPressedId("space"); setRgb((v) => !v); }}
+                onPointerUp={() => setPressedId(null)}
+                onPointerLeave={() => setPressedId((c) => (c === "space" ? null : c))}
+                aria-label={pick(loc("Spacebar, Agadir wave", "Barre espace, vague d'Agadir"))}
+              >
+                <svg className="kbd3d__wave" viewBox="0 0 320 28" aria-hidden="true" focusable="false">
+                  <path d="M0 16 C 30 4, 50 28, 80 16 S 130 4, 160 16 S 210 28, 240 16 S 290 4, 320 16" fill="none" stroke="#7b5470" strokeWidth="1.4" />
+                  <path d="M0 23 C 30 11, 50 35, 80 23 S 130 11, 160 23 S 210 35, 240 23 S 290 11, 320 23" fill="none" stroke="#ad94a2" strokeWidth="1" />
+                </svg>
+              </button>
+            </div>
+          </div>
+        </div>
       </div>
     </section>
   );
