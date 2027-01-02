@@ -30,14 +30,7 @@ const proofTerms: Record<string, string[]> = {
 function provesSkill(skillEn: string, project: Project): boolean {
   const terms = proofTerms[skillEn];
   if (!terms) return false;
-  const haystack = [
-    ...project.stack,
-    ...project.tags,
-    project.context.en,
-    ...project.built.en,
-  ]
-    .join(" ")
-    .toLowerCase();
+  const haystack = [...project.stack, ...project.tags, ...project.built.en].join(" ").toLowerCase();
   return terms.some((term) => haystack.includes(term.toLowerCase()));
 }
 
@@ -52,7 +45,6 @@ export default function Toolkit({ onSelectProject }: ToolkitProps) {
 
   const openProof = (id: string) => {
     onSelectProject(id);
-    document.getElementById("projects")?.scrollIntoView({ behavior: "smooth", block: "start" });
   };
 
   return (

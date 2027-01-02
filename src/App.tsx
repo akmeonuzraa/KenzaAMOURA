@@ -1,9 +1,9 @@
 import { useCallback, useState } from "react";
 import AboutEditorial from "./editorial/AboutEditorial";
+import ArchitectureMap from "./editorial/ArchitectureMap";
 import Certifications from "./editorial/Certifications";
 import ContactEditorial from "./editorial/ContactEditorial";
 import Numbers from "./editorial/Numbers";
-import ProjectsRack from "./editorial/ProjectsRack";
 import Timeline from "./editorial/Timeline";
 import Toolkit from "./editorial/Toolkit";
 import "./editorial/editorial.css";
@@ -14,8 +14,9 @@ import { useI18n } from "./lib/i18n";
 
 export default function App() {
   const { t } = useI18n();
-  const [activeProjectId, setActiveProjectId] = useState<string | null>(null);
-  const handleSelectProject = useCallback((id: string | null) => setActiveProjectId(id), []);
+  const [focusProjectId, setFocusProjectId] = useState<string | null>(null);
+  const handleFocusProject = useCallback((id: string) => setFocusProjectId(id), []);
+  const handleFocusConsumed = useCallback(() => setFocusProjectId(null), []);
 
   return (
     <div className="relative min-h-dvh">
@@ -33,9 +34,9 @@ export default function App() {
         <Numbers />
         <Timeline />
         <AboutEditorial />
-        <ProjectsRack activeProjectId={activeProjectId} onSelectProject={handleSelectProject} />
+        <ArchitectureMap focusProjectId={focusProjectId} onFocusConsumed={handleFocusConsumed} />
         <Certifications />
-        <Toolkit onSelectProject={handleSelectProject} />
+        <Toolkit onSelectProject={handleFocusProject} />
         <ContactEditorial />
       </main>
 
