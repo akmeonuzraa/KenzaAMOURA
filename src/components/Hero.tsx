@@ -1,5 +1,4 @@
 import { useEffect, useRef } from "react";
-import { profile } from "../lib/content";
 import { useI18n } from "../lib/i18n";
 import { gsap, prefersReducedMotion } from "../lib/motion";
 
@@ -44,10 +43,11 @@ export default function Hero() {
 
       gsap.fromTo(
         name,
-        { scale: 1, yPercent: 0, color: "#b29aaa" },
+        { scale: 1, xPercent: -50, yPercent: -50, color: "#b29aaa" },
         {
-          scale: 0.56,
-          yPercent: -8,
+          scale: 0.72,
+          xPercent: -50,
+          yPercent: -42,
           color: "#2d1022",
           ease: "none",
           scrollTrigger: scroll,
@@ -56,7 +56,7 @@ export default function Hero() {
 
       gsap.to(portrait, {
         yPercent: -4,
-        scale: 0.96,
+        scale: 0.97,
         ease: "none",
         scrollTrigger: { trigger: hero, start: "top top", end: "+=85%", scrub: 0.6 },
       });
@@ -78,31 +78,30 @@ export default function Hero() {
       <div className="ed-hero__stage">
         <div ref={cornersRef} className="ed-hero__corners">
           <p className="ed-hero__quote ed-hero__corner ed-hero__corner--tl">
-            {pick({ en: "\u201cFirst the data, then the story.\u201d", fr: "\u201cD'abord les donn?es, puis l'histoire.\u201d" })}
+            {pick({ en: "\u201cFirst the data, then the story.\u201d", fr: "\u201cD'abord les donn\u00e9es, puis l'histoire.\u201d" })}
           </p>
 
           <a href="#projects" className="ed-hero__worklink ed-hero__corner ed-hero__corner--tr">
-            <span>{pick({ en: "Work & Projects", fr: "Projets & r?alisations" })}</span>
-            <span aria-hidden="true" className="ed-hero__workarrow">?</span>
+            <span>{pick({ en: "Work & Projects", fr: "Projets & r\u00e9alisations" })}</span>
+            <span aria-hidden="true" className="ed-hero__workarrow">{"\u2198"}</span>
           </a>
 
           <div className="ed-hero__corner ed-hero__corner--bl">
             <p className="ed-hero__role">{pick({ en: "DATA ENGINEER", fr: "DATA ENGINEER" })}</p>
-            <p className="ed-hero__location">{pick({ en: "Agadir ? Casablanca ? Open to relocation", fr: "Agadir ? Casablanca ? Ouverte ? la mobilit?" })}</p>
-            <p className="ed-hero__availability"><span className="ed-hero__avail-dot" aria-hidden="true" />{pick({ en: "Available ? PFE 2027", fr: "Disponible ? PFE 2027" })}</p>
+            <p className="ed-hero__location">{pick({ en: "Agadir \u00b7 Casablanca \u00b7 Open to relocation", fr: "Agadir \u00b7 Casablanca \u00b7 Ouverte \u00e0 la mobilit\u00e9" })}</p>
+            <p className="ed-hero__availability"><span className="ed-hero__avail-dot" aria-hidden="true" />{pick({ en: "Available \u00b7 PFE 2027", fr: "Disponible \u00b7 PFE 2027" })}</p>
           </div>
 
           <div className="ed-hero__corner ed-hero__corner--br">
             <div className="ed-hero__prize">
               <TrophyIcon />
-              <span className="ed-hero__prize-text">2? 1ST PRIZE</span>
+              <span className="ed-hero__prize-text">{"2\u00d7 1ST PRIZE"}</span>
             </div>
           </div>
         </div>
 
         <h1 id="hero-title" ref={nameRef} className="ed-hero__name">
-          <span className="ed-hero__name-line">{profile.firstName}</span>
-          <span className="ed-hero__name-line">{profile.lastName}</span>
+          KENZA
         </h1>
 
         <div ref={portraitRef} className="ed-hero__portrait">
